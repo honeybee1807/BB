@@ -1,3 +1,5 @@
+import { createHash, timingSafeEqual } from "node:crypto";
+import { serverEnv } from "@/lib/env.server";
 import { json } from "@/lib/http";
 import { getClientIp } from "@/lib/security/client-info";
 import { getPublicClient } from "@/lib/supabase/public";
@@ -17,6 +19,16 @@ function allowed(ip: string, now: number): boolean {
   return entry.count <= MAX_PER_MINUTE;
 }
 
+const digest = (value: string) => createHash("sha256").update(value).digest();
+
+// Hashing first gives equal lengths, so the comparison takes the same time for any guess.
+function authorised(request: Request): boolean {
+  const token = serverEnv.healthToken;
+  const header = request.headers.get("authorization") ?? "";
+  if (!token || !header.startsWith("Bearer ")) return false;
+  return timingSafeEqual(digest(header.slice(7)), digest(token));
+}
+
 export async function GET(request: Request) {
   if (!allowed(getClientIp(request.headers), Date.now())) {
     return Response.json(
@@ -24,6 +36,7 @@ export async function GET(request: Request) {
       { status: 429, headers: { "Cache-Control": "no-store", "Retry-After": "60" } },
     );
   }
+  if (!authorised(request)) return new Response(null, { status: 401, headers: { "Cache-Control": "no-store" } });
   try {
     const { error } = await getPublicClient()
       .from("regions")

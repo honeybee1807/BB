@@ -47,6 +47,7 @@ See `.env.example`.
 - `NEXT_PUBLIC_SITE_URL`
 - `NEXT_PUBLIC_SHOW_PUBLIC_AVAILABILITY`
 - `IP_HASH_SECRET` (server only)
-- `HEALTH_TOKEN`
+- `HEALTH_TOKEN` (server only; the uptime monitor sends it as `Authorization: Bearer <token>` to
+  `/api/health`, which answers 401 without it)
 
 Never commit `.env.local` or any real key.
