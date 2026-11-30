@@ -1,7 +1,11 @@
+import { ArrowRight } from "lucide-react";
 import { cacheLife } from "next/cache";
+import Image from "next/image";
 import Link from "next/link";
+import { listRegions } from "@/lib/data/public";
+import { contactLinks } from "@/lib/site";
 import { ContactList } from "./contact-list";
-import { navLinks, Wordmark } from "./site-header";
+import { navLinks } from "./site-header";
 
 async function CurrentYear() {
   "use cache";
@@ -9,32 +13,88 @@ async function CurrentYear() {
   return new Date().getFullYear();
 }
 
-export async function SiteFooter() {
-  const links = [...(await navLinks()), { href: "/privacy", label: "Privacy" }];
+function FooterLinks({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
-    <footer className="border-t border-line bg-white">
-      <div className="mx-auto flex max-w-[1280px] flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-end md:justify-between">
-        <div className="flex flex-col gap-5">
-          <Link href="/" className="self-start">
-            <Wordmark />
-            <span className="sr-only">, home</span>
+    <div>
+      <h2 className="font-serif text-[28px] leading-none uppercase">{title}</h2>
+      <ul className="mt-5 flex flex-col gap-3 text-[15px]">
+        {links.map(({ href, label }) => (
+          <li key={href}>
+            <Link href={href} className="hover:underline hover:underline-offset-4">
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export async function SiteFooter() {
+  const [links, regions] = await Promise.all([navLinks(), listRegions()]);
+  const pages = [
+    ...links.filter((l) => l.href !== "/" && l.href !== "/properties"),
+    { href: "/privacy", label: "Privacy" },
+  ];
+  const stays = [
+    { href: "/properties", label: "All properties" },
+    ...regions.map((r) => ({ href: `/regions/${r.slug}`, label: r.name })),
+  ];
+  return (
+    <footer>
+      <section aria-labelledby="footer-inquiry-heading" className="bg-sand">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between lg:py-20">
+          <div className="max-w-2xl">
+            <h2 id="footer-inquiry-heading" className="font-serif text-[32px] leading-tight text-navy sm:text-[38px]">
+              Let us find your stay
+            </h2>
+            <p className="mt-4 text-[15px] leading-relaxed tracking-[0.02em] text-ink">
+              Tell us where you would like to go, when, and who is coming. We read every inquiry personally and reply
+              with homes that suit you.
+            </p>
+          </div>
+          <Link href="/contact" className="btn shrink-0 self-start md:self-auto">
+            Send an inquiry
+            <ArrowRight aria-hidden strokeWidth={1.5} className="size-4" />
           </Link>
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">
-              {links.map(({ href, label }) => (
-                <li key={href}>
-                  <Link href={href} className="hover:text-navy hover:underline">
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ContactList />
         </div>
-        <p className="text-xs text-muted">
-          &copy; <CurrentYear /> Bargain Breaks &middot; Website by Olideen Technologies
-        </p>
+      </section>
+
+      <div className="on-dark bg-teal text-white">
+        <div className="mx-auto grid max-w-[1280px] gap-12 px-5 pt-16 pb-10 sm:px-8 md:grid-cols-3">
+          <div>
+            <h2 className="font-serif text-[28px] leading-none uppercase">Contact us</h2>
+            {contactLinks().length > 0 ? (
+              <ContactList className="mt-5 text-[15px]" />
+            ) : (
+              <p className="mt-5 max-w-xs text-[15px] leading-relaxed">
+                <Link href="/contact" className="underline underline-offset-4">
+                  Send us an inquiry
+                </Link>{" "}
+                and we will reply by email or phone.
+              </p>
+            )}
+          </div>
+          <FooterLinks title="Stays" links={stays} />
+          <FooterLinks title="About us" links={pages} />
+        </div>
+
+        <div className="mx-auto flex max-w-[1280px] flex-col items-center gap-6 px-5 pb-10 sm:px-8 md:flex-row md:justify-between">
+          <p className="order-last text-[13px] md:order-first">
+            &copy; <CurrentYear /> Bargain Breaks &middot; Website by Olideen Technologies
+          </p>
+          <Link href="/" className="rounded-xl bg-white p-3">
+            <Image
+              src="/images/logo.webp"
+              alt="Bargain Breaks, home"
+              width={760}
+              height={382}
+              sizes="140px"
+              className="h-14 w-auto"
+            />
+          </Link>
+          <span aria-hidden className="hidden w-[260px] md:block" />
+        </div>
       </div>
     </footer>
   );

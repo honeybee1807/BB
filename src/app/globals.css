@@ -38,25 +38,33 @@
   --bb-focus: #ffffff;
 }
 
-/* The public site uses light, soft blues; the client prefers them to dark navy. Text
-   tones are the lightest that still pass WCAG AA on white and on the pale backgrounds. */
+/* Light panels inside a dark bar. */
+.on-dark .on-light {
+  --bb-focus: #6b7055;
+}
+
+/* The public site: olive bars, stone bands and near-black serif headings, as the client chose.
+   The olive is a shade darker than the reference so white text on it passes WCAG AA. */
 .site-theme {
-  --bb-navy: #2a72b0;
-  --bb-navy-hover: #2465a0;
-  --bb-navy-deep: #2a72b0;
-  --bb-teal: #2870ad;
-  --bb-teal-hover: #2669a4;
-  --bb-teal-light: #e3f0fb;
-  --bb-sand: #bcdaf2;
-  --bb-sand-light: #eaf4fc;
-  --bb-gold: #8fbfe6;
-  --bb-ink: #2b4057;
-  --bb-muted: #5a6b82;
-  --bb-mist: #eef5fb;
-  --bb-frost: #f4f9fd;
-  --bb-line: #d7e6f2;
-  --bb-field: #768aa3;
-  --bb-focus: #2a72b0;
+  --bb-navy: #262a24;
+  --bb-navy-hover: #3b4038;
+  --bb-navy-deep: #1f231d;
+  --bb-teal: #6b7055;
+  --bb-teal-hover: #5a5f46;
+  --bb-teal-light: #eeefe8;
+  --bb-sand: #d4d2c4;
+  --bb-sand-light: #f4f3ef;
+  --bb-gold: #b9bba6;
+  --bb-ink: #262626;
+  --bb-muted: #5e5e57;
+  --bb-mist: #ebe9e5;
+  --bb-frost: #f4f3ef;
+  --bb-line: #dcd9d2;
+  --bb-field: #8b8b80;
+  --bb-focus: #6b7055;
+  --bb-sans: var(--font-montserrat);
+  --bb-serif: var(--font-baskerville);
+  font-family: var(--bb-sans);
 }
 
 /* The admin has its own palette; the public site keeps the one above. The accent and muted
@@ -113,8 +121,8 @@
   --color-side-text: var(--bb-side-text);
   --color-side-label: var(--bb-side-label);
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-heading), ui-serif, Georgia, serif;
+  --font-sans: var(--bb-sans, var(--font-inter)), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--bb-serif, var(--font-heading)), ui-serif, Georgia, serif;
 
   --radius-public: 2px;
   --radius-card: 22px;
@@ -137,6 +145,21 @@ body {
 :focus-visible {
   outline: 2px solid var(--bb-focus);
   outline-offset: 2px;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-teal px-7 py-3 text-[15px] text-white transition-colors duration-150 hover:bg-teal-hover;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-navy px-7 py-3 text-[15px] text-navy transition-colors duration-150 hover:bg-navy hover:text-white;
+  }
+
+  /* for buttons laid over a photo */
+  .btn-glass {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white bg-black/25 px-7 py-3 text-[15px] text-white transition-colors duration-150 hover:bg-black/40;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

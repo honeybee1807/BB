@@ -18,7 +18,7 @@ const noop = () => () => {};
 
 // The label sits inside the top of the field, so it stays visible and the card stays compact.
 const fieldClass =
-  "block h-13.5 w-full rounded-public border border-field bg-white px-4 pt-5 pb-1.5 text-[15px] text-ink aria-invalid:border-danger";
+  "block h-13.5 w-full rounded-md border border-field bg-white px-4 pt-5 pb-1.5 text-[15px] text-ink aria-invalid:border-danger";
 
 const errorId = (name: string) => `inquiry-${name}-error`;
 
@@ -73,13 +73,13 @@ export function InquiryCard({
   return (
     <section
       aria-labelledby="inquiry-heading"
-      className={`bg-white shadow-[0_24px_60px_-12px_rgb(11_42_61/0.28)] ${className}`}
+      className={`rounded-md bg-white shadow-[0_20px_50px_-20px_rgb(0_0_0/0.35)] ${className}`}
     >
-      <div className="on-dark bg-navy px-6 py-7 text-center text-white">
-        <h2 id="inquiry-heading" className="font-serif text-2xl tracking-[0.06em] uppercase">
+      <div className="border-b border-line px-6 pt-8 pb-6 text-center">
+        <h2 id="inquiry-heading" className="font-serif text-[30px] leading-tight text-navy">
           Inquiry form
         </h2>
-        <p className="mt-1.5 text-[13px] text-white">We&apos;ll help you find the perfect stay.</p>
+        <p className="mt-2 text-[14px] text-muted">We&apos;ll help you find the perfect stay.</p>
       </div>
       <InquiryForm siteKey={siteKey} property={property} />
     </section>
@@ -310,7 +310,7 @@ function InquiryForm({ siteKey, property }: { siteKey: string; property?: { id: 
       <button
         type="submit"
         disabled={!hydrated || status === "sending"}
-        className="mt-1 h-13.5 w-full bg-teal text-[13px] font-bold tracking-[0.16em] text-white uppercase transition-colors duration-150 hover:bg-teal-hover disabled:cursor-wait disabled:opacity-70"
+        className="btn mt-1 h-13.5 w-full text-[16px] tracking-[0.04em] disabled:cursor-wait disabled:opacity-70"
       >
         {status === "sending" ? "Sending..." : status === "failed" ? "Try again" : "Send inquiry"}
       </button>

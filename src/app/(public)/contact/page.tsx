@@ -27,10 +27,10 @@ export default function ContactPage() {
           </p>
           {contactLinks().length > 0 && (
             <section aria-labelledby="other-ways-heading" className="mt-4">
-              <h2 id="other-ways-heading" className="text-[13px] font-bold tracking-[0.12em] text-navy uppercase">
+              <h2 id="other-ways-heading" className="font-serif text-[22px] leading-tight text-navy">
                 Other ways to reach us
               </h2>
-              <ContactList className="mt-3 text-[15px]" />
+              <ContactList className="mt-3 text-[15px] text-muted" />
             </section>
           )}
         </div>

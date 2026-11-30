@@ -8,13 +8,10 @@ import { publicImageUrl } from "@/lib/storage";
 export function HalalBadge({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 bg-teal px-3 py-2 text-[10px] leading-[1.15] font-bold tracking-[0.08em] text-white uppercase ${className}`}
+      className={`inline-flex items-center gap-2 rounded-md bg-teal px-3 py-2 text-[12px] leading-none tracking-[0.04em] text-white ${className}`}
     >
       <Moon aria-hidden strokeWidth={1.5} className="size-3.5 fill-white" />
-      <span>
-        Halal <br />
-        accommodation
-      </span>
+      <span>Halal accommodation</span>
     </span>
   );
 }
@@ -42,7 +39,7 @@ export function PropertyFacts({
   ].filter((f) => f !== false);
   if (facts.length === 0) return null;
   return (
-    <ul className={`flex flex-wrap gap-x-3.5 gap-y-1 text-[12.5px] text-muted ${className}`}>
+    <ul className={`flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-muted ${className}`}>
       {facts.map(({ icon: Icon, text }) => (
         <li key={text} className="flex items-center gap-1">
           <Icon aria-hidden strokeWidth={1.5} className="size-3.5" />
@@ -57,7 +54,7 @@ export function PriceFrom({ amount, className = "" }: { amount: number | null; c
   if (amount === null) return null;
   return (
     <p className={`text-sm text-muted ${className}`}>
-      From <span className="text-lg font-bold text-teal">{formatRand(amount)}</span> / night
+      From <span className="text-lg font-semibold text-teal">{formatRand(amount)}</span> / night
     </p>
   );
 }
@@ -67,7 +64,7 @@ export function PropertyCard({ property, headingLevel = 3 }: { property: Propert
   const { cover } = property;
   return (
     <Link href={`/properties/${property.slug}`} className="group block">
-      <div className="relative aspect-[8/5] overflow-hidden bg-mist">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-mist shadow-[0_12px_28px_-16px_rgb(0_0_0/0.5)]">
         {cover ? (
           // already resized to a 640px WebP thumbnail on upload
           <Image
@@ -82,7 +79,7 @@ export function PropertyCard({ property, headingLevel = 3 }: { property: Propert
         )}
         {property.is_halal && <HalalBadge className="absolute top-4 left-4" />}
       </div>
-      <Heading className="mt-5 font-serif text-[22px] leading-snug text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+      <Heading className="mt-6 font-serif text-[28px] leading-tight text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
         {property.name}
       </Heading>
       <PropertyFacts

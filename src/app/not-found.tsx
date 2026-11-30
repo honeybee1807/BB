@@ -6,10 +6,7 @@ export default function NotFound() {
       <p className="text-xs tracking-wide-plus text-muted uppercase">Page not found</p>
       <h1 className="font-serif text-4xl text-navy">We couldn&apos;t find that page</h1>
       <p className="text-muted">It may have moved, or the link may be out of date.</p>
-      <Link
-        href="/"
-        className="mt-3 bg-navy px-8 py-4 text-xs font-bold tracking-[0.16em] text-white uppercase hover:bg-navy-hover"
-      >
+      <Link href="/" className="btn mt-3">
         Back to the home page
       </Link>
     </main>

@@ -41,7 +41,7 @@ export function PlacePage({
           )}
         </div>
         {heroPath && (
-          <div className="relative aspect-[3/2] overflow-hidden bg-mist">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-md bg-mist">
             {/* already resized to WebP on upload */}
             <Image
               src={publicImageUrl("property-photos", heroPath)}
@@ -58,7 +58,7 @@ export function PlacePage({
       {children}
 
       <section aria-labelledby="homes-heading" className="mt-16">
-        <h2 id="homes-heading" className="font-serif text-2xl text-navy uppercase">
+        <h2 id="homes-heading" className="font-serif text-[30px] leading-tight text-navy sm:text-[34px]">
           Homes in {name}
         </h2>
         {properties.length > 0 ? (
@@ -70,7 +70,7 @@ export function PlacePage({
             ))}
           </ul>
         ) : (
-          <p className="mt-6 border border-line px-6 py-10 text-center text-muted">
+          <p className="mt-6 bg-mist px-6 py-10 text-center text-muted">
             New homes are being added here. Send us an inquiry and we&apos;ll suggest something that suits you.
           </p>
         )}

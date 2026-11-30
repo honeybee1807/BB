@@ -24,11 +24,7 @@ export function InstagramEmbed({ url, title }: { url: string; title: string }) {
   }
   return (
     <div className="flex flex-col items-start gap-3">
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-2 border border-navy px-5 py-3 text-xs font-bold tracking-[0.14em] text-navy uppercase hover:bg-navy hover:text-white"
-      >
+      <button type="button" onClick={() => setOpen(true)} className="btn-outline">
         <Play aria-hidden strokeWidth={1.5} className="size-4" />
         Watch the video
       </button>

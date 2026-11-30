@@ -11,6 +11,7 @@ function isCurrent(pathname: string, href: string): boolean {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
+// The menu button and its panel. The panel drops below the header at every width.
 export function SiteNav({ links }: { links: NavLink[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -33,27 +34,6 @@ export function SiteNav({ links }: { links: NavLink[] }) {
 
   return (
     <>
-      <nav aria-label="Main" className="hidden min-[900px]:block">
-        <ul className="flex items-center gap-12">
-          {links.map(({ href, label }) => {
-            const current = isCurrent(pathname, href);
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  aria-current={current ? "page" : undefined}
-                  className={`border-b-2 pt-[6px] pb-1 font-serif text-[17px] text-navy transition-colors duration-150 hover:border-navy/40 ${
-                    current ? "border-navy" : "border-transparent"
-                  }`}
-                >
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-
       <button
         ref={button}
         type="button"
@@ -63,12 +43,12 @@ export function SiteNav({ links }: { links: NavLink[] }) {
           setOpenedOn(pathname);
           setOpen((v) => !v);
         }}
-        className="-mr-2 flex items-center gap-2 p-2 text-sm font-semibold tracking-[0.14em] text-navy uppercase min-[900px]:hidden"
+        className="flex h-11 items-center gap-2.5 rounded-md border border-white/80 px-3.5 text-sm tracking-[0.08em] text-white transition-colors duration-150 hover:bg-white/10 sm:px-4"
       >
         {open ? (
-          <X aria-hidden strokeWidth={1.5} className="size-6" />
+          <X aria-hidden strokeWidth={1.5} className="size-5" />
         ) : (
-          <Menu aria-hidden strokeWidth={1.5} className="size-6" />
+          <Menu aria-hidden strokeWidth={1.5} className="size-5" />
         )}
         Menu
       </button>
@@ -77,18 +57,18 @@ export function SiteNav({ links }: { links: NavLink[] }) {
         id="site-menu"
         aria-label="Main"
         hidden={!open}
-        className="absolute inset-x-0 top-full z-40 border-b border-line bg-white shadow-lg min-[900px]:hidden"
+        className="on-light absolute inset-x-0 top-full z-40 border-b border-line bg-white shadow-lg"
       >
-        <ul className="mx-auto flex max-w-[1280px] flex-col px-5 py-3 sm:px-8">
+        <ul className="mx-auto grid max-w-[1280px] px-5 py-4 sm:grid-cols-2 sm:gap-x-12 sm:px-8 sm:py-8 lg:grid-cols-3">
           {links.map(({ href, label }) => {
             const current = isCurrent(pathname, href);
             return (
-              <li key={href} className="border-b border-line last:border-0">
+              <li key={href} className="border-b border-line">
                 <Link
                   href={href}
                   aria-current={current ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block py-4 font-serif text-xl text-navy ${current ? "underline decoration-2 underline-offset-8" : ""}`}
+                  className={`block py-4 font-serif text-2xl text-navy hover:text-teal ${current ? "underline decoration-1 underline-offset-8" : ""}`}
                 >
                   {label}
                 </Link>

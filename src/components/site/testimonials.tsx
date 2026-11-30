@@ -4,17 +4,20 @@ import { SectionHeading } from "./section-heading";
 export function Testimonials({ items }: { items: Testimonial[] }) {
   if (items.length === 0) return null;
   return (
-    <section aria-labelledby="testimonials-heading" className="mx-auto max-w-[1280px] px-5 pb-20 sm:px-8 lg:pb-28">
-      <SectionHeading id="testimonials-heading" title="What our guests say" />
-      <ul className="mt-9 grid gap-6 md:grid-cols-3">
+    <section aria-labelledby="testimonials-heading" className="mx-auto max-w-[1280px] px-5 py-20 sm:px-8 lg:py-28">
+      <SectionHeading id="testimonials-heading" title="What our guests say" centered />
+      <ul className="mt-14 grid gap-12 md:grid-cols-3 md:gap-10">
         {items.map((t) => (
           <li key={t.id}>
-            <figure className="flex h-full flex-col border border-line bg-white p-6">
-              <blockquote className="flex-1 font-serif text-lg leading-relaxed whitespace-pre-line text-navy">
+            <figure className="flex h-full flex-col text-center">
+              <span aria-hidden className="font-serif text-6xl leading-none text-gold">
+                &ldquo;
+              </span>
+              <blockquote className="flex-1 font-serif text-[21px] leading-relaxed whitespace-pre-line text-navy">
                 {t.quote}
               </blockquote>
-              <figcaption className="mt-5 text-sm text-muted">
-                <span className="font-semibold text-ink">{t.guest_name}</span>
+              <figcaption className="mt-6 text-[13px] tracking-[0.08em] text-muted uppercase">
+                <span className="text-ink">{t.guest_name}</span>
                 {t.place && <>, {t.place}</>}
               </figcaption>
             </figure>

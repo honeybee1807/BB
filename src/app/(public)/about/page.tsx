@@ -33,16 +33,10 @@ export default function AboutPage() {
           </p>
           <p>Tell us where you would like to go, when, and who is coming. We will help you find the right stay.</p>
           <div className="mt-4 flex flex-wrap gap-4">
-            <Link
-              href="/properties"
-              className="bg-navy px-8 py-4 text-xs font-bold tracking-[0.16em] text-white uppercase hover:bg-navy-hover"
-            >
+            <Link href="/properties" className="btn">
               Explore properties
             </Link>
-            <Link
-              href="/contact"
-              className="border border-navy px-8 py-4 text-xs font-bold tracking-[0.16em] text-navy uppercase hover:bg-navy hover:text-white"
-            >
+            <Link href="/contact" className="btn-outline">
               Send an inquiry
             </Link>
           </div>

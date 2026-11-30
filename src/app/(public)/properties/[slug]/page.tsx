@@ -106,9 +106,9 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
             <div aria-hidden className="aspect-[3/2] bg-linear-to-br from-navy/15 via-mist to-sand/60" />
           )}
 
-          <div className="mt-10 border-b-2 border-navy pb-6">
+          <div className="mt-10 border-b border-line pb-8">
             {p.is_halal && <HalalBadge className="mb-5" />}
-            <h1 className="font-serif text-[32px] leading-tight text-navy sm:text-[40px]">{p.name}</h1>
+            <h1 className="font-serif text-[36px] leading-tight text-navy sm:text-[48px]">{p.name}</h1>
             <p className="mt-3 flex items-center gap-2 text-sm text-muted">
               <MapPin aria-hidden strokeWidth={1.5} className="size-4" />
               {location}
@@ -126,8 +126,8 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
           <PlainText text={p.description} className="mt-6" />
 
           {p.is_halal && p.halal_details?.trim() && (
-            <section aria-labelledby="halal-heading" className="mt-12 bg-teal-light/60 p-6 sm:p-8">
-              <h2 id="halal-heading" className="text-[13px] font-bold tracking-[0.12em] text-teal uppercase">
+            <section aria-labelledby="halal-heading" className="mt-12 rounded-md bg-mist p-6 sm:p-8">
+              <h2 id="halal-heading" className="font-serif text-[22px] leading-tight text-navy">
                 Halal details
               </h2>
               <PlainText text={p.halal_details} className="mt-4" />
@@ -136,7 +136,7 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
 
           {fields.length > 0 && (
             <section aria-labelledby="details-heading" className="mt-12">
-              <h2 id="details-heading" className="font-serif text-2xl text-navy uppercase">
+              <h2 id="details-heading" className="font-serif text-[30px] leading-tight text-navy sm:text-[34px]">
                 Good to know
               </h2>
               <dl className="mt-5 divide-y divide-line border-y border-line">
@@ -152,7 +152,7 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
 
           {p.instagram_video_url && (
             <section aria-labelledby="video-heading" className="mt-12">
-              <h2 id="video-heading" className="font-serif text-2xl text-navy uppercase">
+              <h2 id="video-heading" className="font-serif text-[30px] leading-tight text-navy sm:text-[34px]">
                 Take a look
               </h2>
               <div className="mt-5">

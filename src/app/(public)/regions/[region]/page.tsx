@@ -43,7 +43,7 @@ async function RegionView({ params }: { params: PageProps<"/regions/[region]">["
     >
       {region.estates.length > 0 && (
         <section aria-labelledby="estates-heading" className="mt-16">
-          <h2 id="estates-heading" className="font-serif text-2xl text-navy uppercase">
+          <h2 id="estates-heading" className="font-serif text-[30px] leading-tight text-navy sm:text-[34px]">
             Estates
           </h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -53,9 +53,9 @@ async function RegionView({ params }: { params: PageProps<"/regions/[region]">["
                 <li key={e.id}>
                   <Link
                     href={`/regions/${region.slug}/${e.slug}`}
-                    className="block border border-line p-5 transition-colors duration-150 hover:border-navy"
+                    className="block rounded-md bg-mist p-6 transition-colors duration-150 hover:bg-sand"
                   >
-                    <span className="block font-serif text-xl text-navy">{e.name}</span>
+                    <span className="block font-serif text-2xl text-navy">{e.name}</span>
                     <span className="mt-1 block text-sm text-muted">{plural(count, "home", "homes")}</span>
                   </Link>
                 </li>

@@ -29,7 +29,7 @@ async function Listing({ searchParams }: { searchParams: PageProps<"/properties"
     <>
       <form
         method="get"
-        className="mt-8 grid gap-4 border border-line p-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto_auto]"
+        className="mt-10 grid gap-4 rounded-md bg-mist p-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto_auto]"
       >
         <div>
           <label htmlFor="filter-region" className="mb-1.5 block text-[13px] font-medium text-navy">
@@ -90,10 +90,7 @@ async function Listing({ searchParams }: { searchParams: PageProps<"/properties"
           </label>
         </div>
         <div className="flex items-end gap-4">
-          <button
-            type="submit"
-            className="h-12 bg-navy px-7 text-xs font-bold tracking-[0.16em] text-white uppercase hover:bg-navy-hover"
-          >
+          <button type="submit" className="btn h-12">
             Show homes
           </button>
           {filtered && (
@@ -118,7 +115,7 @@ async function Listing({ searchParams }: { searchParams: PageProps<"/properties"
           ))}
         </ul>
       ) : (
-        <div className="mt-6 border border-line px-6 py-10 text-center text-muted">
+        <div className="mt-6 bg-mist px-6 py-10 text-center text-muted">
           {filtered ? (
             <>
               <p>No properties match those choices.</p>

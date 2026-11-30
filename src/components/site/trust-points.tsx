@@ -1,18 +1,16 @@
-import { Gem, ShieldCheck, Star } from "lucide-react";
-
 const POINTS = [
   {
-    icon: Gem,
+    eyebrow: "Personally chosen",
     title: "Curated collection",
     text: "Handpicked properties, personally vetted by Naseema for comfort and quality.",
   },
   {
-    icon: ShieldCheck,
+    eyebrow: "No surprises",
     title: "Trust & transparency",
     text: "Every inquiry is reviewed and confirmed personally, never an automated double-booking.",
   },
   {
-    icon: Star,
+    eyebrow: "A personal touch",
     title: "Memorable stays",
     text: "Halal-conscious hospitality with a personal touch, from your first inquiry to check-out.",
   },
@@ -22,16 +20,12 @@ const POINTS = [
 export function TrustPoints({ className = "", headingLevel = 3 }: { className?: string; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <ul className={`flex flex-col gap-8 ${className}`}>
-      {POINTS.map(({ icon: Icon, title, text }) => (
-        <li key={title} className="flex gap-5">
-          <span className="flex size-[52px] shrink-0 items-center justify-center rounded-full bg-mist text-navy">
-            <Icon aria-hidden strokeWidth={1.5} className="size-5" />
-          </span>
-          <div>
-            <Heading className="text-[13px] font-bold tracking-[0.1em] text-navy uppercase">{title}</Heading>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
-          </div>
+    <ul className={`grid divide-y divide-line ${className}`}>
+      {POINTS.map(({ eyebrow, title, text }) => (
+        <li key={title} className="px-6 py-8 text-center lg:px-12">
+          <p className="font-serif text-[15px] tracking-[0.06em] text-muted uppercase">{eyebrow}</p>
+          <Heading className="mt-3 font-serif text-[30px] leading-tight text-navy">{title}</Heading>
+          <p className="mx-auto mt-4 max-w-xs text-[15px] leading-[1.8] text-ink">{text}</p>
         </li>
       ))}
     </ul>
