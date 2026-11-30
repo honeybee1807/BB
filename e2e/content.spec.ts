@@ -159,7 +159,8 @@ test("owner publishes a journal post and unsafe markup is not rendered", async (
 
   await page.goto(`/journal/${slugify(n.post)}`);
   await expect(page.getByRole("heading", { level: 1, name: n.post })).toBeVisible();
-  await expect(page.getByText("A calm week by the sea.")).toBeVisible();
+  // the dev server can leave a hidden streamed copy of the post beside main; the production build does not
+  await expect(page.locator("main").getByText("A calm week by the sea.")).toBeVisible();
   expect(await page.evaluate(() => (window as { __bad?: number }).__bad)).toBeUndefined();
   await expect(page.locator('a[href^="javascript"]')).toHaveCount(0);
 });
