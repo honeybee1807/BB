@@ -25,7 +25,7 @@ export function SectionHeading({
       <div
         className={`flex gap-x-6 gap-y-3 ${centered ? "flex-col items-center" : "flex-wrap items-end justify-between"}`}
       >
-        <Heading id={id} className="font-serif text-[34px] leading-[1.1] text-navy sm:text-[44px]">
+        <Heading id={id} className="font-serif text-[28px] leading-[1.1] text-navy sm:text-[34px] 2xl:text-[44px]">
           {title}
         </Heading>
         {link && (

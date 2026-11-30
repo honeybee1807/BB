@@ -17,7 +17,7 @@ async function CurrentYear() {
 function FooterLinks({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h2 className="font-serif text-[28px] leading-none text-gold uppercase">{title}</h2>
+      <h2 className="font-serif text-[22px] leading-none text-gold uppercase 2xl:text-[28px]">{title}</h2>
       <ul className="mt-5 flex flex-col gap-3 text-[15px]">
         {links.map(({ href, label }) => (
           <li key={href}>
@@ -45,9 +45,12 @@ export async function SiteFooter() {
     <footer>
       <Wave className="-mb-px text-teal" />
       <section aria-labelledby="footer-inquiry-heading" className="on-dark bg-teal text-white">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between lg:py-20">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-center md:justify-between lg:py-14 2xl:py-20">
           <div className="max-w-2xl">
-            <h2 id="footer-inquiry-heading" className="font-serif text-[32px] leading-tight sm:text-[38px]">
+            <h2
+              id="footer-inquiry-heading"
+              className="font-serif text-[26px] leading-tight sm:text-[30px] 2xl:text-[38px]"
+            >
               Let us find your stay
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed tracking-[0.02em]">
@@ -63,9 +66,9 @@ export async function SiteFooter() {
       </section>
 
       <div className="on-dark bg-navy text-white">
-        <div className="mx-auto grid max-w-[1280px] gap-12 px-5 pt-16 pb-10 sm:px-8 md:grid-cols-3">
+        <div className="mx-auto grid max-w-[1280px] gap-12 px-5 pt-12 pb-8 2xl:pt-16 2xl:pb-10 sm:px-8 md:grid-cols-3">
           <div>
-            <h2 className="font-serif text-[28px] leading-none text-gold uppercase">Contact us</h2>
+            <h2 className="font-serif text-[22px] leading-none text-gold uppercase 2xl:text-[28px]">Contact us</h2>
             {contactLinks().length > 0 ? (
               <ContactList className="mt-5 text-[15px]" />
             ) : (

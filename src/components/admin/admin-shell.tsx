@@ -67,7 +67,7 @@ function UserMenu({ user, onNavigate }: { user: ShellUser; onNavigate: () => voi
       <DropdownMenu.Trigger className="flex w-full items-center gap-3 rounded-md p-2 text-left hover:bg-white/5">
         <span
           aria-hidden
-          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-side-active font-serif text-lg text-white ring-1 ring-gold/60"
+          className="flex size-9 shrink-0 items-center justify-center rounded-full bg-side-active font-serif text-base 2xl:size-11 2xl:text-lg text-white ring-1 ring-gold/60"
         >
           {initials(user.fullName).slice(0, 1)}
         </span>
@@ -142,7 +142,7 @@ function SidebarBody({ user, newCount, onNavigate }: { user: ShellUser; newCount
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={onNavigate}
-                  className={`flex h-12 items-center gap-3.5 rounded-md border-l-2 px-4 text-[15px] transition-colors duration-150 ${
+                  className={`flex h-10 items-center gap-3 rounded-md border-l-2 px-3.5 text-sm 2xl:h-12 2xl:gap-3.5 2xl:px-4 2xl:text-[15px] transition-colors duration-150 ${
                     active
                       ? "border-gold bg-side-active font-medium text-white"
                       : "border-transparent text-side-text hover:bg-white/5 hover:text-white"
@@ -224,16 +224,16 @@ export function AdminShell({
       </Dialog.Root>
 
       {/* the column fills the page height; the menu inside it stays in view while scrolling */}
-      <div className="hidden w-72 shrink-0 bg-navy-deep lg:block xl:w-80">
+      <div className="hidden w-64 shrink-0 bg-navy-deep lg:block 2xl:w-80">
         <aside className="on-dark sticky top-0 flex h-screen flex-col text-white">
-          <div className="px-8 pt-8 pb-10">
-            <Logo className="max-w-60" />
+          <div className="px-6 pt-6 pb-7 2xl:px-8 2xl:pt-8 2xl:pb-10">
+            <Logo className="max-w-52 2xl:max-w-60" />
           </div>
           <SidebarBody user={user} newCount={newCount} onNavigate={close} />
         </aside>
       </div>
 
-      <main id="admin-main" tabIndex={-1} className="min-w-0 flex-1 px-4 pt-14 pb-12 sm:px-6 lg:px-12 lg:pt-0">
+      <main id="admin-main" tabIndex={-1} className="min-w-0 flex-1 px-4 pt-14 pb-12 sm:px-6 lg:px-8 lg:pt-0 2xl:px-12">
         {children}
       </main>
     </div>

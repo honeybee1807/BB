@@ -43,7 +43,7 @@ export function SiteNav({ links, quick }: { links: NavLink[]; quick: NavLink[] }
           setOpenedOn(pathname);
           setOpen((v) => !v);
         }}
-        className="order-1 flex h-11 items-center gap-2.5 rounded-md border border-navy/70 px-3.5 text-sm tracking-[0.08em] text-navy transition-colors duration-150 hover:border-teal hover:text-link sm:px-4"
+        className="order-1 flex h-10 items-center gap-2.5 rounded-md border border-navy/70 px-3.5 text-sm tracking-[0.08em] text-navy transition-colors duration-150 hover:border-teal hover:text-link sm:px-4"
       >
         {open ? (
           <X aria-hidden strokeWidth={1.5} className="size-5" />
@@ -68,7 +68,7 @@ export function SiteNav({ links, quick }: { links: NavLink[]; quick: NavLink[] }
                   href={href}
                   aria-current={current ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block py-4 font-serif text-2xl text-navy hover:text-link ${current ? "text-link underline decoration-turquoise decoration-1 underline-offset-8" : ""}`}
+                  className={`block py-3.5 font-serif text-xl text-navy hover:text-link ${current ? "text-link underline decoration-turquoise decoration-1 underline-offset-8" : ""}`}
                 >
                   {label}
                 </Link>
@@ -79,7 +79,7 @@ export function SiteNav({ links, quick }: { links: NavLink[]; quick: NavLink[] }
       </nav>
 
       <nav aria-label="Quick links" className="order-3 ml-auto hidden lg:block">
-        <ul className="flex items-center gap-8 text-[15px] tracking-[0.08em]">
+        <ul className="flex items-center gap-7 text-sm tracking-[0.08em] 2xl:text-[15px]">
           {quick.map(({ href, label }) => {
             const current = isCurrent(pathname, href);
             return (

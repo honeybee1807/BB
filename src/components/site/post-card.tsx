@@ -30,7 +30,7 @@ export function PostCard({ post, headingLevel = 3 }: { post: Post; headingLevel?
             <time dateTime={post.published_at}>{formatLongDate(post.published_at)}</time>
           </p>
         )}
-        <Heading className="mt-2 font-serif text-[26px] leading-snug text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+        <Heading className="mt-2 font-serif text-[22px] leading-snug 2xl:text-[26px] text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
           {post.title}
         </Heading>
         {post.excerpt && (

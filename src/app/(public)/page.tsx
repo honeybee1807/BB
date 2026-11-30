@@ -129,25 +129,33 @@ export default async function HomePage() {
 
       <section
         aria-labelledby="hero-heading"
-        className="on-dark relative flex min-h-[max(520px,calc(100svh-76px))] items-center overflow-hidden bg-navy-deep"
+        className="on-dark relative flex min-h-[max(440px,70svh)] 2xl:min-h-[max(520px,calc(100svh-76px))] items-center overflow-hidden bg-navy-deep"
       >
         <Image src={PHOTOS.hero} alt="" fill preload sizes="100vw" className="object-cover" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-b from-navy/25 via-navy/30 to-navy/55" />
         <div className="relative mx-auto max-w-4xl px-5 py-20 text-center text-white sm:px-8">
-          <p className="font-serif text-lg tracking-[0.04em] uppercase sm:text-[22px]">Halal-conscious holiday homes</p>
-          <h1 id="hero-heading" className="mt-5 font-serif text-[clamp(3rem,1.6rem+5vw,5.6rem)] leading-[1.02]">
+          <p className="font-serif text-base tracking-[0.04em] uppercase sm:text-lg 2xl:text-[22px]">
+            Halal-conscious holiday homes
+          </p>
+          <h1
+            id="hero-heading"
+            className="mt-5 font-serif text-[clamp(2.4rem,1.3rem+3.6vw,4.2rem)] 2xl:text-[5.6rem] leading-[1.02]"
+          >
             Coast to mountain.
           </h1>
-          <p className="mx-auto mt-7 max-w-2xl text-[17px] leading-relaxed tracking-[0.02em] sm:text-xl">
+          <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed tracking-[0.02em] sm:text-lg 2xl:text-xl">
             Exceptional stays. Cherished memories. Handpicked holiday homes and resorts in South Africa, each one
             personally checked.
           </p>
           <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row sm:gap-6">
-            <Link href="/properties" className="btn-glass py-4 text-lg sm:min-w-64">
+            <Link href="/properties" className="btn-glass py-3.5 text-base sm:min-w-56 2xl:py-4 2xl:text-lg">
               <Search aria-hidden strokeWidth={1.5} className="size-5" />
               Find a stay
             </Link>
-            <Link href="#inquiry" className="btn border border-white/80 py-4 text-lg sm:min-w-72">
+            <Link
+              href="#inquiry"
+              className="btn border border-white/80 py-3.5 text-base sm:min-w-64 2xl:py-4 2xl:text-lg"
+            >
               Let us find your stay
             </Link>
           </div>
@@ -156,7 +164,7 @@ export default async function HomePage() {
       </section>
 
       {regions.length > 0 && (
-        <section aria-labelledby="regions-heading" className="py-20 lg:py-28">
+        <section aria-labelledby="regions-heading" className="py-14 lg:py-20 2xl:py-28">
           <div className="px-5 sm:px-8">
             <SectionHeading id="regions-heading" title="Handpicked, from the coast to the mountains" centered>
               <p>
@@ -169,7 +177,7 @@ export default async function HomePage() {
               </p>
             </SectionHeading>
           </div>
-          <div className="mt-12">
+          <div className="mt-10 2xl:mt-12">
             <Carousel label="Regions">
               {regions.map((r) => (
                 <li key={r.id} className={cardWidth}>
@@ -185,7 +193,7 @@ export default async function HomePage() {
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <h3 className="mt-7 font-serif text-[40px] leading-none text-navy">{r.name}</h3>
+                    <h3 className="mt-7 font-serif text-[28px] leading-none text-navy 2xl:text-[40px]">{r.name}</h3>
                     {r.description && (
                       <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-ink">{r.description}</p>
                     )}
@@ -202,12 +210,15 @@ export default async function HomePage() {
 
       {spreads.map((s, i) => (
         <section key={s.id} aria-labelledby={s.id} className="grid bg-mist md:grid-cols-2">
-          <div className={`relative min-h-[320px] md:min-h-[560px] ${i % 2 ? "md:order-last" : ""}`}>
+          <div className={`relative min-h-[320px] md:min-h-[420px] 2xl:min-h-[560px] ${i % 2 ? "md:order-last" : ""}`}>
             <Image src={s.photo} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
-          <div className="flex items-center px-5 py-14 sm:px-12 lg:px-24">
+          <div className="flex items-center px-5 py-14 sm:px-12 lg:px-16 2xl:px-24">
             <div className="flex max-w-xl flex-col gap-4 text-[15px] leading-[1.8] tracking-[0.01em] text-ink">
-              <h2 id={s.id} className="mb-2 font-serif text-[36px] leading-tight text-navy sm:text-[46px]">
+              <h2
+                id={s.id}
+                className="mb-2 font-serif text-[28px] leading-tight text-navy sm:text-[34px] 2xl:text-[46px]"
+              >
                 {s.title}
               </h2>
               {s.text.map((t) => (
@@ -221,13 +232,13 @@ export default async function HomePage() {
         </section>
       ))}
 
-      <section aria-labelledby="collections-heading" className="py-20 lg:py-28">
+      <section aria-labelledby="collections-heading" className="py-14 lg:py-20 2xl:py-28">
         <div className="px-5 sm:px-8">
           <SectionHeading id="collections-heading" title="Find a stay that suits you" centered>
             <p>Start with the kind of stay you have in mind. Each one opens our homes already filtered for you.</p>
           </SectionHeading>
         </div>
-        <div className="mt-12">
+        <div className="mt-10 2xl:mt-12">
           <Carousel label="Collections">
             {COLLECTIONS.map((c) => (
               <li key={c.title} className={cardWidth}>
@@ -241,7 +252,7 @@ export default async function HomePage() {
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h3 className="mt-7 font-serif text-[32px] leading-none text-navy">{c.title}</h3>
+                  <h3 className="mt-7 font-serif text-[24px] leading-none text-navy 2xl:text-[32px]">{c.title}</h3>
                   <p className="mt-4 text-[15px] leading-relaxed text-ink">
                     {c.text}{" "}
                     <span className="underline underline-offset-4 decoration-turquoise group-hover:text-link">
@@ -255,7 +266,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section aria-labelledby="featured-heading" className="border-t border-line py-20 lg:py-28">
+      <section aria-labelledby="featured-heading" className="border-t border-line py-14 lg:py-20 2xl:py-28">
         <div className="px-5 sm:px-8">
           <SectionHeading id="featured-heading" title="Featured properties" centered>
             <p>
@@ -272,7 +283,7 @@ export default async function HomePage() {
           </SectionHeading>
         </div>
         {featured.length > 0 ? (
-          <div className="mt-12">
+          <div className="mt-10 2xl:mt-12">
             <Carousel label="Featured properties">
               {featured.map((property) => (
                 <li key={property.id} className={cardWidth}>
@@ -282,7 +293,7 @@ export default async function HomePage() {
             </Carousel>
           </div>
         ) : (
-          <p className="mx-auto mt-12 max-w-xl px-5 text-center text-muted">
+          <p className="mx-auto mt-10 2xl:mt-12 max-w-xl px-5 text-center text-muted">
             New homes are being added. Send us an inquiry and we&apos;ll suggest something that suits you.
           </p>
         )}
@@ -305,8 +316,11 @@ export default async function HomePage() {
             />
           </div>
           <div className="bg-mist px-5 py-14 text-center sm:px-12 lg:py-20">
-            <p className="font-serif text-lg tracking-[0.04em] text-muted uppercase">In the spotlight</p>
-            <h2 id="spotlight-heading" className="mt-3 font-serif text-[36px] leading-tight text-navy sm:text-[48px]">
+            <p className="font-serif text-base tracking-[0.04em] text-muted uppercase 2xl:text-lg">In the spotlight</p>
+            <h2
+              id="spotlight-heading"
+              className="mt-3 font-serif text-[28px] leading-tight text-navy sm:text-[34px] 2xl:text-[46px]"
+            >
               {spotlight.name}
             </h2>
             {spotlight.description && (
@@ -319,7 +333,7 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section aria-labelledby="trust-heading" className="px-5 py-20 sm:px-8 lg:py-24">
+      <section aria-labelledby="trust-heading" className="px-5 py-14 sm:px-8 lg:py-16 2xl:py-24">
         <h2 id="trust-heading" className="sr-only">
           Why book with us
         </h2>
@@ -328,12 +342,12 @@ export default async function HomePage() {
 
       <section
         aria-labelledby="band-heading"
-        className="on-dark relative flex min-h-[440px] items-center justify-center overflow-hidden"
+        className="on-dark relative flex min-h-[340px] items-center justify-center 2xl:min-h-[440px] overflow-hidden"
       >
         <Image src={PHOTOS.band} alt="" fill sizes="100vw" className="object-cover" />
         <div aria-hidden className="absolute inset-0 bg-navy/55" />
         <div className="relative max-w-2xl px-5 py-20 text-center text-white">
-          <h2 id="band-heading" className="font-serif text-[36px] leading-tight sm:text-[52px]">
+          <h2 id="band-heading" className="font-serif text-[28px] leading-tight sm:text-[38px] 2xl:text-[52px]">
             Planning a family break?
           </h2>
           <p className="mt-5 text-[15px] leading-[1.8] tracking-[0.02em]">
@@ -346,11 +360,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section id="inquiry" aria-label="Send an inquiry" className="scroll-mt-[76px] bg-mist">
+      <section id="inquiry" aria-label="Send an inquiry" className="scroll-mt-16 2xl:scroll-mt-[76px] bg-mist">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-20 lg:py-28">
           <div className="max-w-xl lg:pt-10">
-            <p className="font-serif text-lg tracking-[0.04em] text-muted uppercase">Plan your stay</p>
-            <p className="mt-3 font-serif text-[36px] leading-tight text-navy sm:text-[46px]">Let us find your stay</p>
+            <p className="font-serif text-base tracking-[0.04em] text-muted uppercase 2xl:text-lg">Plan your stay</p>
+            <p className="mt-3 font-serif text-[28px] leading-tight text-navy sm:text-[34px] 2xl:text-[46px]">
+              Let us find your stay
+            </p>
             <p className="mt-6 text-[15px] leading-[1.8] text-ink">
               Tell us your dates, how many people are coming and anything you need, such as halal accommodation, a
               ground-floor room or space for a cot. We read every inquiry personally and reply by email or phone.
@@ -364,15 +380,18 @@ export default async function HomePage() {
 
       <section aria-labelledby="faq-heading" className="border-t border-line px-5 py-20 sm:px-8 lg:py-28">
         <div className="text-center">
-          <p className="font-serif text-lg tracking-[0.04em] text-muted uppercase">Good to know</p>
-          <h2 id="faq-heading" className="mt-3 font-serif text-[34px] leading-tight text-navy sm:text-[44px]">
+          <p className="font-serif text-base tracking-[0.04em] text-muted uppercase 2xl:text-lg">Good to know</p>
+          <h2
+            id="faq-heading"
+            className="mt-3 font-serif text-[28px] leading-tight text-navy sm:text-[34px] 2xl:text-[46px]"
+          >
             Frequently asked questions
           </h2>
         </div>
-        <div className="mx-auto mt-12 max-w-4xl border-t border-line">
+        <div className="mx-auto mt-10 2xl:mt-12 max-w-4xl border-t border-line">
           {QUESTIONS.map(({ q, a }) => (
             <details key={q} className="group border-b border-line">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-2 py-7 font-serif text-[22px] text-navy sm:px-6 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-2 py-5 font-serif text-[19px] text-navy 2xl:py-7 2xl:text-[22px] sm:px-6 [&::-webkit-details-marker]:hidden">
                 {q}
                 <Plus
                   aria-hidden
@@ -387,13 +406,13 @@ export default async function HomePage() {
       </section>
 
       {posts.length > 0 && (
-        <section aria-labelledby="journal-heading" className="bg-mist py-20 lg:py-28">
+        <section aria-labelledby="journal-heading" className="bg-mist py-14 lg:py-20 2xl:py-28">
           <div className="px-5 sm:px-8">
             <SectionHeading id="journal-heading" title="From the journal" centered>
               <p>Travel ideas, local tips and guides to halal-friendly holidays in South Africa.</p>
             </SectionHeading>
           </div>
-          <div className="mx-auto mt-12 max-w-[1440px]">
+          <div className="mx-auto mt-10 2xl:mt-12 max-w-[1440px]">
             <Carousel label="Journal stories">
               {posts.slice(0, 6).map((post) => (
                 <li key={post.id} className="w-[86%] shrink-0 snap-start sm:w-[60%] lg:w-[calc(50%-18px)]">

@@ -76,7 +76,7 @@ export function InquiryCard({
       className={`rounded-md bg-white shadow-[0_20px_50px_-20px_rgb(0_0_0/0.35)] ${className}`}
     >
       <div className="border-b border-line px-6 pt-8 pb-6 text-center">
-        <h2 id="inquiry-heading" className="font-serif text-[30px] leading-tight text-navy">
+        <h2 id="inquiry-heading" className="font-serif text-[26px] leading-tight text-navy 2xl:text-[30px]">
           Inquiry form
         </h2>
         <p className="mt-2 text-[14px] text-muted">We&apos;ll help you find the perfect stay.</p>

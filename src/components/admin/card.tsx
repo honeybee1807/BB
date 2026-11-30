@@ -21,11 +21,11 @@ export function AdminCard({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`scroll-mt-6 rounded-card bg-white p-5 shadow-[0_10px_30px_-22px_rgb(9_43_80/0.45)] ring-1 ring-line sm:p-8 ${className}`}
+      className={`scroll-mt-6 rounded-card bg-white p-5 shadow-[0_10px_30px_-22px_rgb(9_43_80/0.45)] ring-1 ring-line sm:p-6 2xl:p-8 ${className}`}
     >
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-5 flex flex-wrap items-start justify-between gap-4 2xl:mb-6">
         <div className="min-w-0">
-          <h2 id={headingId} className="font-serif text-[26px] leading-tight text-navy sm:text-[30px]">
+          <h2 id={headingId} className="font-serif text-[22px] leading-tight text-navy sm:text-[24px] 2xl:text-[30px]">
             {title}
           </h2>
           {description && <p className="mt-1.5 text-sm text-muted">{description}</p>}

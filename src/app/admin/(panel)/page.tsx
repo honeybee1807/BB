@@ -39,7 +39,7 @@ function Stat({ label, value, note }: { label: string; value: number; note: stri
   return (
     <li className="rounded-card bg-white p-6 ring-1 ring-line sm:p-8">
       <p className="text-sm font-medium text-muted">{label}</p>
-      <p className="mt-6 font-serif text-[52px] leading-none text-navy">{twoDigits(value)}</p>
+      <p className="mt-4 font-serif text-[40px] leading-none text-navy 2xl:mt-6 2xl:text-[52px]">{twoDigits(value)}</p>
       <p className="mt-4 text-sm font-semibold text-link">{note}</p>
     </li>
   );
@@ -62,7 +62,7 @@ function ActivityList({
         const Icon = ICONS[kind];
         return (
           <li key={a.id} className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-frost text-navy">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-frost text-navy 2xl:size-11">
               <Icon aria-hidden strokeWidth={1.5} className="size-5" />
             </span>
             <span className="min-w-0">
@@ -127,7 +127,7 @@ export default async function OverviewPage() {
               >
                 <span
                   aria-hidden
-                  className="flex size-11 shrink-0 items-center justify-center rounded-full bg-frost font-serif text-lg text-navy"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-full bg-frost font-serif text-base text-navy 2xl:size-11 2xl:text-lg"
                 >
                   {initials(r.guest_name).slice(0, 1)}
                 </span>
