@@ -186,7 +186,7 @@ jobs:
             if echo "$csp" | grep -q "unsafe-eval"; then line="$line, CSP allows unsafe-eval"; bad=1; fi
             report="$report$line"$'\n'
           }
-          for path in / /properties /properties/breakers-sea-view-apartment /regions/umhlanga \
+          for path in / /properties /properties/beach-retreat /regions/umhlanga \
             /regions/umhlanga/breakers-resort /about /contact /privacy /journal \
             /journal/placeholder-planning-a-halal-friendly-beach-holiday /admin/login; do
             probe 200 "$path"
@@ -206,10 +206,10 @@ jobs:
           curl -sSI http://localhost:3000/ | tr -d '\r' \
             | grep -iE '^(content-security-policy|strict-transport-security|x-content-type-options|referrer-policy|permissions-policy|x-frame-options):'
           # Whether the property page's first HTML carries the content or only the loading text, and how fast it starts.
-          home=/properties/breakers-sea-view-apartment
+          home=/properties/beach-retreat
           html="$(curl -s "http://localhost:3000$home")"
           if echo "$html" | grep -q "Loading the home"; then report="${report}$home: loading text in the HTML"$'\n'; fi
-          if echo "$html" | grep -q "Breakers Sea View Apartment</h1>"; then report="${report}$home: heading in the HTML"$'\n'; fi
+          if echo "$html" | grep -q "Beach Retreat</h1>"; then report="${report}$home: heading in the HTML"$'\n'; fi
           # /about has no route check, so the gap between the two is roughly what the check costs.
           for path in $home /about; do
             ttfb="$(for i in 1 2 3 4 5; do curl -s -o /dev/null -w '%{time_starttransfer}s ' "http://localhost:3000$path"; done)"
@@ -243,7 +243,7 @@ jobs:
           dir="$RUNNER_TEMP/lighthouse"
           mkdir -p "$dir"
           report="lighthouse $(npx --yes lighthouse --version)"$'\n'
-          for page in / /properties/breakers-sea-view-apartment; do
+          for page in / /properties/beach-retreat; do
             for form in mobile desktop; do
               preset=""
               if [ "$form" = desktop ]; then preset="--preset=desktop"; fi
