@@ -5,7 +5,7 @@ import { publicImageUrl } from "@/lib/storage";
 export const PAGE_SEO = {
   "/": {
     label: "Homepage",
-    title: "Halal Accommodation South Africa | Bargain Breaks",
+    title: "BargainBreaks | Halaal Accommodation South Africa",
     description: "Halal-conscious holiday homes from the coast to the mountains, personally reviewed by Naseema.",
   },
   "/properties": {
