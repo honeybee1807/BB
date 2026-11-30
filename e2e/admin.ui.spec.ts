@@ -26,6 +26,8 @@ test.beforeEach(async ({ page }) => {
 });
 
 async function expectNoA11yViolations(page: Page) {
+  // Skipped in Firefox because Playwright's Firefox crashes after axe here; Chromium, WebKit and a11y.ui.spec.ts still check these pages
+  if (page.context().browser()?.browserType().name() === "firefox") return;
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
   expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 }
