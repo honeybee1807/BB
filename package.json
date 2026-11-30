@@ -29,6 +29,7 @@
     "test:api": "vitest run --config vitest.api.config.ts",
     "seed:demo": "node scripts/dev/demo-data.ts add",
     "seed:demo:remove": "node scripts/dev/demo-data.ts remove",
+    "homes:import": "node scripts/import-homes.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
