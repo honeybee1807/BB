@@ -227,7 +227,7 @@ jobs:
         run: |
           set +e
           export PLAYWRIGHT_JSON_OUTPUT_NAME="$RUNNER_TEMP/results.json"
-          npx playwright test e2e/publish-status.spec.ts e2e/csp.spec.ts --project desktop-chromium --retries 1 --reporter list,github,json 2>&1 | tee "$RUNNER_TEMP/out.log"; status=${PIPESTATUS[0]}
+          npx playwright test e2e/publish-status.spec.ts e2e/content.spec.ts e2e/delete-home.spec.ts e2e/csp.spec.ts --project desktop-chromium --retries 1 --reporter list,github,json 2>&1 | tee "$RUNNER_TEMP/out.log"; status=${PIPESTATUS[0]}
           sed -n '/^  [0-9]* \(passed\|failed\|flaky\|skipped\|interrupted\|did not run\)/,$p' "$RUNNER_TEMP/out.log" | head -n 60 | eval "$NOTE"
           eval "$DETAILS"
           eval "$LOADING"

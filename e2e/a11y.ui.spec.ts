@@ -106,10 +106,12 @@ test("admin pages have no accessibility violations", async ({ browser }) => {
   await context.close();
 });
 
-test("the skip link is the first stop and moves focus to the content", async ({ page }) => {
+test("the skip link is the first stop and moves focus to the content", async ({ page, browserName }) => {
+  // Safari only tabs to links with Option held, unless the user changes its keyboard setting
+  const tab = browserName === "webkit" ? "Alt+Tab" : "Tab";
   for (const path of ["/", `/properties/${paths.property}`]) {
     await page.goto(path);
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(tab);
     const skip = page.getByRole("link", { name: "Skip to content" });
     await expect(skip).toBeFocused();
     await page.keyboard.press("Enter");
