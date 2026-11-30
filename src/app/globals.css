@@ -38,30 +38,29 @@
   --bb-focus: #ffffff;
 }
 
-/* Light panels inside a dark bar. */
-.on-dark .on-light {
-  --bb-focus: #6b7055;
-}
-
-/* The public site: olive bars, stone bands and near-black serif headings, as the client chose.
-   The olive is a shade darker than the reference so white text on it passes WCAG AA. */
+/* The public site palette: deep navy, ocean teal, turquoise, champagne gold and warm ivory.
+   Teal fills carry white text; teal text uses the deeper link tone, which passes WCAG AA on ivory.
+   Turquoise and gold are for decoration, never small text on light backgrounds. */
 .site-theme {
-  --bb-navy: #262a24;
-  --bb-navy-hover: #3b4038;
-  --bb-navy-deep: #1f231d;
-  --bb-teal: #6b7055;
-  --bb-teal-hover: #5a5f46;
-  --bb-teal-light: #eeefe8;
-  --bb-sand: #d4d2c4;
-  --bb-sand-light: #f4f3ef;
-  --bb-gold: #b9bba6;
-  --bb-ink: #262626;
-  --bb-muted: #5e5e57;
-  --bb-mist: #ebe9e5;
-  --bb-frost: #f4f3ef;
-  --bb-line: #dcd9d2;
-  --bb-field: #8b8b80;
-  --bb-focus: #6b7055;
+  --bb-navy: #092b50;
+  --bb-navy-hover: #0e3a68;
+  --bb-navy-deep: #061f3a;
+  --bb-teal: #087f85;
+  --bb-teal-hover: #066a6f;
+  --bb-teal-light: #e3f3f2;
+  --bb-link: #066a6f;
+  --bb-turquoise: #32b5ba;
+  --bb-gold: #c5a46d;
+  --bb-paper: #f8f5ee;
+  --bb-sand: #eadfc9;
+  --bb-sand-light: #fbf8f1;
+  --bb-ink: #1c2a3a;
+  --bb-muted: #4f5d6e;
+  --bb-mist: #efe9dc;
+  --bb-frost: #fdfbf7;
+  --bb-line: #e2dacb;
+  --bb-field: #8a8577;
+  --bb-focus: #066a6f;
   --bb-sans: var(--font-montserrat);
   --bb-serif: var(--font-baskerville);
   font-family: var(--bb-sans);
@@ -99,6 +98,8 @@
   --color-teal: var(--bb-teal);
   --color-teal-hover: var(--bb-teal-hover);
   --color-teal-light: var(--bb-teal-light);
+  --color-link: var(--bb-link);
+  --color-turquoise: var(--bb-turquoise);
   --color-sand: var(--bb-sand);
   --color-sand-light: var(--bb-sand-light);
   --color-gold: var(--bb-gold);
@@ -158,7 +159,12 @@ body {
 
   /* for buttons laid over a photo */
   .btn-glass {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white bg-black/25 px-7 py-3 text-[15px] text-white transition-colors duration-150 hover:bg-black/40;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white bg-navy/30 px-7 py-3 text-[15px] text-white transition-colors duration-150 hover:bg-navy/55;
+  }
+
+  /* for buttons on a teal or navy band */
+  .btn-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-md bg-white px-7 py-3 text-[15px] text-navy transition-colors duration-150 hover:bg-paper;
   }
 }
 

@@ -54,7 +54,7 @@ export function PriceFrom({ amount, className = "" }: { amount: number | null; c
   if (amount === null) return null;
   return (
     <p className={`text-sm text-muted ${className}`}>
-      From <span className="text-lg font-semibold text-teal">{formatRand(amount)}</span> / night
+      From <span className="text-lg font-semibold text-link">{formatRand(amount)}</span> / night
     </p>
   );
 }

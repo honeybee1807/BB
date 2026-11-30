@@ -5,6 +5,7 @@ import Link from "next/link";
 import { listRegions } from "@/lib/data/public";
 import { contactLinks } from "@/lib/site";
 import { ContactList } from "./contact-list";
+import { Wave } from "./ornaments";
 import { navLinks } from "./site-header";
 
 async function CurrentYear() {
@@ -16,11 +17,11 @@ async function CurrentYear() {
 function FooterLinks({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h2 className="font-serif text-[28px] leading-none uppercase">{title}</h2>
+      <h2 className="font-serif text-[28px] leading-none text-gold uppercase">{title}</h2>
       <ul className="mt-5 flex flex-col gap-3 text-[15px]">
         {links.map(({ href, label }) => (
           <li key={href}>
-            <Link href={href} className="hover:underline hover:underline-offset-4">
+            <Link href={href} className="hover:text-turquoise hover:underline hover:underline-offset-4">
               {label}
             </Link>
           </li>
@@ -42,33 +43,34 @@ export async function SiteFooter() {
   ];
   return (
     <footer>
-      <section aria-labelledby="footer-inquiry-heading" className="bg-sand">
+      <Wave className="-mb-px text-teal" />
+      <section aria-labelledby="footer-inquiry-heading" className="on-dark bg-teal text-white">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-8 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between lg:py-20">
           <div className="max-w-2xl">
-            <h2 id="footer-inquiry-heading" className="font-serif text-[32px] leading-tight text-navy sm:text-[38px]">
+            <h2 id="footer-inquiry-heading" className="font-serif text-[32px] leading-tight sm:text-[38px]">
               Let us find your stay
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed tracking-[0.02em] text-ink">
+            <p className="mt-4 text-[15px] leading-relaxed tracking-[0.02em]">
               Tell us where you would like to go, when, and who is coming. We read every inquiry personally and reply
               with homes that suit you.
             </p>
           </div>
-          <Link href="/contact" className="btn shrink-0 self-start md:self-auto">
+          <Link href="/contact" className="btn-light shrink-0 self-start md:self-auto">
             Send an inquiry
             <ArrowRight aria-hidden strokeWidth={1.5} className="size-4" />
           </Link>
         </div>
       </section>
 
-      <div className="on-dark bg-teal text-white">
+      <div className="on-dark bg-navy text-white">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-5 pt-16 pb-10 sm:px-8 md:grid-cols-3">
           <div>
-            <h2 className="font-serif text-[28px] leading-none uppercase">Contact us</h2>
+            <h2 className="font-serif text-[28px] leading-none text-gold uppercase">Contact us</h2>
             {contactLinks().length > 0 ? (
               <ContactList className="mt-5 text-[15px]" />
             ) : (
               <p className="mt-5 max-w-xs text-[15px] leading-relaxed">
-                <Link href="/contact" className="underline underline-offset-4">
+                <Link href="/contact" className="underline decoration-turquoise underline-offset-4">
                   Send us an inquiry
                 </Link>{" "}
                 and we will reply by email or phone.

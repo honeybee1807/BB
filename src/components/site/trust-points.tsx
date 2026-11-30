@@ -20,7 +20,7 @@ const POINTS = [
 export function TrustPoints({ className = "", headingLevel = 3 }: { className?: string; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <ul className={`grid divide-y divide-line ${className}`}>
+    <ul className={`grid divide-y divide-gold/50 ${className}`}>
       {POINTS.map(({ eyebrow, title, text }) => (
         <li key={title} className="px-6 py-8 text-center lg:px-12">
           <p className="font-serif text-[15px] tracking-[0.06em] text-muted uppercase">{eyebrow}</p>

@@ -72,7 +72,7 @@ async function PostView({ params }: { params: PageProps<"/journal/[slug]">["para
           <Image src={image} alt="" fill unoptimized preload className="object-cover" />
         </div>
       )}
-      <div className="mt-10 flex flex-col gap-5 text-[17px] leading-relaxed text-ink [&_a]:text-teal [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-gold [&_blockquote]:pl-5 [&_blockquote]:italic [&_h2]:mt-6 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:text-navy [&_h3]:mt-4 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:text-navy [&_li]:ml-6 [&_ol]:list-decimal [&_ul]:list-disc">
+      <div className="mt-10 flex flex-col gap-5 text-[17px] leading-relaxed text-ink [&_a]:text-link [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-gold [&_blockquote]:pl-5 [&_blockquote]:italic [&_h2]:mt-6 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:text-navy [&_h3]:mt-4 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:text-navy [&_li]:ml-6 [&_ol]:list-decimal [&_ul]:list-disc">
         <Markdown skipHtml components={{ h1: "h2" }}>
           {post.body_md}
         </Markdown>

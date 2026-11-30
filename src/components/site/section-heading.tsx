@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { Arch } from "./ornaments";
 
 export function SectionHeading({
   id,
@@ -20,6 +21,7 @@ export function SectionHeading({
   const Heading = level === 1 ? "h1" : "h2";
   return (
     <div className={centered ? "mx-auto max-w-3xl text-center" : ""}>
+      {centered && <Arch className="mx-auto mb-5" />}
       <div
         className={`flex gap-x-6 gap-y-3 ${centered ? "flex-col items-center" : "flex-wrap items-end justify-between"}`}
       >
@@ -29,7 +31,7 @@ export function SectionHeading({
         {link && (
           <Link
             href={link.href}
-            className="group inline-flex items-center gap-2 pb-1.5 text-[15px] text-navy underline underline-offset-4 hover:text-teal"
+            className="group inline-flex items-center gap-2 pb-1.5 text-[15px] text-navy underline underline-offset-4 hover:text-link"
           >
             {link.label}
             <ArrowRight

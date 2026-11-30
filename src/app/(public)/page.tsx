@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Carousel } from "@/components/site/carousel";
+import { Wave } from "@/components/site/ornaments";
 import { InquiryCard } from "@/components/site/inquiry-form";
 import { JsonLd } from "@/components/site/json-ld";
 import { PostCard } from "@/components/site/post-card";
@@ -131,7 +132,7 @@ export default async function HomePage() {
         className="on-dark relative flex min-h-[max(520px,calc(100svh-76px))] items-center overflow-hidden bg-navy-deep"
       >
         <Image src={PHOTOS.hero} alt="" fill preload sizes="100vw" className="object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-black/35" />
+        <div aria-hidden className="absolute inset-0 bg-linear-to-b from-navy/25 via-navy/30 to-navy/55" />
         <div className="relative mx-auto max-w-4xl px-5 py-20 text-center text-white sm:px-8">
           <p className="font-serif text-lg tracking-[0.04em] uppercase sm:text-[22px]">Halal-conscious holiday homes</p>
           <h1 id="hero-heading" className="mt-5 font-serif text-[clamp(3rem,1.6rem+5vw,5.6rem)] leading-[1.02]">
@@ -151,6 +152,7 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
+        <Wave className="absolute inset-x-0 -bottom-px text-paper" />
       </section>
 
       {regions.length > 0 && (
@@ -187,7 +189,7 @@ export default async function HomePage() {
                     {r.description && (
                       <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-ink">{r.description}</p>
                     )}
-                    <span className="mt-3 inline-block text-[15px] text-ink underline underline-offset-4 group-hover:text-teal">
+                    <span className="mt-3 inline-block text-[15px] text-ink underline underline-offset-4 decoration-turquoise group-hover:text-link">
                       Explore {r.name}
                     </span>
                   </Link>
@@ -242,7 +244,7 @@ export default async function HomePage() {
                   <h3 className="mt-7 font-serif text-[32px] leading-none text-navy">{c.title}</h3>
                   <p className="mt-4 text-[15px] leading-relaxed text-ink">
                     {c.text}{" "}
-                    <span className="underline underline-offset-4 group-hover:text-teal">
+                    <span className="underline underline-offset-4 decoration-turquoise group-hover:text-link">
                       See {c.title.toLowerCase()}
                     </span>
                   </p>
@@ -262,7 +264,7 @@ export default async function HomePage() {
             </p>
             <Link
               href="/properties"
-              className="mt-5 inline-flex items-center gap-2 text-[15px] text-navy underline underline-offset-4 hover:text-teal"
+              className="mt-5 inline-flex items-center gap-2 text-[15px] text-navy underline underline-offset-4 hover:text-link"
             >
               View all properties
               <ArrowRight aria-hidden strokeWidth={1.5} className="size-4" />
@@ -329,7 +331,7 @@ export default async function HomePage() {
         className="on-dark relative flex min-h-[440px] items-center justify-center overflow-hidden"
       >
         <Image src={PHOTOS.band} alt="" fill sizes="100vw" className="object-cover" />
-        <div aria-hidden className="absolute inset-0 bg-black/45" />
+        <div aria-hidden className="absolute inset-0 bg-navy/55" />
         <div className="relative max-w-2xl px-5 py-20 text-center text-white">
           <h2 id="band-heading" className="font-serif text-[36px] leading-tight sm:text-[52px]">
             Planning a family break?

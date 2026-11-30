@@ -42,14 +42,14 @@ export function Carousel({ label, children }: { label: string; children: React.R
 
   const fits = view.size >= 0.999;
   const arrow =
-    "absolute top-[38%] z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-navy shadow-md transition-opacity duration-150 hover:bg-white disabled:pointer-events-none disabled:opacity-0 sm:flex";
+    "absolute top-[38%] z-10 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-navy shadow-md transition-opacity duration-150 hover:bg-white hover:text-link disabled:pointer-events-none disabled:opacity-0 sm:flex";
 
   return (
     <div className="relative">
       {!fits && (
         <div aria-hidden className="mx-auto mb-10 h-px w-[min(360px,60%)] bg-line">
           <div
-            className="h-0.5 -translate-y-px bg-navy transition-[margin] duration-150"
+            className="h-0.5 -translate-y-px bg-turquoise transition-[margin] duration-150"
             style={{ width: `${view.size * 100}%`, marginLeft: `${view.start * 100}%` }}
           />
         </div>
