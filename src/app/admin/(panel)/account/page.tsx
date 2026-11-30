@@ -21,7 +21,7 @@ export default async function AccountPage() {
         </h2>
         {identity.hasVerifiedFactor ? (
           <p className="mt-2 text-sm text-muted">
-            <span className="font-medium text-teal">On.</span> Each sign-in asks for a code from your authenticator app.
+            <span className="font-medium text-link">On.</span> Each sign-in asks for a code from your authenticator app.
           </p>
         ) : (
           <div className="mt-2 flex flex-col gap-4">

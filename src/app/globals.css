@@ -66,29 +66,37 @@
   font-family: var(--bb-sans);
 }
 
-/* The admin has its own palette; the public site keeps the one above. The accent and muted
-   tones are a shade darker than the design so small text still passes WCAG AA. */
+/* The admin uses the same palette and fonts as the public site, on a calmer layout.
+   Teal text uses the deeper link tone so small text passes WCAG AA on ivory. */
 .admin-theme {
-  --bb-navy: #12386b;
-  --bb-navy-hover: #0d2c56;
-  --bb-navy-deep: #152854;
-  --bb-side-active: #284269;
-  --bb-side-text: #c9d6e8;
-  --bb-side-label: #8fa6c4;
-  --bb-teal: #2468a3;
-  --bb-teal-hover: #1c5689;
-  --bb-teal-light: #edf5fb;
-  --bb-sand: #bcd6ee;
-  --bb-sand-light: #e0f0fb;
-  --bb-ink: #17304f;
-  --bb-muted: #5a6b82;
-  --bb-frost: #edf5fb;
-  --bb-admin-bg: #f4f8fc;
-  --bb-line: #d7e6f2;
-  --bb-field: #768aa3;
+  --bb-navy: #092b50;
+  --bb-navy-hover: #0e3a68;
+  --bb-navy-deep: #092b50;
+  --bb-side-active: #16426f;
+  --bb-side-text: #d5dee8;
+  --bb-side-label: #c5a46d;
+  --bb-teal: #087f85;
+  --bb-teal-hover: #066a6f;
+  --bb-teal-light: #e3f3f2;
+  --bb-link: #066a6f;
+  --bb-turquoise: #32b5ba;
+  --bb-gold: #c5a46d;
+  --bb-paper: #f8f5ee;
+  --bb-sand: #eadfc9;
+  --bb-sand-light: #fbf6ec;
+  --bb-ink: #1c2a3a;
+  --bb-muted: #4f5d6e;
+  --bb-mist: #efe9dc;
+  --bb-frost: #eef6f5;
+  --bb-admin-bg: #f8f5ee;
+  --bb-line: #e2dacb;
+  --bb-field: #8a8577;
   --bb-open: #ffffff;
-  --bb-blocked: #12386b;
-  --bb-focus: #2468a3;
+  --bb-blocked: #092b50;
+  --bb-focus: #066a6f;
+  --bb-sans: var(--font-montserrat);
+  --bb-serif: var(--font-baskerville);
+  font-family: var(--bb-sans);
 }
 
 @theme inline {
@@ -126,7 +134,7 @@
   --font-serif: var(--bb-serif, var(--font-heading)), ui-serif, Georgia, serif;
 
   --radius-public: 2px;
-  --radius-card: 22px;
+  --radius-card: 12px;
   --radius-pill: 9999px;
 
   --tracking-display: 0.18em;

@@ -48,7 +48,7 @@ function isActive(pathname: string, item: NavItem): boolean {
 
 function Logo({ className = "" }: { className?: string }) {
   return (
-    <div className={`rounded-2xl bg-white p-3 ${className}`}>
+    <div className={`rounded-md bg-white p-3 ${className}`}>
       <Image
         src="/images/logo.webp"
         alt="Bargain Breaks"
@@ -64,10 +64,10 @@ function Logo({ className = "" }: { className?: string }) {
 function UserMenu({ user, onNavigate }: { user: ShellUser; onNavigate: () => void }) {
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger className="flex w-full items-center gap-3 rounded-xl p-2 text-left hover:bg-white/5">
+      <DropdownMenu.Trigger className="flex w-full items-center gap-3 rounded-md p-2 text-left hover:bg-white/5">
         <span
           aria-hidden
-          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-side-active font-serif text-lg text-white"
+          className="flex size-11 shrink-0 items-center justify-center rounded-full bg-side-active font-serif text-lg text-white ring-1 ring-gold/60"
         >
           {initials(user.fullName).slice(0, 1)}
         </span>
@@ -82,13 +82,13 @@ function UserMenu({ user, onNavigate }: { user: ShellUser; onNavigate: () => voi
           side="top"
           align="start"
           sideOffset={8}
-          className="admin-theme z-50 min-w-52 rounded-xl bg-white p-1 text-sm text-ink shadow-lg ring-1 ring-line"
+          className="admin-theme z-50 min-w-52 rounded-md bg-white p-1 text-sm text-ink shadow-lg ring-1 ring-line"
         >
           <DropdownMenu.Item asChild>
             <Link
               href="/admin/account"
               onClick={onNavigate}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 outline-none data-highlighted:bg-admin-bg"
+              className="flex items-center gap-2 rounded-md px-3 py-2 outline-none data-highlighted:bg-admin-bg"
             >
               <ShieldCheck aria-hidden strokeWidth={1.5} className="size-4 text-muted" />
               Account security
@@ -113,7 +113,7 @@ function SupportLink() {
   return (
     <a
       href={href}
-      className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-side-text hover:bg-white/5 hover:text-white"
+      className="flex items-center gap-3 rounded-md px-4 py-2.5 text-side-text hover:bg-white/5 hover:text-white"
     >
       <Headset aria-hidden strokeWidth={1.5} className="size-5 shrink-0" />
       <span>
@@ -130,7 +130,7 @@ function SidebarBody({ user, newCount, onNavigate }: { user: ShellUser; newCount
   return (
     <>
       <nav aria-label="Admin" className="flex-1 overflow-y-auto px-4">
-        <p className="mb-3 px-4 text-[11px] font-semibold tracking-[0.18em] text-side-label uppercase">Workspace</p>
+        <p className="mb-3 px-4 font-serif text-[13px] tracking-[0.18em] text-side-label uppercase">Workspace</p>
         <ul className="flex flex-col gap-1.5">
           {items.map((item) => {
             const active = isActive(pathname, item);
@@ -142,16 +142,16 @@ function SidebarBody({ user, newCount, onNavigate }: { user: ShellUser; newCount
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={onNavigate}
-                  className={`flex h-12 items-center gap-3.5 rounded-xl px-4 text-[15px] transition-colors duration-150 ${
+                  className={`flex h-12 items-center gap-3.5 rounded-md border-l-2 px-4 text-[15px] transition-colors duration-150 ${
                     active
-                      ? "bg-side-active font-semibold text-white"
-                      : "text-side-text hover:bg-white/5 hover:text-white"
+                      ? "border-gold bg-side-active font-medium text-white"
+                      : "border-transparent text-side-text hover:bg-white/5 hover:text-white"
                   }`}
                 >
                   <Icon aria-hidden strokeWidth={1.6} className="size-5 shrink-0" />
                   <span className="flex-1">{item.label}</span>
                   {badge && (
-                    <span className="rounded-full bg-white px-2 py-0.5 text-[11px] font-semibold text-navy">
+                    <span className="rounded-full bg-turquoise px-2 py-0.5 text-[11px] font-semibold text-navy">
                       {newCount > 99 ? "99+" : newCount}
                       <span className="sr-only"> new</span>
                     </span>
@@ -162,7 +162,7 @@ function SidebarBody({ user, newCount, onNavigate }: { user: ShellUser; newCount
           })}
         </ul>
       </nav>
-      <div className="mx-4 flex flex-col gap-2 border-t border-white/10 py-4">
+      <div className="mx-4 flex flex-col gap-2 border-t border-gold/30 py-4">
         <SupportLink />
         <UserMenu user={user} onNavigate={onNavigate} />
       </div>
@@ -194,8 +194,8 @@ export function AdminShell({
 
       <Dialog.Root open={open} onOpenChange={setOpen}>
         <div className="on-dark fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between bg-navy-deep px-4 lg:hidden">
-          <p className="font-serif text-lg tracking-[0.08em] text-white">Bargain Breaks</p>
-          <Dialog.Trigger className="rounded-lg p-2 text-white hover:bg-white/10">
+          <p className="font-serif text-xl tracking-[0.04em] text-white">Bargain Breaks</p>
+          <Dialog.Trigger className="rounded-md p-2 text-white hover:bg-white/10">
             <Menu aria-hidden strokeWidth={1.5} className="size-6" />
             <span className="sr-only">Open menu</span>
           </Dialog.Trigger>
@@ -213,7 +213,7 @@ export function AdminShell({
                   <span className="sr-only">Admin menu</span>
                 </div>
               </Dialog.Title>
-              <Dialog.Close className="rounded-lg p-2 hover:bg-white/10">
+              <Dialog.Close className="rounded-md p-2 hover:bg-white/10">
                 <X aria-hidden strokeWidth={1.5} className="size-6" />
                 <span className="sr-only">Close menu</span>
               </Dialog.Close>

@@ -21,7 +21,7 @@ export function AdminCard({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={`scroll-mt-6 rounded-card bg-white p-5 ring-1 ring-line sm:p-8 ${className}`}
+      className={`scroll-mt-6 rounded-card bg-white p-5 shadow-[0_10px_30px_-22px_rgb(9_43_80/0.45)] ring-1 ring-line sm:p-8 ${className}`}
     >
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
@@ -38,16 +38,16 @@ export function AdminCard({
 }
 
 export const primaryButton =
-  "inline-flex h-11 items-center gap-2 rounded-full bg-navy px-5 text-sm font-semibold text-white shadow-lg shadow-navy/20 hover:bg-navy-hover disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex h-11 items-center gap-2 rounded-md bg-teal px-5 text-sm font-medium tracking-[0.02em] text-white transition-colors duration-150 hover:bg-teal-hover disabled:cursor-not-allowed disabled:opacity-60";
 
 export const outlineButton =
-  "inline-flex h-10 items-center gap-2 rounded-full border border-line bg-white px-4 text-sm font-semibold text-navy hover:bg-admin-bg";
+  "inline-flex h-10 items-center gap-2 rounded-md border border-navy/25 bg-white px-4 text-sm font-medium text-navy transition-colors duration-150 hover:border-teal hover:text-link";
 
 export const tableHead = "text-[11px] font-semibold tracking-[0.14em] whitespace-nowrap text-muted uppercase";
 
 const PILL: Record<InquiryStatus, string> = {
-  new: "bg-sand-light text-navy",
-  claimed: "bg-frost text-teal ring-1 ring-sand",
+  new: "bg-sand text-navy",
+  claimed: "bg-teal-light text-link",
   answered: "bg-teal text-white",
   closed: "bg-admin-bg text-muted ring-1 ring-line",
 };

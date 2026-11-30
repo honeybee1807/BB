@@ -57,7 +57,7 @@ export function CoverPicker({
       <div className="flex flex-wrap items-center gap-3">
         <label
           htmlFor={inputId}
-          className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-lg bg-navy px-4 text-sm font-medium text-white hover:bg-navy-hover has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-teal ${
+          className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-md bg-teal px-4 text-sm font-medium text-white hover:bg-teal-hover has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-teal ${
             !hydrated || busy ? "pointer-events-none opacity-60" : ""
           }`}
         >

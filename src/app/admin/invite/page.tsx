@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Join the team", robots: { index: fal
 export default function InvitePage() {
   return (
     <main className="flex flex-1 items-center justify-center px-4 py-16">
-      <div className="w-full max-w-sm rounded-card bg-white p-8 shadow-sm ring-1 ring-line">
+      <div className="w-full max-w-sm rounded-card border-t-4 border-gold bg-white p-8 shadow-[0_20px_50px_-24px_rgb(9_43_80/0.45)] ring-1 ring-line">
         <Image
           src="/images/logo.webp"
           alt="Bargain Breaks"
@@ -17,7 +17,7 @@ export default function InvitePage() {
           sizes="320px"
           className="mx-auto w-full max-w-xs"
         />
-        <h1 className="mt-6 text-lg font-semibold text-ink">Set up your account</h1>
+        <h1 className="mt-6 text-center font-serif text-[28px] leading-tight text-navy">Set up your account</h1>
         <AcceptForm />
       </div>
     </main>

@@ -16,13 +16,13 @@ export const instant = false;
 export const metadata: Metadata = { title: "Properties" };
 
 const price = (h: PropertyListRow) => (h.price_from_zar ? `${formatRand(h.price_from_zar)} / night` : "No price shown");
-const halal = <span className={`${pill} bg-frost text-teal`}>Halal</span>;
+const halal = <span className={`${pill} bg-frost text-link`}>Halal</span>;
 
 function EditLink({ home }: { home: PropertyListRow }) {
   return (
     <Link
       href={`/admin/properties/${home.id}`}
-      className="inline-flex size-9 items-center justify-center rounded-full text-teal hover:bg-frost"
+      className="inline-flex size-9 items-center justify-center rounded-full text-link hover:bg-frost"
     >
       <Pencil aria-hidden strokeWidth={1.6} className="size-4" />
       <span className="sr-only">Edit {home.name}</span>

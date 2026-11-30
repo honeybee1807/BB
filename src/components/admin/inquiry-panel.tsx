@@ -72,14 +72,14 @@ export function InquiryPanel({
         <Item label="Contact">
           <a
             href={`mailto:${inquiry.guest_email}`}
-            className="flex items-center gap-2 break-all text-teal underline underline-offset-2"
+            className="flex items-center gap-2 break-all text-link underline underline-offset-2"
           >
             <Mail aria-hidden strokeWidth={1.5} className="size-4 shrink-0" />
             {inquiry.guest_email}
           </a>
           <a
             href={`tel:${inquiry.guest_phone.replace(/[^\d+]/g, "")}`}
-            className="mt-1 flex items-center gap-2 text-teal underline underline-offset-2"
+            className="mt-1 flex items-center gap-2 text-link underline underline-offset-2"
           >
             <Phone aria-hidden strokeWidth={1.5} className="size-4 shrink-0" />
             {inquiry.guest_phone}
@@ -108,7 +108,7 @@ export function InquiryPanel({
 
       <Link
         href={`/admin/inquiries/${inquiry.id}`}
-        className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:underline"
+        className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline"
       >
         Open the full record
         <ArrowUpRight aria-hidden strokeWidth={1.75} className="size-4" />

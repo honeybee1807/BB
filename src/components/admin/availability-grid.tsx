@@ -100,7 +100,7 @@ export function AvailabilityGrid({
                 <th
                   key={d}
                   scope="col"
-                  className={`w-7 text-center font-medium ${d === today ? "text-teal" : "text-muted"}`}
+                  className={`w-7 text-center font-medium ${d === today ? "text-link" : "text-muted"}`}
                 >
                   <span className="block text-[10px]">{weekdayInitial(d)}</span>
                   <span className={`block ${d === today ? "font-bold" : ""}`}>{dateParts(d).day}</span>

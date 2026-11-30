@@ -6,7 +6,7 @@ import { primaryButton } from "./card";
 import type { Result } from "./requests";
 
 export const inputClass =
-  "w-full rounded-xl border border-field bg-white px-3.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-teal aria-invalid:border-danger";
+  "w-full rounded-md border border-field bg-white px-3.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-teal aria-invalid:border-danger";
 
 export function Field({
   label,

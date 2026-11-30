@@ -40,7 +40,7 @@ function Stat({ label, value, note }: { label: string; value: number; note: stri
     <li className="rounded-card bg-white p-6 ring-1 ring-line sm:p-8">
       <p className="text-sm font-medium text-muted">{label}</p>
       <p className="mt-6 font-serif text-[52px] leading-none text-navy">{twoDigits(value)}</p>
-      <p className="mt-4 text-sm font-semibold text-teal">{note}</p>
+      <p className="mt-4 text-sm font-semibold text-link">{note}</p>
     </li>
   );
 }
@@ -112,7 +112,7 @@ export default async function OverviewPage() {
   };
 
   const openList = (
-    <AdminCard title="Open inquiries" action={<span className={`${pill} bg-frost text-teal`}>{open.total} open</span>}>
+    <AdminCard title="Open inquiries" action={<span className={`${pill} bg-frost text-link`}>{open.total} open</span>}>
       {open.rows.length === 0 ? (
         <p className="rounded-xl bg-admin-bg px-4 py-6 text-center text-sm text-muted">
           No open inquiries. New ones will appear here.
@@ -184,7 +184,7 @@ export default async function OverviewPage() {
         description="Open and blocked nights for every home over the next 14 days."
         className="mt-6"
         action={
-          <Link href="/admin/availability" className="inline-flex items-center gap-2 text-sm font-semibold text-teal">
+          <Link href="/admin/availability" className="inline-flex items-center gap-2 text-sm font-semibold text-link">
             Full calendar
             <ArrowRight aria-hidden strokeWidth={1.75} className="size-4" />
           </Link>

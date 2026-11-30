@@ -16,7 +16,7 @@ export const metadata: Metadata = { title: "Journal" };
 
 function Status({ post }: { post: PostListRow }) {
   return post.is_published ? (
-    <span className={`${pill} bg-frost text-teal`}>Published</span>
+    <span className={`${pill} bg-frost text-link`}>Published</span>
   ) : (
     <span className={`${pill} bg-sand-light text-navy`}>Draft</span>
   );
@@ -29,7 +29,7 @@ function EditLink({ post }: { post: PostListRow }) {
   return (
     <Link
       href={`/admin/journal/${post.id}`}
-      className="inline-flex size-9 items-center justify-center rounded-full text-teal hover:bg-frost"
+      className="inline-flex size-9 items-center justify-center rounded-full text-link hover:bg-frost"
     >
       <Pencil aria-hidden strokeWidth={1.6} className="size-4" />
       <span className="sr-only">Edit {post.title}</span>

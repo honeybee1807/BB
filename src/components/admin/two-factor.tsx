@@ -87,7 +87,7 @@ export function TwoFactor(props: Props) {
           type="button"
           onClick={startEnrolment}
           disabled={!hydrated || busy}
-          className="self-start rounded-md bg-navy px-4 py-2.5 font-medium text-white hover:bg-navy-deep disabled:opacity-60"
+          className="self-start rounded-md bg-teal px-4 py-2.5 font-medium text-white hover:bg-teal-hover disabled:opacity-60"
         >
           {busy ? "Preparing..." : "Set up two-factor sign-in"}
         </button>
@@ -141,7 +141,7 @@ export function TwoFactor(props: Props) {
       <button
         type="submit"
         disabled={!hydrated || busy}
-        className="self-start rounded-md bg-navy px-4 py-2.5 font-medium text-white hover:bg-navy-deep disabled:opacity-60"
+        className="self-start rounded-md bg-teal px-4 py-2.5 font-medium text-white hover:bg-teal-hover disabled:opacity-60"
       >
         {busy ? "Checking..." : "Verify"}
       </button>

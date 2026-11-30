@@ -110,7 +110,7 @@ export function AcceptForm() {
       <button
         type="submit"
         disabled={token === null || isSubmitting}
-        className="rounded-md bg-navy px-4 py-2.5 font-medium text-white hover:bg-navy-deep disabled:opacity-60"
+        className="rounded-md bg-teal px-4 py-2.5 font-medium text-white hover:bg-teal-hover disabled:opacity-60"
       >
         {isSubmitting ? "Setting up..." : "Set up account"}
       </button>

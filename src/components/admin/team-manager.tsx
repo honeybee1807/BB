@@ -21,7 +21,7 @@ const card = "flex min-w-0 flex-col rounded-2xl p-6 ring-1 ring-line";
 
 function StatusBadge({ text, tone }: { text: string; tone: "on" | "off" | "waiting" }) {
   const tones = {
-    on: "bg-frost text-teal",
+    on: "bg-frost text-link",
     off: "bg-admin-bg text-muted ring-1 ring-line",
     waiting: "bg-sand-light text-navy",
   };
