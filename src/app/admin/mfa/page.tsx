@@ -26,7 +26,7 @@ export default async function MfaPage() {
     <main className="flex flex-1 items-center justify-center px-4 py-16">
       <div className="w-full max-w-md rounded-card border-t-4 border-gold bg-white p-8 shadow-[0_20px_50px_-24px_rgb(9_43_80/0.45)] ring-1 ring-line">
         <p className="font-serif text-2xl uppercase tracking-display text-navy">Bargain Breaks</p>
-        <h1 className="mt-2 font-serif text-[26px] leading-tight text-navy">
+        <h1 className="mt-2 font-serif text-[22px] leading-tight text-navy">
           {verifiedFactorId ? "Enter your authentication code" : "Set up two-factor sign-in"}
         </h1>
         {!verifiedFactorId && identity.role === "owner" && (

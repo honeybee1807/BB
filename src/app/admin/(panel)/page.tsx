@@ -39,7 +39,7 @@ function Stat({ label, value, note }: { label: string; value: number; note: stri
   return (
     <li className="rounded-card bg-white p-6 ring-1 ring-line sm:p-8">
       <p className="text-sm font-medium text-muted">{label}</p>
-      <p className="mt-4 font-serif text-[40px] leading-none text-navy 2xl:mt-6 2xl:text-[52px]">{twoDigits(value)}</p>
+      <p className="mt-4 font-serif text-[34px] leading-none text-navy 2xl:mt-6 2xl:text-[44px]">{twoDigits(value)}</p>
       <p className="mt-4 text-sm font-semibold text-link">{note}</p>
     </li>
   );

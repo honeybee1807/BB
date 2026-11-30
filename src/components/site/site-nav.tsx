@@ -79,7 +79,7 @@ export function SiteNav({ links, quick }: { links: NavLink[]; quick: NavLink[] }
       </nav>
 
       <nav aria-label="Quick links" className="order-3 ml-auto hidden lg:block">
-        <ul className="flex items-center gap-7 text-sm tracking-[0.08em] 2xl:text-[15px]">
+        <ul className="flex items-center gap-7 text-sm tracking-[0.08em] 2xl:text-[14px]">
           {quick.map(({ href, label }) => {
             const current = isCurrent(pathname, href);
             return (

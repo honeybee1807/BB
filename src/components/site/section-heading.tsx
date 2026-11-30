@@ -25,13 +25,13 @@ export function SectionHeading({
       <div
         className={`flex gap-x-6 gap-y-3 ${centered ? "flex-col items-center" : "flex-wrap items-end justify-between"}`}
       >
-        <Heading id={id} className="font-serif text-[28px] leading-[1.1] text-navy sm:text-[34px] 2xl:text-[44px]">
+        <Heading id={id} className="font-serif text-[24px] leading-[1.1] text-navy sm:text-[29px] 2xl:text-[37.5px]">
           {title}
         </Heading>
         {link && (
           <Link
             href={link.href}
-            className="group inline-flex items-center gap-2 pb-1.5 text-[15px] text-navy underline underline-offset-4 hover:text-link"
+            className="group inline-flex items-center gap-2 pb-1.5 text-[14px] text-navy underline underline-offset-4 hover:text-link"
           >
             {link.label}
             <ArrowRight
@@ -43,7 +43,7 @@ export function SectionHeading({
         )}
       </div>
       {children && (
-        <div className={`mt-5 text-[16px] leading-[1.8] text-ink ${centered ? "" : "max-w-2xl"}`}>{children}</div>
+        <div className={`mt-5 text-[14.5px] leading-[1.8] text-ink ${centered ? "" : "max-w-2xl"}`}>{children}</div>
       )}
     </div>
   );

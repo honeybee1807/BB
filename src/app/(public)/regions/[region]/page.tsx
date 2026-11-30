@@ -43,7 +43,7 @@ async function RegionView({ params }: { params: PageProps<"/regions/[region]">["
     >
       {region.estates.length > 0 && (
         <section aria-labelledby="estates-heading" className="mt-16">
-          <h2 id="estates-heading" className="font-serif text-[30px] leading-tight text-navy sm:text-[34px]">
+          <h2 id="estates-heading" className="font-serif text-[25.5px] leading-tight text-navy sm:text-[29px]">
             Estates
           </h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

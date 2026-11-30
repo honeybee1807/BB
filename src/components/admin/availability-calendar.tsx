@@ -150,7 +150,7 @@ export function AvailabilityCalendar({
             setEnd(null);
             go({ home: e.target.value });
           }}
-          className="h-12 min-w-0 flex-1 rounded-xl border border-field bg-white px-4 text-[15px] text-ink"
+          className="h-12 min-w-0 flex-1 rounded-xl border border-field bg-white px-4 text-[14px] text-ink"
         >
           {homes.length === 0 && <option value="">No homes yet</option>}
           {homes.map((h) => (
@@ -168,7 +168,7 @@ export function AvailabilityCalendar({
             <ChevronLeft aria-hidden strokeWidth={1.5} className="size-4" />
             <span className="sr-only">Previous month</span>
           </button>
-          <span id="calendar-month" className="min-w-28 text-center text-[15px] font-semibold text-navy">
+          <span id="calendar-month" className="min-w-28 text-center text-[14px] font-semibold text-navy">
             {monthLabel(month)}
           </span>
           <button

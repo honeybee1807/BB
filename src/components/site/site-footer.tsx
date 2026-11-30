@@ -17,8 +17,8 @@ async function CurrentYear() {
 function FooterLinks({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h2 className="font-serif text-[22px] leading-none text-gold uppercase 2xl:text-[28px]">{title}</h2>
-      <ul className="mt-5 flex flex-col gap-3 text-[15px]">
+      <h2 className="font-serif text-[18.5px] leading-none text-gold uppercase 2xl:text-[24px]">{title}</h2>
+      <ul className="mt-5 flex flex-col gap-3 text-[14px]">
         {links.map(({ href, label }) => (
           <li key={href}>
             <Link href={href} className="hover:text-turquoise hover:underline hover:underline-offset-4">
@@ -49,11 +49,11 @@ export async function SiteFooter() {
           <div className="max-w-2xl">
             <h2
               id="footer-inquiry-heading"
-              className="font-serif text-[26px] leading-tight sm:text-[30px] 2xl:text-[38px]"
+              className="font-serif text-[22px] leading-tight sm:text-[25.5px] 2xl:text-[32.5px]"
             >
               Let us find your stay
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed tracking-[0.02em]">
+            <p className="mt-4 text-[14px] leading-relaxed tracking-[0.02em]">
               Tell us where you would like to go, when, and who is coming. We read every inquiry personally and reply
               with homes that suit you.
             </p>
@@ -68,11 +68,11 @@ export async function SiteFooter() {
       <div className="on-dark bg-navy text-white">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-5 pt-12 pb-8 2xl:pt-16 2xl:pb-10 sm:px-8 md:grid-cols-3">
           <div>
-            <h2 className="font-serif text-[22px] leading-none text-gold uppercase 2xl:text-[28px]">Contact us</h2>
+            <h2 className="font-serif text-[18.5px] leading-none text-gold uppercase 2xl:text-[24px]">Contact us</h2>
             {contactLinks().length > 0 ? (
-              <ContactList className="mt-5 text-[15px]" />
+              <ContactList className="mt-5 text-[14px]" />
             ) : (
-              <p className="mt-5 max-w-xs text-[15px] leading-relaxed">
+              <p className="mt-5 max-w-xs text-[14px] leading-relaxed">
                 <Link href="/contact" className="underline decoration-turquoise underline-offset-4">
                   Send us an inquiry
                 </Link>{" "}

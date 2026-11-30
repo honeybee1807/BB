@@ -108,7 +108,7 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
 
           <div className="mt-10 border-b border-line pb-8">
             {p.is_halal && <HalalBadge className="mb-5" />}
-            <h1 className="font-serif text-[36px] leading-tight text-navy sm:text-[48px]">{p.name}</h1>
+            <h1 className="font-serif text-[30.5px] leading-tight text-navy sm:text-[41px]">{p.name}</h1>
             <p className="mt-3 flex items-center gap-2 text-sm text-muted">
               <MapPin aria-hidden strokeWidth={1.5} className="size-4" />
               {location}
@@ -127,7 +127,7 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
 
           {p.is_halal && p.halal_details?.trim() && (
             <section aria-labelledby="halal-heading" className="mt-12 rounded-md bg-mist p-6 sm:p-8">
-              <h2 id="halal-heading" className="font-serif text-[22px] leading-tight text-navy">
+              <h2 id="halal-heading" className="font-serif text-[18.5px] leading-tight text-navy">
                 Halal details
               </h2>
               <PlainText text={p.halal_details} className="mt-4" />
@@ -136,14 +136,14 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
 
           {fields.length > 0 && (
             <section aria-labelledby="details-heading" className="mt-12">
-              <h2 id="details-heading" className="font-serif text-[30px] leading-tight text-navy sm:text-[34px]">
+              <h2 id="details-heading" className="font-serif text-[25.5px] leading-tight text-navy sm:text-[29px]">
                 Good to know
               </h2>
               <dl className="mt-5 divide-y divide-line border-y border-line">
                 {fields.map((f) => (
                   <div key={f.label} className="grid gap-1 py-4 sm:grid-cols-[200px_1fr] sm:gap-6">
                     <dt className="text-sm font-semibold text-navy">{f.label}</dt>
-                    <dd className="text-[15px] whitespace-pre-line text-ink">{f.value}</dd>
+                    <dd className="text-[14px] whitespace-pre-line text-ink">{f.value}</dd>
                   </div>
                 ))}
               </dl>
@@ -152,7 +152,7 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
 
           {p.instagram_video_url && (
             <section aria-labelledby="video-heading" className="mt-12">
-              <h2 id="video-heading" className="font-serif text-[30px] leading-tight text-navy sm:text-[34px]">
+              <h2 id="video-heading" className="font-serif text-[25.5px] leading-tight text-navy sm:text-[29px]">
                 Take a look
               </h2>
               <div className="mt-5">

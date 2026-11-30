@@ -142,7 +142,7 @@ function SidebarBody({ user, newCount, onNavigate }: { user: ShellUser; newCount
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={onNavigate}
-                  className={`flex h-10 items-center gap-3 rounded-md border-l-2 px-3.5 text-sm 2xl:h-12 2xl:gap-3.5 2xl:px-4 2xl:text-[15px] transition-colors duration-150 ${
+                  className={`flex h-10 items-center gap-3 rounded-md border-l-2 px-3.5 text-sm 2xl:h-12 2xl:gap-3.5 2xl:px-4 2xl:text-[14px] transition-colors duration-150 ${
                     active
                       ? "border-gold bg-side-active font-medium text-white"
                       : "border-transparent text-side-text hover:bg-white/5 hover:text-white"

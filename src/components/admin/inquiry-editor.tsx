@@ -11,7 +11,7 @@ import { primaryButton } from "./card";
 import { updateInquiry } from "./requests";
 
 const field =
-  "w-full rounded-xl border border-field bg-white px-4 text-[15px] text-ink disabled:cursor-wait disabled:bg-admin-bg disabled:text-muted";
+  "w-full rounded-xl border border-field bg-white px-4 text-[14px] text-ink disabled:cursor-wait disabled:bg-admin-bg disabled:text-muted";
 const label = "mb-2 block text-[11px] font-semibold tracking-[0.14em] text-navy uppercase";
 
 export function InquiryEditor({

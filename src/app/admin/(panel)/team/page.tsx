@@ -36,7 +36,7 @@ export default async function TeamPage() {
         <TeamSection members={members.data} invites={pending} currentUserId={identity.userId} />
 
         <div id="seo" className="scroll-mt-6 pt-4">
-          <h2 className="font-serif text-[26px] text-navy sm:text-[30px]">Page settings</h2>
+          <h2 className="font-serif text-[22px] text-navy sm:text-[25.5px]">Page settings</h2>
           <p className="mt-1.5 text-sm text-muted">
             How each page appears in search results and when it is shared. Leave a field empty to use the default.
           </p>

@@ -23,14 +23,14 @@ export async function SiteHeader() {
       <div className="relative mx-auto flex h-16 2xl:h-[76px] max-w-[1440px] items-center gap-4 px-4 sm:gap-6 sm:px-8">
         <SiteNav links={links} quick={quick} />
         <Link href="/" className="order-2 shrink-0">
-          <span className="font-serif text-xl leading-none tracking-[0.04em] sm:text-[22px] 2xl:text-[26px]">
+          <span className="font-serif text-xl leading-none tracking-[0.04em] sm:text-[18.5px] 2xl:text-[22px]">
             Bargain Breaks
           </span>
           <span className="sr-only">, home</span>
         </Link>
         <Link
           href="/properties"
-          className="btn order-4 ml-auto hidden h-10 px-4 text-sm 2xl:h-11 2xl:px-5 2xl:text-[15px] tracking-[0.04em] sm:inline-flex lg:ml-0"
+          className="btn order-4 ml-auto hidden h-10 px-4 text-sm 2xl:h-11 2xl:px-5 2xl:text-[14px] tracking-[0.04em] sm:inline-flex lg:ml-0"
         >
           <Search aria-hidden strokeWidth={1.5} className="size-4" />
           Find a stay

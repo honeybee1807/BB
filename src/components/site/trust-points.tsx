@@ -23,9 +23,9 @@ export function TrustPoints({ className = "", headingLevel = 3 }: { className?: 
     <ul className={`grid divide-y divide-gold/50 ${className}`}>
       {POINTS.map(({ eyebrow, title, text }) => (
         <li key={title} className="px-6 py-8 text-center lg:px-12">
-          <p className="font-serif text-[15px] tracking-[0.06em] text-muted uppercase">{eyebrow}</p>
-          <Heading className="mt-3 font-serif text-[25px] leading-tight 2xl:text-[30px] text-navy">{title}</Heading>
-          <p className="mx-auto mt-4 max-w-xs text-[15px] leading-[1.8] text-ink">{text}</p>
+          <p className="font-serif text-[14px] tracking-[0.06em] text-muted uppercase">{eyebrow}</p>
+          <Heading className="mt-3 font-serif text-[21.5px] leading-tight 2xl:text-[25.5px] text-navy">{title}</Heading>
+          <p className="mx-auto mt-4 max-w-xs text-[14px] leading-[1.8] text-ink">{text}</p>
         </li>
       ))}
     </ul>

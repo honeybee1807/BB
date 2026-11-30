@@ -15,7 +15,7 @@ export function generateMetadata(): Promise<Metadata> {
   return staticPageMetadata("/properties");
 }
 
-const select = "h-12 w-full rounded-public border border-field bg-white px-3 text-[15px] text-ink";
+const select = "h-12 w-full rounded-public border border-field bg-white px-3 text-[14px] text-ink";
 
 async function Listing({ searchParams }: { searchParams: PageProps<"/properties">["searchParams"] }) {
   const filters = parseFilters(await searchParams);
@@ -85,7 +85,7 @@ async function Listing({ searchParams }: { searchParams: PageProps<"/properties"
             defaultChecked={halal}
             className="size-5 accent-teal"
           />
-          <label htmlFor="filter-halal" className="text-[15px] text-ink">
+          <label htmlFor="filter-halal" className="text-[14px] text-ink">
             Halal accommodation only
           </label>
         </div>
@@ -136,7 +136,7 @@ export default function PropertiesPage({ searchParams }: PageProps<"/properties"
   return (
     <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:py-20">
       <SectionHeading level={1} title="Our properties" />
-      <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">
+      <p className="mt-5 max-w-2xl text-[14px] leading-relaxed text-muted">
         Holiday homes and resorts from the coast to the mountains. Look for the halal accommodation badge, or filter for
         it below.
       </p>

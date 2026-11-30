@@ -14,7 +14,7 @@ function Item({ label, children }: { label: string; children: React.ReactNode })
   return (
     <div className="border-b border-line py-4 first:pt-0">
       <dt className={term}>{label}</dt>
-      <dd className="mt-1 text-[15px] leading-relaxed text-ink">{children}</dd>
+      <dd className="mt-1 text-[14px] leading-relaxed text-ink">{children}</dd>
     </div>
   );
 }
@@ -38,7 +38,7 @@ export function InquiryPanel({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="font-serif text-[28px] leading-tight text-navy">{inquiry.guest_name}</h2>
+          <h2 className="font-serif text-[24px] leading-tight text-navy">{inquiry.guest_name}</h2>
           <p className="mt-1 text-sm text-muted">{inquiry.property?.name ?? "No home chosen"}</p>
         </div>
         <div className="flex items-center gap-1">

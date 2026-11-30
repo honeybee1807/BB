@@ -134,12 +134,12 @@ export default async function HomePage() {
         <Image src={PHOTOS.hero} alt="" fill preload sizes="100vw" className="object-cover" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-b from-navy/25 via-navy/30 to-navy/55" />
         <div className="relative mx-auto max-w-4xl px-5 py-20 text-center text-white sm:px-8">
-          <p className="font-serif text-base tracking-[0.04em] uppercase sm:text-lg 2xl:text-[22px]">
+          <p className="font-serif text-base tracking-[0.04em] uppercase sm:text-lg 2xl:text-[18.5px]">
             Halal-conscious holiday homes
           </p>
           <h1
             id="hero-heading"
-            className="mt-5 font-serif text-[clamp(2.4rem,1.3rem+3.6vw,4.2rem)] 2xl:text-[5.6rem] leading-[1.02]"
+            className="mt-5 font-serif text-[clamp(2.1rem,1.2rem+3vw,3.6rem)] 2xl:text-[4.6rem] leading-[1.02]"
           >
             Coast to mountain.
           </h1>
@@ -193,11 +193,11 @@ export default async function HomePage() {
                         className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
-                    <h3 className="mt-7 font-serif text-[28px] leading-none text-navy 2xl:text-[40px]">{r.name}</h3>
+                    <h3 className="mt-7 font-serif text-[24px] leading-none text-navy 2xl:text-[34px]">{r.name}</h3>
                     {r.description && (
-                      <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-ink">{r.description}</p>
+                      <p className="mt-4 line-clamp-3 text-[14px] leading-relaxed text-ink">{r.description}</p>
                     )}
-                    <span className="mt-3 inline-block text-[15px] text-ink underline underline-offset-4 decoration-turquoise group-hover:text-link">
+                    <span className="mt-3 inline-block text-[14px] text-ink underline underline-offset-4 decoration-turquoise group-hover:text-link">
                       Explore {r.name}
                     </span>
                   </Link>
@@ -210,14 +210,14 @@ export default async function HomePage() {
 
       {spreads.map((s, i) => (
         <section key={s.id} aria-labelledby={s.id} className="grid bg-mist md:grid-cols-2">
-          <div className={`relative min-h-[320px] md:min-h-[420px] 2xl:min-h-[560px] ${i % 2 ? "md:order-last" : ""}`}>
+          <div className={`relative min-h-[272px] md:min-h-[357px] 2xl:min-h-[476px] ${i % 2 ? "md:order-last" : ""}`}>
             <Image src={s.photo} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
           <div className="flex items-center px-5 py-14 sm:px-12 lg:px-16 2xl:px-24">
-            <div className="flex max-w-xl flex-col gap-4 text-[15px] leading-[1.8] tracking-[0.01em] text-ink">
+            <div className="flex max-w-xl flex-col gap-4 text-[14px] leading-[1.8] tracking-[0.01em] text-ink">
               <h2
                 id={s.id}
-                className="mb-2 font-serif text-[28px] leading-tight text-navy sm:text-[34px] 2xl:text-[46px]"
+                className="mb-2 font-serif text-[24px] leading-tight text-navy sm:text-[29px] 2xl:text-[39px]"
               >
                 {s.title}
               </h2>
@@ -252,8 +252,8 @@ export default async function HomePage() {
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <h3 className="mt-7 font-serif text-[24px] leading-none text-navy 2xl:text-[32px]">{c.title}</h3>
-                  <p className="mt-4 text-[15px] leading-relaxed text-ink">
+                  <h3 className="mt-7 font-serif text-[20.5px] leading-none text-navy 2xl:text-[27px]">{c.title}</h3>
+                  <p className="mt-4 text-[14px] leading-relaxed text-ink">
                     {c.text}{" "}
                     <span className="underline underline-offset-4 decoration-turquoise group-hover:text-link">
                       See {c.title.toLowerCase()}
@@ -275,7 +275,7 @@ export default async function HomePage() {
             </p>
             <Link
               href="/properties"
-              className="mt-5 inline-flex items-center gap-2 text-[15px] text-navy underline underline-offset-4 hover:text-link"
+              className="mt-5 inline-flex items-center gap-2 text-[14px] text-navy underline underline-offset-4 hover:text-link"
             >
               View all properties
               <ArrowRight aria-hidden strokeWidth={1.5} className="size-4" />
@@ -319,12 +319,12 @@ export default async function HomePage() {
             <p className="font-serif text-base tracking-[0.04em] text-muted uppercase 2xl:text-lg">In the spotlight</p>
             <h2
               id="spotlight-heading"
-              className="mt-3 font-serif text-[28px] leading-tight text-navy sm:text-[34px] 2xl:text-[46px]"
+              className="mt-3 font-serif text-[24px] leading-tight text-navy sm:text-[29px] 2xl:text-[39px]"
             >
               {spotlight.name}
             </h2>
             {spotlight.description && (
-              <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-[1.8] text-ink">{spotlight.description}</p>
+              <p className="mx-auto mt-6 max-w-2xl text-[14px] leading-[1.8] text-ink">{spotlight.description}</p>
             )}
             <Link href={`/regions/${spotlight.slug}`} className="btn mt-8">
               Explore {spotlight.name}
@@ -342,15 +342,15 @@ export default async function HomePage() {
 
       <section
         aria-labelledby="band-heading"
-        className="on-dark relative flex min-h-[340px] items-center justify-center 2xl:min-h-[440px] overflow-hidden"
+        className="on-dark relative flex min-h-[289px] items-center justify-center 2xl:min-h-[374px] overflow-hidden"
       >
         <Image src={PHOTOS.band} alt="" fill sizes="100vw" className="object-cover" />
         <div aria-hidden className="absolute inset-0 bg-navy/55" />
         <div className="relative max-w-2xl px-5 py-20 text-center text-white">
-          <h2 id="band-heading" className="font-serif text-[28px] leading-tight sm:text-[38px] 2xl:text-[52px]">
+          <h2 id="band-heading" className="font-serif text-[24px] leading-tight sm:text-[32.5px] 2xl:text-[44px]">
             Planning a family break?
           </h2>
-          <p className="mt-5 text-[15px] leading-[1.8] tracking-[0.02em]">
+          <p className="mt-5 text-[14px] leading-[1.8] tracking-[0.02em]">
             Tell us your dates and who is coming. We will check availability with the homes that suit you and come back
             to you personally.
           </p>
@@ -364,10 +364,10 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-20 lg:py-28">
           <div className="max-w-xl lg:pt-10">
             <p className="font-serif text-base tracking-[0.04em] text-muted uppercase 2xl:text-lg">Plan your stay</p>
-            <p className="mt-3 font-serif text-[28px] leading-tight text-navy sm:text-[34px] 2xl:text-[46px]">
+            <p className="mt-3 font-serif text-[24px] leading-tight text-navy sm:text-[29px] 2xl:text-[39px]">
               Let us find your stay
             </p>
-            <p className="mt-6 text-[15px] leading-[1.8] text-ink">
+            <p className="mt-6 text-[14px] leading-[1.8] text-ink">
               Tell us your dates, how many people are coming and anything you need, such as halal accommodation, a
               ground-floor room or space for a cot. We read every inquiry personally and reply by email or phone.
             </p>
@@ -383,7 +383,7 @@ export default async function HomePage() {
           <p className="font-serif text-base tracking-[0.04em] text-muted uppercase 2xl:text-lg">Good to know</p>
           <h2
             id="faq-heading"
-            className="mt-3 font-serif text-[28px] leading-tight text-navy sm:text-[34px] 2xl:text-[46px]"
+            className="mt-3 font-serif text-[24px] leading-tight text-navy sm:text-[29px] 2xl:text-[39px]"
           >
             Frequently asked questions
           </h2>
@@ -391,7 +391,7 @@ export default async function HomePage() {
         <div className="mx-auto mt-10 2xl:mt-12 max-w-4xl border-t border-line">
           {QUESTIONS.map(({ q, a }) => (
             <details key={q} className="group border-b border-line">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-2 py-5 font-serif text-[19px] text-navy 2xl:py-7 2xl:text-[22px] sm:px-6 [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-2 py-5 font-serif text-[16px] text-navy 2xl:py-7 2xl:text-[18.5px] sm:px-6 [&::-webkit-details-marker]:hidden">
                 {q}
                 <Plus
                   aria-hidden
@@ -399,7 +399,7 @@ export default async function HomePage() {
                   className="size-7 shrink-0 transition-transform duration-150 group-open:rotate-45"
                 />
               </summary>
-              <p className="px-2 pb-8 text-[15px] leading-[1.8] text-ink sm:px-10">{a}</p>
+              <p className="px-2 pb-8 text-[14px] leading-[1.8] text-ink sm:px-10">{a}</p>
             </details>
           ))}
         </div>

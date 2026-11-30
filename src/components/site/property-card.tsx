@@ -79,7 +79,7 @@ export function PropertyCard({ property, headingLevel = 3 }: { property: Propert
         )}
         {property.is_halal && <HalalBadge className="absolute top-4 left-4" />}
       </div>
-      <Heading className="mt-5 font-serif text-[23px] leading-tight 2xl:text-[28px] text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+      <Heading className="mt-5 font-serif text-[19.5px] leading-tight 2xl:text-[24px] text-navy group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
         {property.name}
       </Heading>
       <PropertyFacts

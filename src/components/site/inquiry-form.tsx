@@ -18,7 +18,7 @@ const noop = () => () => {};
 
 // The label sits inside the top of the field, so it stays visible and the card stays compact.
 const fieldClass =
-  "block h-13.5 w-full rounded-md border border-field bg-white px-4 pt-5 pb-1.5 text-[15px] text-ink aria-invalid:border-danger";
+  "block h-13.5 w-full rounded-md border border-field bg-white px-4 pt-5 pb-1.5 text-[14px] text-ink aria-invalid:border-danger";
 
 const errorId = (name: string) => `inquiry-${name}-error`;
 
@@ -76,10 +76,10 @@ export function InquiryCard({
       className={`rounded-md bg-white shadow-[0_20px_50px_-20px_rgb(0_0_0/0.35)] ${className}`}
     >
       <div className="border-b border-line px-6 pt-8 pb-6 text-center">
-        <h2 id="inquiry-heading" className="font-serif text-[26px] leading-tight text-navy 2xl:text-[30px]">
+        <h2 id="inquiry-heading" className="font-serif text-[22px] leading-tight text-navy 2xl:text-[25.5px]">
           Inquiry form
         </h2>
-        <p className="mt-2 text-[14px] text-muted">We&apos;ll help you find the perfect stay.</p>
+        <p className="mt-2 text-[13px] text-muted">We&apos;ll help you find the perfect stay.</p>
       </div>
       <InquiryForm siteKey={siteKey} property={property} />
     </section>
@@ -310,7 +310,7 @@ function InquiryForm({ siteKey, property }: { siteKey: string; property?: { id: 
       <button
         type="submit"
         disabled={!hydrated || status === "sending"}
-        className="btn mt-1 h-13.5 w-full text-[16px] tracking-[0.04em] disabled:cursor-wait disabled:opacity-70"
+        className="btn mt-1 h-13.5 w-full text-[14.5px] tracking-[0.04em] disabled:cursor-wait disabled:opacity-70"
       >
         {status === "sending" ? "Sending..." : status === "failed" ? "Try again" : "Send inquiry"}
       </button>

@@ -16,7 +16,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
               <span aria-hidden className="font-serif text-6xl leading-none text-gold">
                 &ldquo;
               </span>
-              <blockquote className="flex-1 font-serif text-[19px] leading-relaxed 2xl:text-[21px] whitespace-pre-line text-navy">
+              <blockquote className="flex-1 font-serif text-[16px] leading-relaxed 2xl:text-[18px] whitespace-pre-line text-navy">
                 {t.quote}
               </blockquote>
               <figcaption className="mt-6 text-[13px] tracking-[0.08em] text-muted uppercase">

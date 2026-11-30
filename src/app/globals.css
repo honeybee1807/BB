@@ -141,7 +141,9 @@
   --tracking-wide-plus: 0.32em;
 }
 
+/* The client wants a compact, lighter look; spacing and type are measured from this, so the whole site scales with it. */
 html {
+  font-size: 87.5%;
   -webkit-text-size-adjust: 100%;
 }
 

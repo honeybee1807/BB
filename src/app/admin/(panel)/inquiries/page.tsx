@@ -23,7 +23,7 @@ export const instant = false;
 
 export const metadata: Metadata = { title: "Inquiries" };
 
-const field = "h-11 w-full rounded-xl border border-field bg-white px-4 text-[15px] text-ink";
+const field = "h-11 w-full rounded-xl border border-field bg-white px-4 text-[14px] text-ink";
 const label = "mb-1.5 block text-[11px] font-semibold tracking-[0.14em] text-muted uppercase";
 
 function one(value: string | string[] | undefined): string {

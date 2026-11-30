@@ -15,7 +15,7 @@ export default function ContactPage() {
     <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:py-20">
       <SectionHeading level={1} title="Contact us" />
       <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-16">
-        <div className="flex max-w-xl flex-col gap-5 text-[17px] leading-relaxed text-ink">
+        <div className="flex max-w-xl flex-col gap-5 text-[14.5px] leading-relaxed text-ink">
           <p className="font-serif text-2xl leading-snug text-navy">The easiest way to reach us is the inquiry form.</p>
           <p>
             Tell us your dates, how many people are coming and anything you need, such as halal accommodation, a
@@ -27,10 +27,10 @@ export default function ContactPage() {
           </p>
           {contactLinks().length > 0 && (
             <section aria-labelledby="other-ways-heading" className="mt-4">
-              <h2 id="other-ways-heading" className="font-serif text-[22px] leading-tight text-navy">
+              <h2 id="other-ways-heading" className="font-serif text-[18.5px] leading-tight text-navy">
                 Other ways to reach us
               </h2>
-              <ContactList className="mt-3 text-[15px] text-muted" />
+              <ContactList className="mt-3 text-[14px] text-muted" />
             </section>
           )}
         </div>

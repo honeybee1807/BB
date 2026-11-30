@@ -25,7 +25,10 @@ export function AdminCard({
     >
       <div className="mb-5 flex flex-wrap items-start justify-between gap-4 2xl:mb-6">
         <div className="min-w-0">
-          <h2 id={headingId} className="font-serif text-[22px] leading-tight text-navy sm:text-[24px] 2xl:text-[30px]">
+          <h2
+            id={headingId}
+            className="font-serif text-[18.5px] leading-tight text-navy sm:text-[20.5px] 2xl:text-[25.5px]"
+          >
             {title}
           </h2>
           {description && <p className="mt-1.5 text-sm text-muted">{description}</p>}

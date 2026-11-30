@@ -17,7 +17,7 @@ export default function InvitePage() {
           sizes="320px"
           className="mx-auto w-full max-w-xs"
         />
-        <h1 className="mt-6 text-center font-serif text-[28px] leading-tight text-navy">Set up your account</h1>
+        <h1 className="mt-6 text-center font-serif text-[24px] leading-tight text-navy">Set up your account</h1>
         <AcceptForm />
       </div>
     </main>

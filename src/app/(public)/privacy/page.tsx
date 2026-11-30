@@ -45,13 +45,13 @@ export default function PrivacyPage() {
       <div className="mt-6 max-w-2xl">
         <DraftNotice />
       </div>
-      <div className="mt-10 flex max-w-2xl flex-col gap-10 text-[16px] leading-relaxed text-ink">
+      <div className="mt-10 flex max-w-2xl flex-col gap-10 text-[14.5px] leading-relaxed text-ink">
         <p className="font-serif text-xl leading-snug text-navy">
           This notice explains what Bargain Breaks does with the personal information you give us through this website.
         </p>
         {SECTIONS.map((s) => (
           <section key={s.title}>
-            <h2 className="font-serif text-[22px] leading-tight text-navy">{s.title}</h2>
+            <h2 className="font-serif text-[18.5px] leading-tight text-navy">{s.title}</h2>
             <p className="mt-3">{s.body}</p>
           </section>
         ))}

@@ -58,7 +58,7 @@ export function PlacePage({
       {children}
 
       <section aria-labelledby="homes-heading" className="mt-16">
-        <h2 id="homes-heading" className="font-serif text-[30px] leading-tight text-navy sm:text-[34px]">
+        <h2 id="homes-heading" className="font-serif text-[25.5px] leading-tight text-navy sm:text-[29px]">
           Homes in {name}
         </h2>
         {properties.length > 0 ? (

@@ -92,7 +92,7 @@ export function SeoPageForm({
                 {site}
                 {page === "/" ? "" : ` › ${page.slice(1)}`}
               </p>
-              <p className="mt-1 text-[17px] leading-snug text-navy">{cut(shownTitle, SEO_SOFT_LIMITS.title)}</p>
+              <p className="mt-1 text-[14.5px] leading-snug text-navy">{cut(shownTitle, SEO_SOFT_LIMITS.title)}</p>
               <p className="mt-1 text-[13px] leading-relaxed text-ink">
                 {cut(shownDescription, SEO_SOFT_LIMITS.description)}
               </p>

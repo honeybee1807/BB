@@ -6,7 +6,7 @@ export function PlainText({ text, className = "" }: { text: string | null; class
     .map((p) => p.trim())
     .filter(Boolean);
   return (
-    <div className={`flex flex-col gap-4 text-[15px] leading-relaxed text-ink ${className}`}>
+    <div className={`flex flex-col gap-4 text-[14px] leading-relaxed text-ink ${className}`}>
       {paragraphs.map((p, i) => (
         <p key={i} className="whitespace-pre-line">
           {p}

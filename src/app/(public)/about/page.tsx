@@ -17,7 +17,7 @@ export default function AboutPage() {
         <DraftNotice />
       </div>
       <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="flex max-w-2xl flex-col gap-5 text-[17px] leading-relaxed text-ink">
+        <div className="flex max-w-2xl flex-col gap-5 text-[14.5px] leading-relaxed text-ink">
           <p className="font-serif text-2xl leading-snug text-navy">
             Bargain Breaks is a small, personal collection of holiday homes and resorts in South Africa, from the coast
             to the mountains.
