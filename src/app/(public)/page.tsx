@@ -1,6 +1,4 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
-import { ArrowRight, Search } from "lucide-react";
+import { ArrowRight, Plus, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,64 +10,78 @@ import { PropertyCard } from "@/components/site/property-card";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Testimonials } from "@/components/site/testimonials";
 import { TrustPoints } from "@/components/site/trust-points";
-import {
-  featuredProperties,
-  listPosts,
-  listRegions,
-  visibleTestimonials,
-  type PropertySummary,
-} from "@/lib/data/public";
+import { featuredProperties, listPosts, listRegions, visibleTestimonials } from "@/lib/data/public";
 import { publicEnv } from "@/lib/env";
 import { absoluteUrl, staticPageMetadata } from "@/lib/seo";
 import { organizationContact } from "@/lib/site";
 import { publicImageUrl } from "@/lib/storage";
 
-// Checked at build time. Drop the real photo in public/images and it replaces the featured home's photo.
-const hasHeroPhoto = existsSync(join(process.cwd(), "public", "images", "hero.webp"));
-
 export function generateMetadata(): Promise<Metadata> {
   return staticPageMetadata("/");
 }
 
-function coverUrl(property: PropertySummary | undefined): string | null {
-  return property?.cover ? publicImageUrl("property-photos", property.cover.storage_path) : null;
-}
+// Fixed photos for the home page. Replace a file in public/images with one of the same name to change it.
+const PHOTOS = {
+  hero: "/images/hero.webp",
+  halal: "/images/home/halal.webp",
+  founder: "/images/home/founder.webp",
+  spotlight: "/images/home/spotlight.webp",
+  band: "/images/home/band.webp",
+};
 
-function Hero({ photo }: { photo: string | null }) {
-  const src = hasHeroPhoto ? "/images/hero.webp" : photo;
-  return (
-    <section
-      aria-labelledby="hero-heading"
-      className="on-dark relative flex min-h-[max(520px,calc(100svh-76px))] items-center overflow-hidden bg-navy-deep"
-    >
-      {src ? (
-        <Image src={src} alt="" fill preload unoptimized={!hasHeroPhoto} sizes="100vw" className="object-cover" />
-      ) : (
-        <div aria-hidden className="absolute inset-0 bg-linear-to-br from-teal via-navy-hover to-navy-deep" />
-      )}
-      <div aria-hidden className="absolute inset-0 bg-black/35" />
-      <div className="relative mx-auto max-w-4xl px-5 py-20 text-center text-white sm:px-8">
-        <p className="font-serif text-lg tracking-[0.04em] uppercase sm:text-[22px]">Halal-conscious holiday homes</p>
-        <h1 id="hero-heading" className="mt-5 font-serif text-[clamp(3rem,1.6rem+5vw,5.6rem)] leading-[1.02]">
-          Coast to mountain.
-        </h1>
-        <p className="mx-auto mt-7 max-w-2xl text-[17px] leading-relaxed tracking-[0.02em] sm:text-xl">
-          Exceptional stays. Cherished memories. Handpicked holiday homes and resorts in South Africa, each one
-          personally checked.
-        </p>
-        <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row sm:gap-6">
-          <Link href="/properties" className="btn-glass py-4 text-lg sm:min-w-64">
-            <Search aria-hidden strokeWidth={1.5} className="size-5" />
-            Find a stay
-          </Link>
-          <Link href="#inquiry" className="btn border border-white/80 py-4 text-lg sm:min-w-72">
-            Let us find your stay
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
+// Each one is a ready-made filter on the properties page.
+const COLLECTIONS = [
+  {
+    title: "Halal stays",
+    text: "Homes that offer halal accommodation, with what that means set out on each one.",
+    href: "/properties?halal=1",
+    photo: "/images/home/collection-halal.webp",
+  },
+  {
+    title: "Family homes",
+    text: "Room for the whole family, with space for six guests or more.",
+    href: "/properties?guests=6",
+    photo: "/images/home/collection-family.webp",
+  },
+  {
+    title: "Big groups",
+    text: "Larger homes and resorts for ten or more, for reunions and extended family breaks.",
+    href: "/properties?guests=10",
+    photo: "/images/home/collection-groups.webp",
+  },
+  {
+    title: "Every home",
+    text: "Our whole collection of holiday homes and resorts, from the coast to the mountains.",
+    href: "/properties",
+    photo: "/images/home/collection-all.webp",
+  },
+];
+
+// Answers are taken from the about, contact and privacy pages so they never disagree.
+const QUESTIONS = [
+  {
+    q: "Can I book instantly?",
+    a: "No. When you send an inquiry, a real person reads it, checks the dates with the home and comes back to you. It takes a little longer, but it means no double-bookings and no surprises.",
+  },
+  {
+    q: "What does halal accommodation mean here?",
+    a: "We note clearly which homes offer halal accommodation and what that means at each home. Look for the halal accommodation badge, then read the halal details on the property page.",
+  },
+  {
+    q: "What should I put in my inquiry?",
+    a: "Tell us your dates, how many people are coming and anything you need, such as halal accommodation, a ground-floor room or space for a cot. If you have a home in mind, say so in your message.",
+  },
+  {
+    q: "How will you get back to me?",
+    a: "We read every inquiry personally, check availability with the home and reply by email or phone. Nothing is booked until we have spoken to you.",
+  },
+  {
+    q: "What do you do with my details?",
+    a: "We use your details only to answer your inquiry, check availability with the home and arrange your stay. We do not sell your information, and we do not add you to a mailing list.",
+  },
+];
+
+const cardWidth = "w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[30%] xl:w-[23%]";
 
 export default async function HomePage() {
   const [featured, regions, posts, testimonials] = await Promise.all([
@@ -78,8 +90,30 @@ export default async function HomePage() {
     listPosts(),
     visibleTestimonials(),
   ]);
-  const regionPhoto = regions.find((r) => r.hero_image_path)?.hero_image_path;
-  const spreadPhoto = coverUrl(featured[1]) ?? (regionPhoto ? publicImageUrl("property-photos", regionPhoto) : null);
+  const spotlight = regions[0];
+  const spreads = [
+    {
+      id: "halal-heading",
+      title: "Halal-conscious holidays",
+      photo: PHOTOS.halal,
+      text: [
+        "We note clearly which homes offer halal accommodation and what that means at each one, so you know before you arrive.",
+        "There is no instant booking. A real person reads every inquiry, checks the dates with the home and comes back to you.",
+      ],
+      link: { href: "/properties?halal=1", label: "See halal stays" },
+    },
+    {
+      id: "founder-heading",
+      title: "Chosen by Naseema",
+      photo: PHOTOS.founder,
+      text: [
+        "Naseema and her team choose every property themselves. We look for comfortable, well-kept homes where families can relax.",
+        "Tell us where you would like to go, when, and who is coming. We will help you find the right stay.",
+      ],
+      link: { href: "/about", label: "About us" },
+    },
+  ];
+
   return (
     <>
       <JsonLd
@@ -91,7 +125,33 @@ export default async function HomePage() {
           ...organizationContact(),
         }}
       />
-      <Hero photo={coverUrl(featured[0])} />
+
+      <section
+        aria-labelledby="hero-heading"
+        className="on-dark relative flex min-h-[max(520px,calc(100svh-76px))] items-center overflow-hidden bg-navy-deep"
+      >
+        <Image src={PHOTOS.hero} alt="" fill preload sizes="100vw" className="object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-black/35" />
+        <div className="relative mx-auto max-w-4xl px-5 py-20 text-center text-white sm:px-8">
+          <p className="font-serif text-lg tracking-[0.04em] uppercase sm:text-[22px]">Halal-conscious holiday homes</p>
+          <h1 id="hero-heading" className="mt-5 font-serif text-[clamp(3rem,1.6rem+5vw,5.6rem)] leading-[1.02]">
+            Coast to mountain.
+          </h1>
+          <p className="mx-auto mt-7 max-w-2xl text-[17px] leading-relaxed tracking-[0.02em] sm:text-xl">
+            Exceptional stays. Cherished memories. Handpicked holiday homes and resorts in South Africa, each one
+            personally checked.
+          </p>
+          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row sm:gap-6">
+            <Link href="/properties" className="btn-glass py-4 text-lg sm:min-w-64">
+              <Search aria-hidden strokeWidth={1.5} className="size-5" />
+              Find a stay
+            </Link>
+            <Link href="#inquiry" className="btn border border-white/80 py-4 text-lg sm:min-w-72">
+              Let us find your stay
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {regions.length > 0 && (
         <section aria-labelledby="regions-heading" className="py-20 lg:py-28">
@@ -110,20 +170,18 @@ export default async function HomePage() {
           <div className="mt-12">
             <Carousel label="Regions">
               {regions.map((r) => (
-                <li key={r.id} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[30%] xl:w-[23%]">
+                <li key={r.id} className={cardWidth}>
                   <Link href={`/regions/${r.slug}`} className="group block">
                     <div className="relative aspect-square overflow-hidden rounded-md bg-mist shadow-[0_12px_28px_-16px_rgb(0_0_0/0.5)]">
-                      {r.hero_image_path ? (
-                        <Image
-                          src={publicImageUrl("property-photos", r.hero_image_path)}
-                          alt=""
-                          fill
-                          unoptimized
-                          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                      ) : (
-                        <div aria-hidden className="absolute inset-0 bg-linear-to-br from-teal/40 via-mist to-sand" />
-                      )}
+                      <Image
+                        src={
+                          r.hero_image_path ? publicImageUrl("property-photos", r.hero_image_path) : PHOTOS.spotlight
+                        }
+                        alt=""
+                        fill
+                        unoptimized
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                      />
                     </div>
                     <h3 className="mt-7 font-serif text-[40px] leading-none text-navy">{r.name}</h3>
                     {r.description && (
@@ -140,35 +198,62 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section aria-labelledby="halal-heading" className="grid bg-mist md:grid-cols-2">
-        <div className="relative min-h-[320px] md:min-h-[560px]">
-          {spreadPhoto ? (
-            <Image src={spreadPhoto} alt="" fill unoptimized sizes="50vw" className="object-cover" />
-          ) : (
-            <div aria-hidden className="absolute inset-0 bg-linear-to-br from-teal/50 via-sand to-mist" />
-          )}
-        </div>
-        <div className="flex items-center px-5 py-14 sm:px-12 lg:px-24">
-          <div className="flex max-w-xl flex-col gap-4 text-[15px] leading-[1.8] tracking-[0.01em] text-ink">
-            <h2 id="halal-heading" className="mb-2 font-serif text-[36px] leading-tight text-navy sm:text-[46px]">
-              Halal-conscious holidays
-            </h2>
-            <p>
-              We note clearly which homes offer halal accommodation and what that means at each one, so you know before
-              you arrive.
-            </p>
-            <p>
-              There is no instant booking. A real person reads every inquiry, checks the dates with the home and comes
-              back to you. It takes a little longer, but it means no double-bookings and no surprises.
-            </p>
-            <Link href="/about" className="btn mt-4 self-start">
-              About us
-            </Link>
+      {spreads.map((s, i) => (
+        <section key={s.id} aria-labelledby={s.id} className="grid bg-mist md:grid-cols-2">
+          <div className={`relative min-h-[320px] md:min-h-[560px] ${i % 2 ? "md:order-last" : ""}`}>
+            <Image src={s.photo} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
+          <div className="flex items-center px-5 py-14 sm:px-12 lg:px-24">
+            <div className="flex max-w-xl flex-col gap-4 text-[15px] leading-[1.8] tracking-[0.01em] text-ink">
+              <h2 id={s.id} className="mb-2 font-serif text-[36px] leading-tight text-navy sm:text-[46px]">
+                {s.title}
+              </h2>
+              {s.text.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+              <Link href={s.link.href} className="btn mt-4 self-start">
+                {s.link.label}
+              </Link>
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <section aria-labelledby="collections-heading" className="py-20 lg:py-28">
+        <div className="px-5 sm:px-8">
+          <SectionHeading id="collections-heading" title="Find a stay that suits you" centered>
+            <p>Start with the kind of stay you have in mind. Each one opens our homes already filtered for you.</p>
+          </SectionHeading>
+        </div>
+        <div className="mt-12">
+          <Carousel label="Collections">
+            {COLLECTIONS.map((c) => (
+              <li key={c.title} className={cardWidth}>
+                <Link href={c.href} className="group block">
+                  <div className="relative aspect-square overflow-hidden rounded-md bg-mist shadow-[0_12px_28px_-16px_rgb(0_0_0/0.5)]">
+                    <Image
+                      src={c.photo}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1280px) 23vw, (min-width: 640px) 44vw, 78vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <h3 className="mt-7 font-serif text-[32px] leading-none text-navy">{c.title}</h3>
+                  <p className="mt-4 text-[15px] leading-relaxed text-ink">
+                    {c.text}{" "}
+                    <span className="underline underline-offset-4 group-hover:text-teal">
+                      See {c.title.toLowerCase()}
+                    </span>
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </Carousel>
         </div>
       </section>
 
-      <section aria-labelledby="featured-heading" className="py-20 lg:py-28">
+      <section aria-labelledby="featured-heading" className="border-t border-line py-20 lg:py-28">
         <div className="px-5 sm:px-8">
           <SectionHeading id="featured-heading" title="Featured properties" centered>
             <p>
@@ -188,7 +273,7 @@ export default async function HomePage() {
           <div className="mt-12">
             <Carousel label="Featured properties">
               {featured.map((property) => (
-                <li key={property.id} className="w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[30%] xl:w-[23%]">
+                <li key={property.id} className={cardWidth}>
                   <PropertyCard property={property} />
                 </li>
               ))}
@@ -201,11 +286,62 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section aria-labelledby="trust-heading" className="border-t border-line px-5 py-20 sm:px-8 lg:py-24">
+      {spotlight && (
+        <section aria-labelledby="spotlight-heading" className="mx-auto max-w-[1280px] sm:px-8">
+          <div className="relative aspect-[16/9] sm:aspect-[21/9]">
+            <Image
+              src={
+                spotlight.hero_image_path
+                  ? publicImageUrl("property-photos", spotlight.hero_image_path)
+                  : PHOTOS.spotlight
+              }
+              alt=""
+              fill
+              unoptimized={Boolean(spotlight.hero_image_path)}
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="bg-mist px-5 py-14 text-center sm:px-12 lg:py-20">
+            <p className="font-serif text-lg tracking-[0.04em] text-muted uppercase">In the spotlight</p>
+            <h2 id="spotlight-heading" className="mt-3 font-serif text-[36px] leading-tight text-navy sm:text-[48px]">
+              {spotlight.name}
+            </h2>
+            {spotlight.description && (
+              <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-[1.8] text-ink">{spotlight.description}</p>
+            )}
+            <Link href={`/regions/${spotlight.slug}`} className="btn mt-8">
+              Explore {spotlight.name}
+            </Link>
+          </div>
+        </section>
+      )}
+
+      <section aria-labelledby="trust-heading" className="px-5 py-20 sm:px-8 lg:py-24">
         <h2 id="trust-heading" className="sr-only">
           Why book with us
         </h2>
         <TrustPoints className="mx-auto max-w-[1180px] md:grid-cols-3 md:divide-x md:divide-y-0" />
+      </section>
+
+      <section
+        aria-labelledby="band-heading"
+        className="on-dark relative flex min-h-[440px] items-center justify-center overflow-hidden"
+      >
+        <Image src={PHOTOS.band} alt="" fill sizes="100vw" className="object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-black/45" />
+        <div className="relative max-w-2xl px-5 py-20 text-center text-white">
+          <h2 id="band-heading" className="font-serif text-[36px] leading-tight sm:text-[52px]">
+            Planning a family break?
+          </h2>
+          <p className="mt-5 text-[15px] leading-[1.8] tracking-[0.02em]">
+            Tell us your dates and who is coming. We will check availability with the homes that suit you and come back
+            to you personally.
+          </p>
+          <Link href="#inquiry" className="btn-glass mt-8">
+            Send an inquiry
+          </Link>
+        </div>
       </section>
 
       <section id="inquiry" aria-label="Send an inquiry" className="scroll-mt-[76px] bg-mist">
@@ -223,6 +359,30 @@ export default async function HomePage() {
       </section>
 
       <Testimonials items={testimonials} />
+
+      <section aria-labelledby="faq-heading" className="border-t border-line px-5 py-20 sm:px-8 lg:py-28">
+        <div className="text-center">
+          <p className="font-serif text-lg tracking-[0.04em] text-muted uppercase">Good to know</p>
+          <h2 id="faq-heading" className="mt-3 font-serif text-[34px] leading-tight text-navy sm:text-[44px]">
+            Frequently asked questions
+          </h2>
+        </div>
+        <div className="mx-auto mt-12 max-w-4xl border-t border-line">
+          {QUESTIONS.map(({ q, a }) => (
+            <details key={q} className="group border-b border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-2 py-7 font-serif text-[22px] text-navy sm:px-6 [&::-webkit-details-marker]:hidden">
+                {q}
+                <Plus
+                  aria-hidden
+                  strokeWidth={1.25}
+                  className="size-7 shrink-0 transition-transform duration-150 group-open:rotate-45"
+                />
+              </summary>
+              <p className="px-2 pb-8 text-[15px] leading-[1.8] text-ink sm:px-10">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       {posts.length > 0 && (
         <section aria-labelledby="journal-heading" className="bg-mist py-20 lg:py-28">
