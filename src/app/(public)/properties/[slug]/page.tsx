@@ -3,7 +3,6 @@
 import { MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { Gallery } from "@/components/site/gallery";
 import { InquiryCard } from "@/components/site/inquiry-form";
@@ -179,12 +178,12 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
   );
 }
 
+// No loading message: the home arrives whole in the first response. On phones the message
+// showed before the content and pushed the footer down.
 export default function PropertyPage({ params }: PageProps<"/properties/[slug]">) {
   return (
     <div className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 lg:py-14">
-      <Suspense fallback={<p className="text-sm text-muted">Loading the home...</p>}>
-        <PropertyView params={params} />
-      </Suspense>
+      <PropertyView params={params} />
     </div>
   );
 }
