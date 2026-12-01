@@ -36,8 +36,8 @@ export function DeleteHome({ id, name }: { id: string; name: string }) {
         <Dialog.Content className="admin-theme fixed top-1/2 left-1/2 z-50 w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-card bg-white p-6 text-ink shadow-xl">
           <Dialog.Title className="font-serif text-2xl text-navy">Delete {name}?</Dialog.Title>
           <Dialog.Description className="mt-3 text-sm leading-relaxed text-muted">
-            It comes off the website straight away. Its photos, dates and inquiries are kept, and an alert email is sent
-            so nobody is caught by surprise.
+            It comes off the website straight away and goes to the Recycle bin, with its photos, dates and inquiries. An
+            alert email is sent so nobody is caught by surprise.
           </Dialog.Description>
           <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
             <StatusText status={status} />

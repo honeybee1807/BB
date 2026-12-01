@@ -71,7 +71,7 @@ export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/pos
         action: "deleted",
         entityLabel: `Blog post "${gone.title}"`,
         when: new Date(),
-        restoreHint: "The post is hidden, not erased. Olideen Technologies can restore it if it was a mistake.",
+        restoreHint: "The post is hidden, not erased. If it was a mistake, restore it from the Recycle bin in the admin.",
       }),
     ),
   );

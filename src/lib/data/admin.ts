@@ -251,6 +251,27 @@ export async function getPostAdmin(supabase: UserClient, id: string): Promise<Ro
   return data;
 }
 
+export type BinItem = { id: string; name: string; deleted_at: string | null };
+
+// Deleted homes and blog posts for the Recycle bin, most recently deleted first.
+// Only the owner can see deleted rows, so a team member would get empty lists.
+export async function listBin(supabase: UserClient): Promise<{ homes: BinItem[]; posts: BinItem[] }> {
+  const [homes, posts] = await Promise.all([
+    supabase
+      .from("properties")
+      .select("id, name, deleted_at")
+      .not("deleted_at", "is", null)
+      .order("deleted_at", { ascending: false }),
+    supabase
+      .from("blog_posts")
+      .select("id, name:title, deleted_at")
+      .not("deleted_at", "is", null)
+      .order("deleted_at", { ascending: false }),
+  ]);
+  if (homes.error || posts.error) failed("the recycle bin");
+  return { homes: homes.data, posts: posts.data };
+}
+
 // Every testimonial, shown or hidden.
 export async function listTestimonialsAdmin(supabase: UserClient): Promise<Row<"testimonials">[]> {
   const { data, error } = await supabase

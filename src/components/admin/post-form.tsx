@@ -40,7 +40,13 @@ export function PostForm({ post, canDelete }: { post?: Post; canDelete?: boolean
 
   // Delete the post (owner only), after a confirmation.
   async function remove() {
-    if (!post || !window.confirm(`Delete "${post.title}"? It will be taken off the website.`)) return;
+    if (
+      !post ||
+      !window.confirm(
+        `Delete "${post.title}"? It will be taken off the website. You can restore it from the Recycle bin.`,
+      )
+    )
+      return;
     const result = await remover.run(() => send(`/api/admin/posts/${post.id}`, "DELETE"), "Deleted.");
     if (result.ok) router.push("/admin/blog");
   }

@@ -1,6 +1,6 @@
 "use client";
 
-// The Team section (owner only): everyone with access, waiting invites, and the invite form.
+// The Team section (owner only): everyone with access, waiting invites, and the invite form. Remove sends someone to the Recycle bin.
 import { Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -20,7 +20,7 @@ const smallButton =
   "h-9 rounded-full px-4 text-xs font-semibold ring-1 ring-line hover:bg-admin-bg disabled:cursor-not-allowed disabled:opacity-60";
 const card = "flex min-w-0 flex-col rounded-2xl p-6 ring-1 ring-line";
 
-// The Active, Deactivated, Invited or Invite expired label.
+// The Active, Invited or Invite expired label.
 function StatusBadge({ text, tone }: { text: string; tone: "on" | "off" | "waiting" }) {
   const tones = {
     on: "bg-frost text-link",
@@ -117,12 +117,20 @@ export function TeamSection({
     if (result.ok) router.refresh();
   }
 
-  // Remove someone's access completely, after a confirmation.
+  // Remove someone after a confirmation: their sign-in stops at once and they move to the Recycle bin,
+  // where a mistake can be undone.
   function remove(m: Member) {
     const ok = window.confirm(
-      `Remove ${m.full_name} from the team? They won't be able to sign in again, and inquiries they were handling will show as unassigned.`,
+      `Remove ${m.full_name} from the team? They won't be able to sign in. If this is a mistake, you can bring them back from the Recycle bin.`,
     );
-    if (ok) void act(`/api/admin/team/members/${m.id}`, "DELETE", undefined, `${m.full_name} was removed.`);
+    if (ok) {
+      void act(
+        `/api/admin/team/members/${m.id}`,
+        "PATCH",
+        { active: false },
+        `${m.full_name} was removed. You can bring them back from the Recycle bin.`,
+      );
+    }
   }
 
   return (
@@ -147,7 +155,7 @@ export function TeamSection({
             <li key={m.id} className={card}>
               <div className="flex items-start justify-between gap-3">
                 <Avatar name={m.full_name} size="lg" />
-                <StatusBadge text={m.is_active ? "Active" : "Deactivated"} tone={m.is_active ? "on" : "off"} />
+                <StatusBadge text="Active" tone="on" />
               </div>
               <p className="mt-5 font-serif text-2xl text-navy">
                 {m.full_name}
@@ -183,22 +191,6 @@ export function TeamSection({
               <p className="mt-5 truncate border-t border-line pt-4 text-sm text-muted">{m.email}</p>
               {!self && (
                 <div className="mt-4 flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() =>
-                      void act(
-                        `/api/admin/team/members/${m.id}`,
-                        "PATCH",
-                        { active: !m.is_active },
-                        m.is_active ? `${m.full_name} can no longer sign in.` : `${m.full_name} can sign in again.`,
-                      )
-                    }
-                    className={`${smallButton} text-navy`}
-                  >
-                    {m.is_active ? "Deactivate" : "Reactivate"}
-                    <span className="sr-only"> {m.full_name}</span>
-                  </button>
                   <button
                     type="button"
                     disabled={busy}

@@ -18,6 +18,14 @@ describe("describeActivity", () => {
     expect(line("property.publish", "h1", { published: false })).toBe("Cathkin View Villa hidden from the site");
   });
 
+  it("describes the recycle bin and team removals", () => {
+    expect(line("property.restore", "h1")).toBe("Cathkin View Villa restored from the Recycle bin");
+    expect(line("post.restore", "p1")).toBe("Blog post restored: A weekend in the Berg");
+    expect(line("property.purge", "h1")).toBe("A home was deleted for good");
+    expect(line("team.deactivate", "u1")).toBe("Team member removed to the Recycle bin");
+    expect(line("team.remove", "u1")).toBe("Team member deleted for good");
+  });
+
   it("describes blocked dates with the range", () => {
     expect(line("availability.block", "h1", { from: "2026-12-04", to: "2026-12-06" })).toBe(
       "4 to 6 December 2026 blocked at Cathkin View Villa",

@@ -1,4 +1,5 @@
 // Admin page /admin/team (owner only): the team list, invites, and each page's search settings.
+// Removed members are not listed here; they wait in the Recycle bin.
 
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/admin/page-header";
@@ -35,7 +36,7 @@ export default async function TeamPage() {
     <>
       <PageHeader title="Team & settings" />
       <div className="flex flex-col gap-6">
-        <TeamSection members={members.data} invites={pending} currentUserId={identity.userId} />
+        <TeamSection members={members.data.filter((m) => m.is_active)} invites={pending} currentUserId={identity.userId} />
 
         <div id="seo" className="scroll-mt-6 pt-4">
           <h2 className="font-serif text-[22px] text-navy sm:text-[25.5px]">Page settings</h2>

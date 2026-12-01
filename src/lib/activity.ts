@@ -44,6 +44,10 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
       return { kind: "home", title: `${Home} ${meta.published ? "published" : "hidden from the site"}` };
     case "property.delete":
       return { kind: "home", title: "A home was deleted" };
+    case "property.restore":
+      return { kind: "home", title: `${Home} restored from the Recycle bin` };
+    case "property.purge":
+      return { kind: "home", title: "A home was deleted for good" };
     case "photo.add":
     case "photo.update":
     case "photo.order":
@@ -58,6 +62,10 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
       return { kind: "post", title: `Blog post ${meta.published ? "published" : "taken down"}: ${post}` };
     case "post.delete":
       return { kind: "post", title: "Blog post deleted" };
+    case "post.restore":
+      return { kind: "post", title: `Blog post restored: ${post}` };
+    case "post.purge":
+      return { kind: "post", title: "A blog post was deleted for good" };
     case "testimonial.create":
       return { kind: "post", title: "Testimonial added" };
     case "testimonial.update":
@@ -84,11 +92,11 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
     case "team.role":
       return { kind: "team", title: "Team role changed" };
     case "team.deactivate":
-      return { kind: "team", title: "Team member deactivated" };
+      return { kind: "team", title: "Team member removed to the Recycle bin" };
     case "team.reactivate":
-      return { kind: "team", title: "Team member reactivated" };
+      return { kind: "team", title: "Team member brought back" };
     case "team.remove":
-      return { kind: "team", title: "Team member removed" };
+      return { kind: "team", title: "Team member deleted for good" };
     case "seo.update":
     case "seo.image":
       return { kind: "page", title: `Search details updated for ${id === "/" ? "the homepage" : id}` };

@@ -94,6 +94,7 @@ test("admin pages have no accessibility violations", async ({ browser }) => {
     "/admin/blog",
     `/admin/blog/${paths.postId}`,
     "/admin/team",
+    "/admin/bin",
   ]) {
     found.push(...(await axe(page, path)));
   }

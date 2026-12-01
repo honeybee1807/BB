@@ -15,6 +15,7 @@ import {
   MessageCircle,
   Settings,
   ShieldCheck,
+  Trash2,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -37,6 +38,7 @@ const NAV: NavItem[] = [
   { href: "/admin/availability", label: "Availability", icon: CalendarDays },
   { href: "/admin/inquiries", label: "Inquiries", icon: MessageCircle },
   { href: "/admin/blog", label: "Blog", icon: FileText, also: ["/admin/testimonials"] },
+  { href: "/admin/bin", label: "Recycle bin", icon: Trash2, ownerOnly: true },
   { href: "/admin/team", label: "Team & settings", icon: Settings, ownerOnly: true, also: ["/admin/settings"] },
 ];
 

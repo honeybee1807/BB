@@ -167,6 +167,7 @@ test("admin pages load within the policy", async ({ page }) => {
     `/admin/blog/${real.postId}`,
     "/admin/blog/new",
     "/admin/team",
+    "/admin/bin",
     "/admin/account",
   ]);
 });
