@@ -188,12 +188,12 @@ jobs:
             report="$report$line"$'\n'
           }
           for path in / /properties /properties/beach-retreat /regions/umhlanga \
-            /regions/umhlanga/breakers-resort /about /contact /privacy /journal \
-            /journal/placeholder-planning-a-halal-friendly-beach-holiday /admin/login; do
+            /regions/umhlanga/breakers-resort /about /contact /privacy /blog \
+            /blog/placeholder-planning-a-halal-friendly-beach-holiday /admin/login; do
             probe 200 "$path"
           done
           for path in /properties/ci-missing-home /regions/ci-missing /regions/umhlanga/ci-missing \
-            /journal/ci-missing-post /ci-missing-page; do
+            /blog/ci-missing-post /ci-missing-page; do
             probe 404 "$path"
           done
           # Drafts exist in the database but must answer 404 like missing pages.
@@ -203,7 +203,7 @@ jobs:
             insert into public.blog_posts (slug, title, body_md, is_published)
               values ('ci-draft-post', 'CI Draft Post', 'Draft.', false);" || { report="${report}could not add the drafts"$'\n'; bad=1; }
           probe 404 /properties/ci-draft-home
-          probe 404 /journal/ci-draft-post
+          probe 404 /blog/ci-draft-post
           curl -sSI http://localhost:3000/ | tr -d '\r' \
             | grep -iE '^(content-security-policy|strict-transport-security|x-content-type-options|referrer-policy|permissions-policy|x-frame-options):'
           # Whether the property page's first HTML carries the content or only the loading text, and how fast it starts.

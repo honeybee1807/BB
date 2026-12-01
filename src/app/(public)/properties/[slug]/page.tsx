@@ -15,6 +15,10 @@ import { publicEnv } from "@/lib/env";
 import { absoluteUrl, buildMetadata, trimDescription } from "@/lib/seo";
 import { publicImageUrl } from "@/lib/storage";
 
+// The page may wait for its data instead of sending a loading message first. Homes published
+// after the build are then rendered whole on their first visit; without this they fail.
+export const instant = false;
+
 // Every home's address, so the pages can be built ahead of time.
 export async function generateStaticParams() {
   const properties = await listProperties();
