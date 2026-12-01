@@ -21,9 +21,9 @@ describe("describeActivity", () => {
   it("describes the recycle bin and team removals", () => {
     expect(line("property.restore", "h1")).toBe("Cathkin View Villa restored from the Recycle bin");
     expect(line("post.restore", "p1")).toBe("Blog post restored: A weekend in the Berg");
-    expect(line("property.purge", "h1")).toBe("A home was deleted for good");
+    expect(line("property.purge", "h1")).toBe("A home was permanently deleted");
     expect(line("team.deactivate", "u1")).toBe("Team member removed to the Recycle bin");
-    expect(line("team.remove", "u1")).toBe("Team member deleted for good");
+    expect(line("team.remove", "u1")).toBe("Team member permanently deleted");
   });
 
   it("describes blocked dates with the range", () => {

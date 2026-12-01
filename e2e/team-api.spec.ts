@@ -276,7 +276,7 @@ test("a removed member cannot sign in or claim, and their inquiry stays as unass
   const api = await signIn(member.email);
 
   try {
-    // Deleting for good only works once they are removed to the Recycle bin.
+    // Permanently deleting only works once they are removed to the Recycle bin.
     expect((await ownerApi.delete(`/api/admin/team/members/${member.id}`)).status()).toBe(409);
     expect((await ownerApi.patch(`/api/admin/team/members/${member.id}`, { data: { active: false } })).status()).toBe(
       200,

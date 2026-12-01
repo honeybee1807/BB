@@ -1,4 +1,4 @@
-// API: /api/admin/bin/[kind]/[id]. The owner restores a deleted home or blog post, or deletes it for good.
+// API: /api/admin/bin/[kind]/[id]. The owner restores a deleted home or blog post, or permanently deletes it.
 
 import { after } from "next/server";
 import { z } from "zod";
@@ -94,7 +94,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/bin/
   return json({ ok: true });
 }
 
-// Delete for good: only an item already in the bin, then its stored photos, then an alert email.
+// Permanently delete: only an item already in the bin, then its stored photos, then an alert email.
 export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/bin/[kind]/[id]">) {
   const checked = await binRequest(request, ctx);
   if (checked instanceof Response) return checked;

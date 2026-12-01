@@ -1,5 +1,5 @@
 // API: /api/admin/team/members/[id]. The owner changes someone's role, removes them to the Recycle bin
-// or brings them back (access off or on), or deletes them for good from the bin.
+// or brings them back (access off or on), or permanently deletes them from the bin.
 
 import { z } from "zod";
 import { adminRequest, notFound, type AdminRequest } from "@/lib/admin-route";
@@ -67,7 +67,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/team
   return json({ ok: true });
 }
 
-// Delete for good, only for someone already in the Recycle bin (access switched off), so one
+// Permanently delete, only for someone already in the Recycle bin (access switched off), so one
 // mis-click on the Team page can always be undone. Inquiries they held stay, shown as unassigned.
 export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/team/members/[id]">) {
   const { id } = await ctx.params;
@@ -85,7 +85,10 @@ export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/tea
   if (!member) return notFound("team member");
   if (member.is_active) {
     return json(
-      { ok: false, error: "Remove them from the team first. You can then delete them for good from the Recycle bin." },
+      {
+        ok: false,
+        error: "Remove them from the team first. You can then permanently delete them from the Recycle bin.",
+      },
       409,
     );
   }

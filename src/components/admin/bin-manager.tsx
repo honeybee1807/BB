@@ -1,6 +1,6 @@
 "use client";
 
-// The Recycle bin lists (owner only): each item has Restore, and Delete for good behind a confirmation box.
+// The Recycle bin lists (owner only): each item has Restore, and Permanently delete behind a confirmation box.
 import * as Dialog from "@radix-ui/react-dialog";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -19,14 +19,14 @@ type Entry = { id: string; name: string; detail: string; restore: () => Promise<
 const smallButton =
   "h-9 rounded-full px-4 text-xs font-semibold ring-1 ring-line hover:bg-admin-bg disabled:cursor-not-allowed disabled:opacity-60";
 
-// The Delete for good button and its confirmation box, which says plainly that it cannot be undone.
+// The Permanently delete button and its confirmation box, which says plainly that it cannot be undone.
 function PurgeButton({ entry, onDone }: { entry: Entry; onDone: () => void }) {
   const hydrated = useHydrated();
   const [open, setOpen] = useState(false);
   const { status, run, busy } = useSave();
 
   async function purge() {
-    const result = await run(entry.purge, "Deleted for good.");
+    const result = await run(entry.purge, "Permanently deleted.");
     if (!result.ok) return;
     setOpen(false);
     onDone();
@@ -35,12 +35,12 @@ function PurgeButton({ entry, onDone }: { entry: Entry; onDone: () => void }) {
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger disabled={!hydrated} className={`${smallButton} text-danger`}>
-        Delete for good<span className="sr-only"> {entry.name}</span>
+        Permanently delete<span className="sr-only"> {entry.name}</span>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-navy-deep/50" />
         <Dialog.Content className="admin-theme fixed top-1/2 left-1/2 z-50 w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-card bg-white p-6 text-ink shadow-xl">
-          <Dialog.Title className="font-serif text-2xl text-navy">Delete {entry.name} for good?</Dialog.Title>
+          <Dialog.Title className="font-serif text-2xl text-navy">Permanently delete {entry.name}?</Dialog.Title>
           <Dialog.Description className="mt-3 text-sm leading-relaxed text-muted">
             This can&apos;t be undone. It is erased from the bin, with any photos, and an alert email is sent.
           </Dialog.Description>
@@ -53,7 +53,7 @@ function PurgeButton({ entry, onDone }: { entry: Entry; onDone: () => void }) {
               disabled={busy}
               className="h-10 rounded-full bg-danger px-5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
             >
-              {busy ? "Deleting..." : "Yes, delete for good"}
+              {busy ? "Deleting..." : "Yes, permanently delete"}
             </button>
           </div>
         </Dialog.Content>

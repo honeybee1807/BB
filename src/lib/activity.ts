@@ -47,7 +47,7 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
     case "property.restore":
       return { kind: "home", title: `${Home} restored from the Recycle bin` };
     case "property.purge":
-      return { kind: "home", title: "A home was deleted for good" };
+      return { kind: "home", title: "A home was permanently deleted" };
     case "photo.add":
     case "photo.update":
     case "photo.order":
@@ -65,7 +65,7 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
     case "post.restore":
       return { kind: "post", title: `Blog post restored: ${post}` };
     case "post.purge":
-      return { kind: "post", title: "A blog post was deleted for good" };
+      return { kind: "post", title: "A blog post was permanently deleted" };
     case "testimonial.create":
       return { kind: "post", title: "Testimonial added" };
     case "testimonial.update":
@@ -96,7 +96,7 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
     case "team.reactivate":
       return { kind: "team", title: "Team member brought back" };
     case "team.remove":
-      return { kind: "team", title: "Team member deleted for good" };
+      return { kind: "team", title: "Team member permanently deleted" };
     case "seo.update":
     case "seo.image":
       return { kind: "page", title: `Search details updated for ${id === "/" ? "the homepage" : id}` };

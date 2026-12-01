@@ -107,13 +107,13 @@ test("the owner restores a deleted home and it is back on the website", async ()
   expect(await deletedAt(id)).toBeNull();
   expect(await auditRows({ actorId: owner.id, action: "property.restore" })).toBeGreaterThan(0);
   expect((await (await apiAs()).get(`/properties/${slug}`)).status()).toBe(200);
-  // a home that is not in the bin cannot be restored or deleted for good
+  // a home that is not in the bin cannot be restored or permanently deleted
   expect((await ownerApi.patch(`/api/admin/bin/home/${id}`)).status()).toBe(404);
   expect((await ownerApi.delete(`/api/admin/bin/home/${id}`)).status()).toBe(404);
   expect(await deletedAt(id)).toBeNull();
 });
 
-test("the owner deletes a home for good from the bin", async () => {
+test("the owner permanently deletes a home from the bin", async () => {
   const id = await addHome(`e2e-delete-${run}-purge`);
   expect((await ownerApi.delete(`/api/admin/properties/${id}`)).status()).toBe(200);
   const res = await ownerApi.delete(`/api/admin/bin/home/${id}`);
@@ -123,7 +123,7 @@ test("the owner deletes a home for good from the bin", async () => {
   expect(await auditRows({ actorId: owner.id, action: "property.purge" })).toBeGreaterThan(0);
 });
 
-test("the owner restores a blog post and deletes another for good", async () => {
+test("the owner restores a blog post and permanently deletes another", async () => {
   const posts = await Promise.all(
     ["restore", "purge"].map(async (what) => {
       const { data } = await admin

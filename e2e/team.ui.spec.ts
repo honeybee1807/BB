@@ -129,7 +129,7 @@ test("the invitee sets up their account and signs in", async ({ page }) => {
   await expect(page.getByRole("alert").filter({ hasText: "can't be used" })).toBeVisible();
 });
 
-test("owner removes the new member, brings them back, then deletes them for good from the bin", async ({ page }) => {
+test("owner removes the new member, brings them back, then permanently deletes them from the bin", async ({ page }) => {
   await signInAsOwner(page);
   await page.goto("/admin/team");
   const row = page.getByRole("listitem").filter({ hasText: inviteEmail });
@@ -158,11 +158,11 @@ test("owner removes the new member, brings them back, then deletes them for good
   await page
     .getByRole("listitem")
     .filter({ hasText: inviteEmail })
-    .getByRole("button", { name: `Delete for good ${name}` })
+    .getByRole("button", { name: `Permanently delete ${name}` })
     .click();
   const confirm = page.getByRole("dialog");
-  await expect(confirm.getByRole("heading", { name: `Delete ${name} for good?` })).toBeVisible();
-  await confirm.getByRole("button", { name: "Yes, delete for good" }).click();
+  await expect(confirm.getByRole("heading", { name: `Permanently delete ${name}?` })).toBeVisible();
+  await confirm.getByRole("button", { name: "Yes, permanently delete" }).click();
   await expect(confirm).toBeHidden();
   await expect(page.getByRole("listitem").filter({ hasText: inviteEmail })).toHaveCount(0);
 });

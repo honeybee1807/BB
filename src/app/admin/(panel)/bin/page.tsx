@@ -1,5 +1,5 @@
 // Admin page /admin/bin (owner only): deleted homes and blog posts, and removed team members,
-// each of which can be restored or deleted for good.
+// each of which can be restored or permanently deleted.
 
 import type { Metadata } from "next";
 import { BinManager } from "@/components/admin/bin-manager";
