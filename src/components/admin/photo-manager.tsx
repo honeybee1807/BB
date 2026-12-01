@@ -1,5 +1,6 @@
 "use client";
 
+// A home's photos in the editor: upload several at once, describe, reorder, set the cover or delete (20 at most).
 import { ArrowDown, ArrowUp, Star, Trash2, Upload } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -21,6 +22,7 @@ export function PhotoManager({ propertyId, photos }: { propertyId: string; photo
   const { status, run, busy } = useSave();
   const [alts, setAlts] = useState<Record<string, string>>({});
 
+  // Upload the chosen files one by one, skipping any beyond the 20-photo limit.
   async function upload(files: FileList | null) {
     if (!files?.length) return;
     const room = MAX - photos.length;
@@ -40,11 +42,13 @@ export function PhotoManager({ propertyId, photos }: { propertyId: string; photo
     router.refresh();
   }
 
+  // Run one change (describe, cover, delete), show the outcome and reload.
   async function act(action: () => Promise<{ ok: true } | { ok: false; error: string }>, saved: string) {
     const result = await run(action, saved);
     if (result.ok) router.refresh();
   }
 
+  // Move a photo up or down and save the new order.
   const move = (index: number, by: number) => {
     const ids = photos.map((p) => p.id);
     const [moved] = ids.splice(index, 1);

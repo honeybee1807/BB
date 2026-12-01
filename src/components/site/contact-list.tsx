@@ -1,3 +1,5 @@
+// List of phone, WhatsApp and email links, each with its icon. Empty details are left out.
+
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { contactLinks } from "@/lib/site";
 

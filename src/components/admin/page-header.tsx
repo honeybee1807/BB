@@ -1,3 +1,5 @@
+// The title band at the top of each admin page, with today's weekday.
+
 import { ArrowRight } from "lucide-react";
 import { formatLongDate, todayInSast } from "@/lib/format";
 import { Arch } from "@/components/site/ornaments";

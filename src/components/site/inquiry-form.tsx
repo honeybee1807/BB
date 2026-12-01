@@ -1,5 +1,6 @@
 "use client";
 
+// The guest inquiry form, used on the homepage, the contact page and each home's page.
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -22,6 +23,7 @@ const fieldClass =
 
 const errorId = (name: string) => `inquiry-${name}-error`;
 
+// A field's error message, linked to the field for screen readers.
 function ErrorText({ name, text }: { name: string; text?: string }) {
   if (!text) return null;
   return (
@@ -31,6 +33,7 @@ function ErrorText({ name, text }: { name: string; text?: string }) {
   );
 }
 
+// One labelled box of the form, with its error underneath.
 function Field({
   name,
   label,
@@ -61,6 +64,7 @@ function Field({
   );
 }
 
+// The white card around the form, with its heading.
 export function InquiryCard({
   siteKey,
   property,
@@ -86,6 +90,7 @@ export function InquiryCard({
   );
 }
 
+// The form itself. The same rules (src/lib/validation/inquiry.ts) check it here and again on the server.
 function InquiryForm({ siteKey, property }: { siteKey: string; property?: { id: string; name: string } }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -134,6 +139,7 @@ function InquiryForm({ siteKey, property }: { siteKey: string; property?: { id: 
     if (status === "sent" || status === "failed") message.current?.focus();
   }, [status]);
 
+  // Send to /api/inquiries; show the thank-you message, or the error and a fresh security check.
   const send = handleSubmit(async () => {
     setStatus("sending");
     setError("");
@@ -235,6 +241,7 @@ function InquiryForm({ siteKey, property }: { siteKey: string; property?: { id: 
         </Field>
       </div>
 
+      {/* Optional budget range. */}
       <fieldset>
         <legend className="mb-1.5 text-[13px] font-medium text-navy">
           Budget <span className="font-normal text-muted">(optional, whole rand)</span>
@@ -285,6 +292,7 @@ function InquiryForm({ siteKey, property }: { siteKey: string; property?: { id: 
         <ErrorText name="consent" text={errors.consent?.message} />
       </div>
 
+      {/* Hidden trap field: people never see it, so anything typed in it came from a bot. */}
       <div aria-hidden className="absolute left-[-10000px] h-px w-px overflow-hidden">
         <label htmlFor="inquiry-website">Website</label>
         <input {...register("website")} id="inquiry-website" type="text" tabIndex={-1} autoComplete="off" />

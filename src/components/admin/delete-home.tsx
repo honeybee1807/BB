@@ -1,5 +1,6 @@
 "use client";
 
+// The owner's "Delete this home" button, with a confirmation box first.
 import * as Dialog from "@radix-ui/react-dialog";
 import { useRouter } from "next/navigation";
 import { useState } from "react";

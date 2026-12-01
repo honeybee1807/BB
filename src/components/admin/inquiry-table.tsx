@@ -1,5 +1,6 @@
 "use client";
 
+// The inquiry list: a table on wide screens, cards on phones, with a quick-action menu on each row.
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { Check, ChevronRight, MoreVertical } from "lucide-react";
 import Link from "next/link";
@@ -20,6 +21,7 @@ function claimLine(id: string | null, admins: Admin[]): string {
   return person ? `Claimed by ${firstName(person.full_name)}` : "Previously assigned";
 }
 
+// The menu on each row: view details, assign to someone, or set a status without opening the inquiry.
 function RowMenu({
   row,
   admins,
@@ -119,6 +121,7 @@ export function InquiryTable({
   const router = useRouter();
   const [message, setMessage] = useState("");
 
+  // Send a quick change, then reload the list.
   async function change(id: string, update: { status?: InquiryStatus; assignedTo?: string | null }, done: string) {
     setMessage("Saving...");
     const result = await updateInquiry(id, update);

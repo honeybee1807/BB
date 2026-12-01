@@ -1,5 +1,6 @@
 "use client";
 
+// The admin frame around every signed-in page: sidebar menu, top bar with the New-inquiries bell, and the mobile menu.
 import * as Dialog from "@radix-ui/react-dialog";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import {
@@ -41,11 +42,13 @@ const NAV: NavItem[] = [
 
 const under = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
+// True when a menu item belongs to the page being viewed, so it is highlighted.
 function isActive(pathname: string, item: NavItem): boolean {
   if (item.href === "/admin") return pathname === "/admin";
   return [item.href, ...(item.also ?? [])].some((href) => under(pathname, href));
 }
 
+// The Bargain Breaks logo in the sidebar.
 function Logo({ className = "" }: { className?: string }) {
   return (
     <div className={`rounded-md bg-white p-3 ${className}`}>
@@ -61,6 +64,7 @@ function Logo({ className = "" }: { className?: string }) {
   );
 }
 
+// The signed-in person's name, with Account security and Sign out.
 function UserMenu({ user, onNavigate }: { user: ShellUser; onNavigate: () => void }) {
   return (
     <DropdownMenu.Root>
@@ -107,6 +111,7 @@ function UserMenu({ user, onNavigate }: { user: ShellUser; onNavigate: () => voi
   );
 }
 
+// "Contact support" link, shown only when a support email is set in src/lib/site.ts.
 function SupportLink() {
   const href = supportHref();
   if (!href) return null;
@@ -124,6 +129,7 @@ function SupportLink() {
   );
 }
 
+// The sidebar's contents, shared by the desktop sidebar and the mobile menu.
 function SidebarBody({ user, newCount, onNavigate }: { user: ShellUser; newCount: number; onNavigate: () => void }) {
   const pathname = usePathname();
   const items = NAV.filter((item) => !item.ownerOnly || user.role === "owner");

@@ -1,5 +1,6 @@
 "use client";
 
+// The all-homes availability grid (homes down the side, nights across the top), on the dashboard and Availability page.
 import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -10,6 +11,7 @@ import { changeAvailability } from "./requests";
 
 type Home = { id: string; name: string };
 
+// The symbol in each cell: blocked or open.
 function Mark({ blocked }: { blocked: boolean }) {
   return blocked ? (
     <span className="flex size-7 items-center justify-center rounded-lg bg-navy text-white">
@@ -49,6 +51,7 @@ export function AvailabilityGrid({
     setNights(new Set(blocked));
   }
 
+  // Clicking a night blocks it, or opens it if already blocked.
   async function toggle(home: Home, date: string) {
     const key = `${home.id}|${date}`;
     const wasBlocked = nights.has(key);
@@ -152,6 +155,7 @@ export function AvailabilityGrid({
   );
 }
 
+// The key explaining the blocked and open symbols.
 export function AvailabilityLegend() {
   return (
     <ul className="mt-4 flex flex-wrap gap-5 text-xs text-muted">

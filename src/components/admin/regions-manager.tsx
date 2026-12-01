@@ -1,3 +1,5 @@
+// The Regions and estates section of the Properties page: lists them, with add and edit forms.
+
 import type { PropertyListRow, RegionWithEstates } from "@/lib/data/admin";
 import { AdminCard } from "./card";
 import { PlaceForm } from "./place-form";

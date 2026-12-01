@@ -1,5 +1,6 @@
 "use client";
 
+// Signing out: the Sign out button, and the function the idle timer also uses.
 import { useState } from "react";
 
 export async function signOut(reason: "user" | "idle" = "user"): Promise<void> {

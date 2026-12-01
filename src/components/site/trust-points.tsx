@@ -1,3 +1,5 @@
+// The three "why book with us" points shown on the homepage and other pages. Edit the wording in POINTS.
+
 const POINTS = [
   {
     eyebrow: "Personally chosen",

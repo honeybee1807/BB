@@ -1,5 +1,6 @@
 "use client";
 
+// The public site's menu: the Menu button, its drop-down panel and the always-visible quick links.
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -9,10 +10,12 @@ export type NavLink = { href: string; label: string };
 
 type ListProps = { links: NavLink[]; panel?: boolean; onPick?: () => void };
 
+// True for the link of the page being viewed, so it can be highlighted.
 function isCurrent(pathname: string, href: string): boolean {
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
+// A list of menu links.
 function List({ links, pathname, panel, onPick }: ListProps & { pathname: string }) {
   if (panel) {
     return (

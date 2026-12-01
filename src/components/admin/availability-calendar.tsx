@@ -1,5 +1,6 @@
 "use client";
 
+// One home's month calendar on the Availability page: select a day or a range, then block or open it.
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -55,17 +56,20 @@ export function AvailabilityCalendar({
     grid.current.querySelector<HTMLElement>(`[data-date="${focus}"]`)?.focus();
   }, [focus, month]);
 
+  // Change month or home by updating the web address.
   function go(update: Record<string, string>) {
     const next = new URLSearchParams(params);
     for (const [k, v] of Object.entries(update)) next.set(k, v);
     router.push(`${pathname}?${next.toString()}`, { scroll: false });
   }
 
+  // Move keyboard focus to a day.
   function moveTo(date: string) {
     setFocus(date);
     if (monthKey(date) !== month) go({ month: monthKey(date) });
   }
 
+  // First click picks a start day, the second click the end of the range.
   function choose(date: string) {
     if (date < today || monthKey(date) !== month) return;
     if (!start || end) {
@@ -82,6 +86,7 @@ export function AvailabilityCalendar({
     }
   }
 
+  // Send the chosen range to the server as blocked or open, then show the result.
   async function apply(action: "block" | "open") {
     if (!home || !start) return;
     const [from, to] = !end || start < end ? [start, end ?? start] : [end, start];
@@ -108,6 +113,7 @@ export function AvailabilityCalendar({
     }
   }
 
+  // Arrow keys move between days; Enter or Space picks one.
   function onKey(e: React.KeyboardEvent, date: string) {
     const weekday = (new Date(`${date}T00:00:00Z`).getUTCDay() + 6) % 7;
     const moves: Record<string, () => string> = {

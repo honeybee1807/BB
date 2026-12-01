@@ -1,5 +1,6 @@
 "use client";
 
+// The Team section (owner only): everyone with access, waiting invites, and the invite form.
 import { Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -19,6 +20,7 @@ const smallButton =
   "h-9 rounded-full px-4 text-xs font-semibold ring-1 ring-line hover:bg-admin-bg disabled:cursor-not-allowed disabled:opacity-60";
 const card = "flex min-w-0 flex-col rounded-2xl p-6 ring-1 ring-line";
 
+// The Active, Deactivated, Invited or Invite expired label.
 function StatusBadge({ text, tone }: { text: string; tone: "on" | "off" | "waiting" }) {
   const tones = {
     on: "bg-frost text-link",
@@ -28,6 +30,7 @@ function StatusBadge({ text, tone }: { text: string; tone: "on" | "off" | "waiti
   return <span className={`${pill} ${tones[tone]}`}>{text}</span>;
 }
 
+// Email and role, then Send invite.
 function InviteForm({ onDone }: { onDone: () => void }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -108,11 +111,13 @@ export function TeamSection({
   const [inviting, setInviting] = useState(false);
   const { status, run, busy } = useSave();
 
+  // Run one change on a person or invite, show the outcome and reload.
   async function act(url: string, method: "PATCH" | "DELETE", body: unknown, done: string) {
     const result = await run(() => send(url, method, body), done);
     if (result.ok) router.refresh();
   }
 
+  // Remove someone's access completely, after a confirmation.
   function remove(m: Member) {
     const ok = window.confirm(
       `Remove ${m.full_name} from the team? They won't be able to sign in again, and inquiries they were handling will show as unassigned.`,

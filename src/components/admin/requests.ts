@@ -1,9 +1,12 @@
-import type { InquiryUpdate } from "@/lib/validation/admin";
+// How admin screens talk to the server: one helper for every save, plus photo uploads.
+
+import { UPLOAD_MAX_BYTES, UPLOAD_TYPES, type InquiryUpdate } from "@/lib/validation/admin";
 
 export type Result = { ok: true; id?: string } | { ok: false; error: string };
 
 const FALLBACK = "Sorry, that didn't save. Please try again.";
 
+// Sends one change to an admin API route and returns ok, or the server's friendly error.
 export async function send(url: string, method: "POST" | "PATCH" | "PUT" | "DELETE", body?: unknown): Promise<Result> {
   try {
     const res = await fetch(url, {
@@ -19,6 +22,7 @@ export async function send(url: string, method: "POST" | "PATCH" | "PUT" | "DELE
   }
 }
 
+// Shortcuts for the two most common changes.
 export function updateInquiry(id: string, change: InquiryUpdate): Promise<Result> {
   return send(`/api/admin/inquiries/${id}`, "PATCH", change);
 }
@@ -27,16 +31,14 @@ export function changeAvailability(propertyId: string, from: string, to: string,
   return send("/api/admin/availability", "POST", { propertyId, from, to, action });
 }
 
-const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/webp"];
-const UPLOAD_MAX = 15 * 1024 * 1024;
-
 // Sends the file straight to temporary storage, then asks the server to process it.
 export async function uploadImage(file: File, finish: (path: string) => Promise<Result>): Promise<Result> {
   if (/\.hei[cf]$/i.test(file.name) || /^image\/hei[cf]/.test(file.type)) {
     return { ok: false, error: `${file.name} is an iPhone HEIC photo. Please save it as a JPEG and try again.` };
   }
-  if (!UPLOAD_TYPES.includes(file.type)) return { ok: false, error: `${file.name} is not a JPEG, PNG or WebP image.` };
-  if (file.size > UPLOAD_MAX) {
+  if (!(UPLOAD_TYPES as readonly string[]).includes(file.type))
+    return { ok: false, error: `${file.name} is not a JPEG, PNG or WebP image.` };
+  if (file.size > UPLOAD_MAX_BYTES) {
     return { ok: false, error: `${file.name} is over 15 MB. Please make it smaller and try again.` };
   }
   try {

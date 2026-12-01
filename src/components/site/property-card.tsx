@@ -1,3 +1,5 @@
+// A home's card in lists, plus small pieces reused on its page: halal badge, facts line and price.
+
 import { Bath, BedDouble, Moon, User } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -5,6 +7,7 @@ import type { PropertySummary } from "@/lib/data/public";
 import { formatRand, plural } from "@/lib/format";
 import { publicImageUrl } from "@/lib/storage";
 
+// The "Halal" label.
 export function HalalBadge({ className = "" }: { className?: string }) {
   return (
     <span
@@ -16,11 +19,13 @@ export function HalalBadge({ className = "" }: { className?: string }) {
   );
 }
 
+// Description of a home's photo for screen readers and search engines, using the admin's text when given.
 export function photoAlt(alt: string, name: string, place: string, isHalal: boolean): string {
   if (alt.trim()) return alt;
   return isHalal ? `${name}, halal accommodation in ${place}` : `${name} in ${place}`;
 }
 
+// "4 guests · 2 bedrooms · 2 bathrooms", leaving out anything not set.
 export function PropertyFacts({
   guests,
   bedrooms,
@@ -50,6 +55,7 @@ export function PropertyFacts({
   );
 }
 
+// "From R1,800 / night", hidden when no price is set.
 export function PriceFrom({ amount, className = "" }: { amount: number | null; className?: string }) {
   if (amount === null) return null;
   return (
@@ -59,6 +65,7 @@ export function PriceFrom({ amount, className = "" }: { amount: number | null; c
   );
 }
 
+// The card itself: cover photo, name, place, facts and price, linking to the home's page.
 export function PropertyCard({ property, headingLevel = 3 }: { property: PropertySummary; headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const { cover } = property;

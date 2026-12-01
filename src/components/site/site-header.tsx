@@ -1,8 +1,11 @@
+// The header on every public page: logo, menu and quick links.
+
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { listPosts } from "@/lib/data/public";
 import { SiteNav, type NavLink } from "./site-nav";
 
+// The menu's links. Journal only appears once a post is published.
 export async function navLinks(): Promise<NavLink[]> {
   const posts = await listPosts();
   return [

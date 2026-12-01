@@ -1,5 +1,6 @@
 "use client";
 
+// The home editor: every field of a home, from name and estate to halal details, price, video and search details.
 import { Plus, Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -10,6 +11,7 @@ import { Checkbox, Field, inputClass, numberOrNull, SaveBar, useSave } from "./f
 import { send } from "./requests";
 
 type Property = Database["public"]["Tables"]["properties"]["Row"];
+// Starting values for a new home.
 const BLANK = {
   estate_id: "",
   name: "",
@@ -35,6 +37,7 @@ const BLANK = {
 
 type Form = typeof BLANK;
 
+// Turns a saved home into form values (blank boxes for empty fields).
 function fromProperty(p: Property): Form {
   const text = (v: string | null) => v ?? "";
   const num = (v: number | null) => (v === null ? "" : String(v));
@@ -69,6 +72,7 @@ export function PropertyForm({ property, regions }: { property?: Property; regio
   const { status, run } = useSave();
   const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
 
+  // Save: turn the form back into the database's shape, then create or update the home.
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const body = {
@@ -90,6 +94,7 @@ export function PropertyForm({ property, regions }: { property?: Property; regio
     else router.push(`/admin/properties/${result.id}`);
   }
 
+  // Shortcuts for drawing a text box or number box with its label.
   const text = (key: keyof Form, label: string, props: { hint?: string; max?: number; rows?: number } = {}) => (
     <Field label={label} hint={props.hint}>
       {(a) =>

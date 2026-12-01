@@ -1,5 +1,6 @@
 "use client";
 
+// A home's Instagram video, behind a "play" button so nothing loads from Instagram until the guest presses it.
 import { Play } from "lucide-react";
 import { useState } from "react";
 

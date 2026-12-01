@@ -1,3 +1,5 @@
+// The "Home > Region > Estate > Home" trail at the top of detail pages, plus its version for Google.
+
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { absoluteUrl } from "@/lib/seo";

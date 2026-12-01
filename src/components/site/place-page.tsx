@@ -1,3 +1,5 @@
+// Layout shared by region and estate pages: heading, photo, description and the homes there.
+
 import Image from "next/image";
 import type { PropertySummary } from "@/lib/data/public";
 import { publicImageUrl } from "@/lib/storage";

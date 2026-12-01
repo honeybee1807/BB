@@ -1,5 +1,6 @@
 "use client";
 
+// A home's photo gallery: one large photo with arrows, and the thumbnails underneath.
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";

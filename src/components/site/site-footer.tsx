@@ -1,3 +1,5 @@
+// The footer on every public page: links, contact details and copyright.
+
 import { ArrowRight } from "lucide-react";
 import { cacheLife } from "next/cache";
 import Image from "next/image";
@@ -8,12 +10,14 @@ import { ContactList } from "./contact-list";
 import { Wave } from "./ornaments";
 import { navLinks } from "./site-header";
 
+// This year's number, for the copyright line.
 async function CurrentYear() {
   "use cache";
   cacheLife("days");
   return new Date().getFullYear();
 }
 
+// One titled column of links.
 function FooterLinks({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>

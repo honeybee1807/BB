@@ -1,6 +1,9 @@
+// Shared admin look: the white card, button and table styles, status pills and name badges.
+
 import { useId } from "react";
 import { STATUS_LABELS, initials, type InquiryStatus } from "@/lib/admin-format";
 
+// A white card with a title, optional description and optional button.
 export function AdminCard({
   title,
   description,
@@ -40,6 +43,7 @@ export function AdminCard({
   );
 }
 
+// Button and table styles used across the admin.
 export const primaryButton =
   "inline-flex h-11 items-center gap-2 rounded-md bg-teal px-5 text-sm font-medium tracking-[0.02em] text-white transition-colors duration-150 hover:bg-teal-hover disabled:cursor-not-allowed disabled:opacity-60";
 
@@ -57,10 +61,12 @@ const PILL: Record<InquiryStatus, string> = {
 
 export const pill = "inline-flex rounded-pill px-3 py-1 text-xs font-semibold whitespace-nowrap";
 
+// The coloured New, Claimed, Answered or Closed label.
 export function StatusPill({ status }: { status: InquiryStatus }) {
   return <span className={`${pill} ${PILL[status]}`}>{STATUS_LABELS[status]}</span>;
 }
 
+// Round badge with a person's initials.
 export function Avatar({ name, size = "sm" }: { name: string; size?: "sm" | "md" | "lg" }) {
   const sizes = { sm: "size-7 text-[11px]", md: "size-10 text-sm", lg: "size-16 text-2xl" };
   return (

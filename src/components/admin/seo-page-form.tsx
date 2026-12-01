@@ -1,5 +1,6 @@
 "use client";
 
+// One page's search settings on the Team page: title, description, a preview of the search result, and share image.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { publicEnv } from "@/lib/env";
@@ -9,6 +10,7 @@ import { CoverPicker } from "./cover-picker";
 import { Field, SaveBar, inputClass, useSave } from "./form";
 import { send } from "./requests";
 
+// "45 of about 60 characters", or a note that the default is used when blank.
 function countHint(value: string, limit: number, fallback: string): string {
   const n = value.trim().length;
   if (n === 0) return `Empty, so the default is used: "${fallback}"`;

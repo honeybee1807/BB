@@ -1,5 +1,6 @@
 "use client";
 
+// The Cloudflare Turnstile security check on the inquiry form. It usually passes without the guest doing anything.
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 

@@ -1,3 +1,5 @@
+// The side panel that opens beside the inquiry list, with the guest's details and the Manage box.
+
 import { ArrowUpRight, Mail, Phone, TriangleAlert, X } from "lucide-react";
 import Link from "next/link";
 import { budget, nights, stayRange } from "@/lib/admin-format";
@@ -10,6 +12,7 @@ type Inquiry = NonNullable<Awaited<ReturnType<typeof getInquiry>>>;
 
 const term = "text-sm font-semibold text-navy";
 
+// One labelled line of details.
 function Item({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="border-b border-line py-4 first:pt-0">

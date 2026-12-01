@@ -1,5 +1,6 @@
 "use client";
 
+// The on/off switch that publishes a home or post on the public site, or hides it.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useHydrated } from "@/lib/use-hydrated";

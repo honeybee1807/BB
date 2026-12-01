@@ -1,5 +1,6 @@
 "use client";
 
+// Signs an admin out after an hour with no mouse, keyboard or touch activity in any admin tab.
 import { useEffect } from "react";
 import { signOut } from "./sign-out-button";
 

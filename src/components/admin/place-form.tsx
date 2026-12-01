@@ -1,5 +1,6 @@
 "use client";
 
+// The add and edit form for a region or an estate (owner only).
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { slugify } from "@/lib/slug";
@@ -50,6 +51,7 @@ export function PlaceForm({
   const base = kind === "region" ? "/api/admin/regions" : "/api/admin/estates";
   const set = (key: keyof typeof form, value: string) => setForm((f) => ({ ...f, [key]: value }));
 
+  // Save: create a new one, or update the existing one.
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const { region_id, ...rest } = form;
@@ -64,6 +66,7 @@ export function PlaceForm({
     router.refresh();
   }
 
+  // Delete, after a confirmation; refused while anything sits inside it.
   async function remove() {
     if (!place?.id || !window.confirm(`Delete ${place.name}? This can't be undone.`)) return;
     const result = await remover.run(() => send(`${base}/${place.id}`, "DELETE"), "Deleted.");

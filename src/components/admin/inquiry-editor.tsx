@@ -1,5 +1,6 @@
 "use client";
 
+// The Manage box for one inquiry: status, who has it, and internal notes.
 import { Check } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -52,6 +53,7 @@ export function InquiryEditor({
     }
   }
 
+  // Save the notes box.
   function save(e: React.FormEvent) {
     e.preventDefault();
     const change: InquiryUpdate = {};

@@ -1,5 +1,6 @@
 "use client";
 
+// Setting up and entering the authenticator app code (shown on /admin/mfa and Account security).
 import { useId, useState } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
 
@@ -7,6 +8,7 @@ type Props = { mode: "verify"; factorId: string } | { mode: "enrol" };
 
 type EnrolData = { factorId: string; qrCode: string; secret: string };
 
+// Sends a request to the two-factor routes.
 async function postJson(
   url: string,
   body: unknown,
@@ -30,6 +32,7 @@ export function TwoFactor(props: Props) {
 
   const factorId = props.mode === "verify" ? props.factorId : enrol?.factorId;
 
+  // Ask the server for a QR code to scan into the authenticator app.
   async function startEnrolment() {
     setBusy(true);
     setError(null);
@@ -47,6 +50,7 @@ export function TwoFactor(props: Props) {
     }
   }
 
+  // Check the 6-digit code; on success go on to the admin.
   async function verify(event: React.FormEvent) {
     event.preventDefault();
     if (!factorId) return;

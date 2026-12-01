@@ -1,3 +1,5 @@
+// The heading style used at the top of public page sections (small label, big title, optional text).
+
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { Arch } from "./ornaments";

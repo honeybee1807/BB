@@ -104,7 +104,7 @@ export const propertySchema = z.strictObject({
 // Just switching a home or post on or off the public site.
 export const publishSchema = z.strictObject({ is_published: z.boolean() });
 
-const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+export const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export const UPLOAD_MAX_BYTES = 15 * 1024 * 1024;
 
 // Asking for an upload link: only JPEG, PNG or WebP, and 15 MB at most.

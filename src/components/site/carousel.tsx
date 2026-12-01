@@ -1,5 +1,6 @@
 "use client";
 
+// Sideways-scrolling row of cards with previous and next arrows (featured homes, collections).
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 

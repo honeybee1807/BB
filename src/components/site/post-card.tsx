@@ -1,3 +1,5 @@
+// A journal post's card in lists: cover photo, title, date and excerpt.
+
 import Image from "next/image";
 import Link from "next/link";
 import type { Post } from "@/lib/data/public";

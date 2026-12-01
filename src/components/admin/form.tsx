@@ -1,13 +1,16 @@
 "use client";
 
+// Shared admin form pieces: labelled fields, checkboxes, the Save bar and its status message.
 import { useId, useState } from "react";
 import { useHydrated } from "@/lib/use-hydrated";
 import { primaryButton } from "./card";
 import type { Result } from "./requests";
 
+// Style for text boxes and dropdowns.
 export const inputClass =
   "w-full rounded-md border border-field bg-white px-3.5 text-sm text-ink focus-visible:outline-2 focus-visible:outline-teal aria-invalid:border-danger";
 
+// A labelled field with an optional hint and character count.
 export function Field({
   label,
   hint,
@@ -41,6 +44,7 @@ export function Field({
   );
 }
 
+// A labelled tick box with an optional hint.
 export function Checkbox({
   label,
   checked,
@@ -91,6 +95,7 @@ export function useSave() {
   return { status, run, busy: status.kind === "saving" };
 }
 
+// The Save button with its status message beside it.
 export function SaveBar({ status, label = "Save changes" }: { status: Status; label?: string }) {
   const hydrated = useHydrated();
   return (
@@ -103,6 +108,7 @@ export function SaveBar({ status, label = "Save changes" }: { status: Status; la
   );
 }
 
+// "Saving...", "Saved" or the error, read out to screen readers.
 export function StatusText({ status }: { status: Status }) {
   return (
     <p

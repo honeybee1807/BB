@@ -1,5 +1,6 @@
 "use client";
 
+// The journal post editor: title, web address, excerpt, Markdown body, search details and publish switch.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { slugify } from "@/lib/slug";
@@ -26,6 +27,7 @@ export function PostForm({ post, canDelete }: { post?: Post; canDelete?: boolean
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
 
+  // Save: create the post, or update it.
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const result = await run(() =>
@@ -36,6 +38,7 @@ export function PostForm({ post, canDelete }: { post?: Post; canDelete?: boolean
     else router.push(`/admin/journal/${result.id}`);
   }
 
+  // Delete the post (owner only), after a confirmation.
   async function remove() {
     if (!post || !window.confirm(`Delete "${post.title}"? It will be taken off the website.`)) return;
     const result = await remover.run(() => send(`/api/admin/posts/${post.id}`, "DELETE"), "Deleted.");
