@@ -3,28 +3,15 @@
 // The form on an invite link: the new team member chooses their name and password.
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { useLinkToken } from "@/lib/use-link-token";
 import { acceptFormSchema, type AcceptFormInput } from "@/lib/validation/team";
-
-const subscribe = (change: () => void) => {
-  window.addEventListener("hashchange", change);
-  return () => window.removeEventListener("hashchange", change);
-};
-
-// The token arrives after the # in the email link, so only the browser ever sees it.
-function useInviteToken(): string | null {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.location.hash.slice(1),
-    () => null,
-  );
-}
 
 const field = "rounded-md border border-line bg-white px-3 py-2 text-base";
 
 export function AcceptForm() {
-  const token = useInviteToken();
+  const token = useLinkToken();
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   const {

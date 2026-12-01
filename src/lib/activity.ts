@@ -81,6 +81,10 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
     case "region.delete":
     case "estate.delete":
       return { kind: "place", title: `${entry.action.startsWith("region") ? "Region" : "Estate"} deleted` };
+    case "password.reset_request":
+      return { kind: "team", title: "Password reset link requested" };
+    case "password.reset":
+      return { kind: "team", title: "Password changed with a reset link" };
     case "team.invite":
       return { kind: "team", title: "Team invite sent" };
     case "team.invite_resend":

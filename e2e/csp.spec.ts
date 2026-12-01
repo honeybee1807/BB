@@ -145,6 +145,8 @@ test("public pages load within the policy", async ({ page }) => {
     `/blog/${real.post}`,
     `/blog/e2e-missing-${run}`,
     "/admin/login",
+    "/admin/forgot-password",
+    "/admin/reset-password",
   ]);
 });
 

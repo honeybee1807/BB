@@ -151,6 +151,20 @@ export function teamInviteEmail(input: { inviterName: string; roleLabel: string;
   );
 }
 
+// A password reset link for one admin. The link carries the only copy of the token.
+export function passwordResetEmail(input: { link: string; expires: Date }) {
+  return render(
+    "Reset your Bargain Breaks admin password",
+    "Choose a new password for the Bargain Breaks admin",
+    [["Link works until", formatSast(input.expires)]],
+    [
+      "The link can be used once. If it has expired, ask for a new one on the sign-in page.",
+      "If you didn't ask for this, you can ignore this email. Your password stays the same.",
+    ],
+    { label: "Choose a new password", href: input.link },
+  );
+}
+
 // Sent to the team for each new guest inquiry.
 export function inquiryEmail(input: {
   adminUrl: string;

@@ -2,6 +2,7 @@
 
 // The admin sign-in form (email and password), shown on /admin/login.
 import { zodResolver } from "@hookform/resolvers/zod";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -13,6 +14,7 @@ const REASONS: Record<string, string> = {
   idle: "You were signed out after an hour without activity.",
   signed_out: "You have been signed out.",
   joined: "Your account is ready. Please sign in.",
+  reset: "Your password has been changed. Please sign in with your new password.",
 };
 
 export function LoginForm() {
@@ -104,6 +106,9 @@ export function LoginForm() {
       >
         {isSubmitting ? "Signing in..." : "Sign in"}
       </button>
+      <Link href="/admin/forgot-password" className="text-center text-sm text-link hover:underline">
+        Forgot your password?
+      </Link>
     </form>
   );
 }

@@ -21,13 +21,21 @@ export const INVITE_LIMITS = {
 // Attempts to accept an invite, per visitor address.
 export const ACCEPT_LIMIT = { bucket: "invite_accept_ip", max: 10, windowSeconds: 15 * 60 } as const;
 
+// Forgot password: requests per visitor address and per email, and attempts to use a reset link.
+export const RESET_LIMITS = {
+  ip: { bucket: "reset_request_ip", max: 5, windowSeconds: 15 * 60 },
+  email: { bucket: "reset_request_email", max: 3, windowSeconds: 60 * 60 },
+  use: { bucket: "reset_use_ip", max: 10, windowSeconds: 15 * 60 },
+} as const;
+
 type RateLimitBucket =
   | "login_fail_email"
   | "login_fail_ip"
   | "mfa_fail_user"
   | (typeof INQUIRY_LIMITS)[number]["bucket"]
   | (typeof INVITE_LIMITS)[keyof typeof INVITE_LIMITS]["bucket"]
-  | typeof ACCEPT_LIMIT.bucket;
+  | typeof ACCEPT_LIMIT.bucket
+  | (typeof RESET_LIMITS)[keyof typeof RESET_LIMITS]["bucket"];
 
 // Counts and records in one locked step, so parallel requests can't slip past the limit.
 export async function hit(bucket: RateLimitBucket, keyHash: string, windowSeconds: number, max: number) {

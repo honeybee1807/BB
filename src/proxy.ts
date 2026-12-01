@@ -7,8 +7,13 @@ import { lookupFor, routeExists } from "@/lib/route-exists";
 import { authCookieOptions } from "@/lib/supabase/cookie-options";
 import type { Database } from "@/types/database";
 
-// Admin pages anyone may open: sign-in and accepting an invite.
-const PUBLIC_ADMIN_PAGES = new Set(["/admin/login", "/admin/invite"]);
+// Admin pages anyone may open: sign-in, accepting an invite, and the two forgot-password pages.
+const PUBLIC_ADMIN_PAGES = new Set([
+  "/admin/login",
+  "/admin/invite",
+  "/admin/forgot-password",
+  "/admin/reset-password",
+]);
 
 // Public detail pages: a real 404 for addresses that do not exist (see route-exists.ts).
 async function publicDetail(request: NextRequest): Promise<NextResponse> {

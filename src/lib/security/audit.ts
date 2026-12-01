@@ -14,6 +14,8 @@ type AuditAction =
   | "mfa.verified"
   | "mfa.failed"
   | "mfa.lockout"
+  | "password.reset_request"
+  | "password.reset"
   | "inquiry.status"
   | "inquiry.assign"
   | "inquiry.notes"

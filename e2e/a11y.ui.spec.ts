@@ -73,6 +73,8 @@ test("public pages have no accessibility violations", async ({ page }) => {
     "/privacy",
     "/no-such-page",
     "/admin/login",
+    "/admin/forgot-password",
+    "/admin/reset-password",
   ]) {
     found.push(...(await axe(page, path)));
   }

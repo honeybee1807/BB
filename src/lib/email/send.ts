@@ -1,5 +1,5 @@
 import "server-only";
-// Sends the site's emails through Resend: inquiry alerts, team invites and security alerts.
+// Sends the site's emails through Resend: inquiry alerts, team invites, password resets and security alerts.
 import { Resend } from "resend";
 import { serverEnv } from "@/lib/env.server";
 import type { EmailContent } from "./templates";
@@ -42,6 +42,11 @@ async function sendEmail(kind: string, to: string[], content: EmailContent, repl
 // Sign-in, lockout and delete alerts, to the SECURITY_ALERT_TO addresses.
 export function sendSecurityAlert(kind: string, content: EmailContent): Promise<SendResult> {
   return sendEmail(kind, serverEnv.securityAlertTo, content);
+}
+
+// A password reset link to the admin who asked for it.
+export function sendPasswordReset(to: string, content: EmailContent): Promise<SendResult> {
+  return sendEmail("password reset", [to], content);
 }
 
 // An invite link to one new team member.

@@ -1,4 +1,4 @@
-// Creates the one-time code inside a team invite link, and the hash of it that the database stores.
+// Creates the one-time code inside a team invite or password reset link, and the hash of it that the database stores.
 
 import { createHash, randomBytes } from "node:crypto";
 

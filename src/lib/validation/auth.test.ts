@@ -1,8 +1,15 @@
-// Unit tests for the sign-in and two-step code rules. Run with npm run test.
+// Unit tests for the sign-in, two-step code and forgot-password rules. Run with npm run test.
 
 import { describe, expect, it } from "vitest";
 import { needsTwoFactor } from "@/lib/auth/two-factor-rule";
-import { loginSchema, logoutSchema, mfaVerifySchema } from "./auth";
+import {
+  forgotPasswordSchema,
+  loginSchema,
+  logoutSchema,
+  mfaVerifySchema,
+  resetFormSchema,
+  resetPasswordSchema,
+} from "./auth";
 
 describe("loginSchema", () => {
   it("accepts an email and password", () => {
@@ -48,5 +55,37 @@ describe("needsTwoFactor", () => {
     expect(needsTwoFactor("team_member", "aal1", "aal1")).toBe(false);
     expect(needsTwoFactor("team_member", "aal1", "aal2")).toBe(true);
     expect(needsTwoFactor("team_member", "aal2", "aal2")).toBe(false);
+  });
+});
+
+describe("forgotPasswordSchema", () => {
+  it("tidies the email to lower case", () => {
+    expect(forgotPasswordSchema.parse({ email: "  Naseema@Example.COM " })).toEqual({ email: "naseema@example.com" });
+  });
+  it("rejects a bad email and unknown fields", () => {
+    expect(forgotPasswordSchema.safeParse({ email: "not-an-email" }).success).toBe(false);
+    expect(forgotPasswordSchema.safeParse({ email: "a@example.com", userId: "x" }).success).toBe(false);
+  });
+});
+
+describe("resetPasswordSchema", () => {
+  const token = "a".repeat(43);
+  it("accepts a 43-character code and a 12-character password", () => {
+    expect(resetPasswordSchema.safeParse({ token, password: "a calm week!" }).success).toBe(true);
+  });
+  it("rejects a short password, a bad code and unknown fields", () => {
+    expect(resetPasswordSchema.safeParse({ token, password: "too short" }).success).toBe(false);
+    expect(resetPasswordSchema.safeParse({ token: "abc", password: "a calm week by the sea" }).success).toBe(false);
+    expect(resetPasswordSchema.safeParse({ token, password: "a calm week by the sea", userId: "x" }).success).toBe(
+      false,
+    );
+  });
+});
+
+describe("resetFormSchema", () => {
+  it("rejects passwords that don't match", () => {
+    const result = resetFormSchema.safeParse({ password: "a calm week by the sea", confirm: "a calm week" });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.message).toBe("The passwords don't match.");
   });
 });

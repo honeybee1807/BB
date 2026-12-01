@@ -308,6 +308,42 @@ export type Database = {
           },
         ];
       };
+      password_resets: {
+        Row: {
+          created_at: string;
+          expires_at: string;
+          id: string;
+          token_hash: string;
+          used_at: string | null;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          token_hash: string;
+          used_at?: string | null;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          expires_at?: string;
+          id?: string;
+          token_hash?: string;
+          used_at?: string | null;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "password_resets_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "admin_profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       properties: {
         Row: {
           bathrooms: number | null;
@@ -651,6 +687,7 @@ export type Database = {
       };
       assert_valid_date_range: { Args: { p_from: string; p_to: string }; Returns: undefined };
       block_dates: { Args: { p_from: string; p_property_id: string; p_to: string }; Returns: number };
+      find_admin_for_reset: { Args: { p_email: string }; Returns: string };
       get_blocked_dates: { Args: { p_from: string; p_property_id: string; p_to: string }; Returns: string[] };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_owner: { Args: Record<PropertyKey, never>; Returns: boolean };
