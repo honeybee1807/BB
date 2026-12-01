@@ -119,15 +119,17 @@ test("owner sets up two-factor before reaching the dashboard", async ({ page }) 
   await expect(nav.getByRole("link", { name: "Team & settings", includeHidden: true })).toHaveCount(1);
 });
 
-test("signs out after 30 minutes without activity", async ({ page }) => {
+test("signs out after an hour without activity", async ({ page }) => {
   await page.clock.install();
   await signIn(page, team);
   await expect(page).toHaveURL(/\/admin$/);
   // Wait until the idle timer has mounted (it records the first activity timestamp).
   await page.waitForFunction(() => localStorage.getItem("bb-admin-last-activity") !== null);
-  await page.clock.fastForward("31:00");
+  await page.clock.fastForward("59:00");
+  await expect(page).toHaveURL(/\/admin$/);
+  await page.clock.fastForward("02:00");
   await expect(page).toHaveURL(/\/admin\/login\?reason=idle$/);
-  await expect(page.getByRole("status")).toHaveText("You were signed out after 30 minutes without activity.");
+  await expect(page.getByRole("status")).toHaveText("You were signed out after an hour without activity.");
   // The session is really gone, not just hidden.
   const res = await page.request.get("/admin", { maxRedirects: 0 });
   expect(res.status()).toBe(404);

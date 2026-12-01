@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { signOut } from "./sign-out-button";
 
-const IDLE_LIMIT_MS = 30 * 60 * 1000;
+const IDLE_LIMIT_MS = 60 * 60 * 1000;
 const STORAGE_KEY = "bb-admin-last-activity";
 const EVENTS = ["pointerdown", "keydown", "scroll", "touchstart", "mousemove"] as const;
 
