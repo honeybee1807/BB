@@ -103,7 +103,7 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
           {photos.length > 0 ? (
             <Gallery photos={photos} />
           ) : (
-            <div aria-hidden className="aspect-[3/2] bg-linear-to-br from-navy/15 via-mist to-sand/60" />
+            <div aria-hidden className="aspect-[4/3] bg-linear-to-br from-navy/15 via-mist to-sand/60" />
           )}
 
           <div className="mt-10 border-b border-line pb-8">

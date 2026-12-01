@@ -19,7 +19,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
 
   return (
     <section aria-label="Photos">
-      <div className="relative aspect-[3/2] overflow-hidden bg-mist">
+      <div className="relative aspect-[4/3] overflow-hidden bg-mist">
         <Image
           key={photo.full}
           src={photo.full}
@@ -27,7 +27,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
           fill
           unoptimized
           preload={index === 0}
-          className="object-cover"
+          className="object-contain"
         />
         {many && (
           <>
