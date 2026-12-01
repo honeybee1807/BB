@@ -1,4 +1,4 @@
-// Admin page /admin/journal: all journal posts (drafts included) and, below, the guest testimonials.
+// Admin page /admin/blog: all blog posts (drafts included) and, below, the guest testimonials.
 
 import { Pencil, Plus } from "lucide-react";
 import type { Metadata } from "next";
@@ -14,7 +14,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export const instant = false;
 
-export const metadata: Metadata = { title: "Journal" };
+export const metadata: Metadata = { title: "Blog" };
 
 // Published or Draft badge.
 function Status({ post }: { post: PostListRow }) {
@@ -31,7 +31,7 @@ const when = (p: PostListRow) =>
 function EditLink({ post }: { post: PostListRow }) {
   return (
     <Link
-      href={`/admin/journal/${post.id}`}
+      href={`/admin/blog/${post.id}`}
       className="inline-flex size-9 items-center justify-center rounded-full text-link hover:bg-frost"
     >
       <Pencil aria-hidden strokeWidth={1.6} className="size-4" />
@@ -40,7 +40,7 @@ function EditLink({ post }: { post: PostListRow }) {
   );
 }
 
-export default async function JournalAdminPage() {
+export default async function BlogAdminPage() {
   const identity = await requireAdminPage();
   const supabase = await createClient();
   const [posts, testimonials] = await Promise.all([listPostsAdmin(supabase), listTestimonialsAdmin(supabase)]);
@@ -48,13 +48,13 @@ export default async function JournalAdminPage() {
 
   return (
     <>
-      <PageHeader title="Journal" />
+      <PageHeader title="Blog" />
       <div className="flex flex-col gap-6">
         <AdminCard
-          title="Journal posts"
+          title="Blog posts"
           description={`${published} published · ${plural(posts.length - published, "draft", "drafts")}`}
           action={
-            <Link href="/admin/journal/new" className={primaryButton}>
+            <Link href="/admin/blog/new" className={primaryButton}>
               <Plus aria-hidden strokeWidth={2} className="size-4" />
               Add new post
             </Link>
@@ -91,7 +91,7 @@ export default async function JournalAdminPage() {
                   {posts.map((p) => (
                     <tr key={p.id} className="border-b border-line last:border-0">
                       <td className="py-5 pr-4">
-                        <Link href={`/admin/journal/${p.id}`} className="font-semibold text-navy hover:underline">
+                        <Link href={`/admin/blog/${p.id}`} className="font-semibold text-navy hover:underline">
                           {p.title}
                         </Link>
                         <span className="mt-1 block text-sm text-muted">/{p.slug}</span>
@@ -116,7 +116,7 @@ export default async function JournalAdminPage() {
                   <li key={p.id} className="rounded-2xl p-4 ring-1 ring-line">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <Link href={`/admin/journal/${p.id}`} className="font-semibold text-navy hover:underline">
+                        <Link href={`/admin/blog/${p.id}`} className="font-semibold text-navy hover:underline">
                           {p.title}
                         </Link>
                         <p className="mt-1 truncate text-sm text-muted">/{p.slug}</p>

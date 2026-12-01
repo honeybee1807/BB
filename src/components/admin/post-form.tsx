@@ -1,6 +1,6 @@
 "use client";
 
-// The journal post editor: title, web address, excerpt, Markdown body, search details and publish switch.
+// The blog post editor: title, web address, excerpt, Markdown body, search details and publish switch.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { slugify } from "@/lib/slug";
@@ -35,14 +35,14 @@ export function PostForm({ post, canDelete }: { post?: Post; canDelete?: boolean
     );
     if (!result.ok) return;
     if (post) router.refresh();
-    else router.push(`/admin/journal/${result.id}`);
+    else router.push(`/admin/blog/${result.id}`);
   }
 
   // Delete the post (owner only), after a confirmation.
   async function remove() {
     if (!post || !window.confirm(`Delete "${post.title}"? It will be taken off the website.`)) return;
     const result = await remover.run(() => send(`/api/admin/posts/${post.id}`, "DELETE"), "Deleted.");
-    if (result.ok) router.push("/admin/journal");
+    if (result.ok) router.push("/admin/blog");
   }
 
   return (
@@ -62,7 +62,7 @@ export function PostForm({ post, canDelete }: { post?: Post; canDelete?: boolean
             />
           )}
         </Field>
-        <Field label="Web address" hint={`/journal/${form.slug || "..."}`}>
+        <Field label="Web address" hint={`/blog/${form.slug || "..."}`}>
           {(a) => (
             <input
               {...a}
@@ -77,7 +77,7 @@ export function PostForm({ post, canDelete }: { post?: Post; canDelete?: boolean
           )}
         </Field>
       </div>
-      <Field label="Short introduction" hint="Shown on the Journal page and in search results.">
+      <Field label="Short introduction" hint="Shown on the Blog page and in search results.">
         {(a) => (
           <textarea
             {...a}

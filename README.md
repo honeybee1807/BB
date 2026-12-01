@@ -1,6 +1,6 @@
 # Bargain Breaks
 
-Website and admin dashboard for Bargain Breaks, a halal-conscious holiday accommodation business in South Africa. Guests browse regions, estates and properties and send an inquiry. The team handles inquiries, availability, properties and the journal from the admin.
+Website and admin dashboard for Bargain Breaks, a halal-conscious holiday accommodation business in South Africa. Guests browse regions, estates and properties and send an inquiry. The team handles inquiries, availability, properties and the blog from the admin.
 
 Built with Next.js, TypeScript, Tailwind CSS and Supabase.
 

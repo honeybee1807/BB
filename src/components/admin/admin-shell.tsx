@@ -36,7 +36,7 @@ const NAV: NavItem[] = [
   { href: "/admin/properties", label: "Properties", icon: House, also: ["/admin/regions"] },
   { href: "/admin/availability", label: "Availability", icon: CalendarDays },
   { href: "/admin/inquiries", label: "Inquiries", icon: MessageCircle },
-  { href: "/admin/journal", label: "Journal", icon: FileText, also: ["/admin/testimonials"] },
+  { href: "/admin/blog", label: "Blog", icon: FileText, also: ["/admin/testimonials"] },
   { href: "/admin/team", label: "Team & settings", icon: Settings, ownerOnly: true, also: ["/admin/settings"] },
 ];
 

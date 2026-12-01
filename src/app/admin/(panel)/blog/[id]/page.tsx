@@ -1,4 +1,4 @@
-// Admin page /admin/journal/[id]: edit one journal post, its cover photo, and delete it.
+// Admin page /admin/blog/[id]: edit one blog post, its cover photo, and delete it.
 
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
@@ -16,7 +16,7 @@ export const instant = false;
 
 export const metadata: Metadata = { title: "Edit post" };
 
-export default async function EditPostPage({ params }: PageProps<"/admin/journal/[id]">) {
+export default async function EditPostPage({ params }: PageProps<"/admin/blog/[id]">) {
   const identity = await requireAdminPage();
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
@@ -25,7 +25,7 @@ export default async function EditPostPage({ params }: PageProps<"/admin/journal
 
   return (
     <>
-      <Link href="/admin/journal" className="mb-4 inline-flex items-center gap-1.5 text-sm text-navy hover:underline">
+      <Link href="/admin/blog" className="mb-4 inline-flex items-center gap-1.5 text-sm text-navy hover:underline">
         <ArrowLeft aria-hidden strokeWidth={1.5} className="size-4" />
         All posts
       </Link>
@@ -36,7 +36,7 @@ export default async function EditPostPage({ params }: PageProps<"/admin/journal
           action={
             post.is_published && (
               <a
-                href={`/journal/${post.slug}`}
+                href={`/blog/${post.slug}`}
                 target="_blank"
                 rel="noopener"
                 className="inline-flex items-center gap-1.5 text-sm text-navy hover:underline"

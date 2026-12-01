@@ -1,4 +1,4 @@
--- Local development data: the client's homes, published and featured, plus placeholder journal posts.
+-- Local development data: the client's homes, published and featured, plus placeholder blog posts.
 -- Production homes are created as drafts by scripts/import-homes.ts. Safe to run more than once.
 
 -- Runs only on the local stack (signed with the CLI's published development JWT secret, compared by
@@ -52,10 +52,10 @@ on conflict (slug) do nothing;
 insert into public.blog_posts (slug, title, excerpt, body_md, is_published, published_at) values
   ('placeholder-planning-a-halal-friendly-beach-holiday', 'Placeholder: planning a halal-friendly beach holiday',
     'Placeholder post. Replace or delete it from the admin before launch.',
-    E'This is a placeholder post so the Journal has something to show while the site is being built.\n\nReplace it with a real post from the admin, or delete it, before launch.',
+    E'This is a placeholder post so the blog has something to show while the site is being built.\n\nReplace it with a real post from the admin, or delete it, before launch.',
     true, now() - interval '2 days'),
   ('placeholder-a-family-weekend-in-the-berg', 'Placeholder: a family weekend in the Berg',
     'Placeholder post. Replace or delete it from the admin before launch.',
-    E'This is a placeholder post so the Journal has something to show while the site is being built.\n\nReplace it with a real post from the admin, or delete it, before launch.',
+    E'This is a placeholder post so the blog has something to show while the site is being built.\n\nReplace it with a real post from the admin, or delete it, before launch.',
     true, now() - interval '1 day')
 on conflict (slug) do nothing;

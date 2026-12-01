@@ -1,4 +1,4 @@
-// Admin page /admin/journal/new: write a new journal post.
+// Admin page /admin/blog/new: write a new blog post.
 
 import type { Metadata } from "next";
 import { AdminCard } from "@/components/admin/card";

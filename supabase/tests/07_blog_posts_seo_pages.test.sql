@@ -24,7 +24,7 @@ select ok(not has_table_privilege('authenticated', 'public.blog_posts', 'delete,
   'authenticated has NO delete grant on blog_posts');
 select ok(has_table_privilege('anon', 'public.seo_pages', 'select'), 'anon has select on seo_pages');
 select ok(not has_table_privilege('anon', 'public.seo_pages', 'insert,update,delete,truncate'), 'anon has no write on seo_pages');
-select is((select count(*)::int from public.seo_pages where path in ('/', '/properties', '/about', '/journal', '/contact', '/privacy')),
+select is((select count(*)::int from public.seo_pages where path in ('/', '/properties', '/about', '/blog', '/contact', '/privacy')),
   6, 'six static pages are seeded in seo_pages');
 select ok((select published_at is not null from public.blog_posts where slug = 'pgtap-published-post'),
   'published_at is stamped automatically on publish');
@@ -34,7 +34,7 @@ select set_config('request.jwt.claims', '{"role":"anon"}', true);
 set local role anon;
 select results_eq($$select id from public.blog_posts where id::text like '60000000-%'$$,
   $$values ('60000000-0000-0000-0000-000000000001'::uuid)$$, 'anon: sees only published, non-deleted posts (no error)');
-select is((select count(*)::int from public.seo_pages where path in ('/', '/properties', '/about', '/journal', '/contact', '/privacy')),
+select is((select count(*)::int from public.seo_pages where path in ('/', '/properties', '/about', '/blog', '/contact', '/privacy')),
   6, 'anon: reads seo_pages (no error)');
 select throws_ok($$insert into public.blog_posts (slug, title) values ('x', 'X')$$, '42501', null, 'anon: cannot insert posts');
 select throws_ok($$update public.seo_pages set title = 'X'$$, '42501', null, 'anon: cannot update seo_pages');

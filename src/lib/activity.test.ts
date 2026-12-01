@@ -14,7 +14,7 @@ const line = (action: string, entity_id: string | null = null, metadata: Record<
 describe("describeActivity", () => {
   it("names the home or post it was about", () => {
     expect(line("property.update", "h1")).toBe("Cathkin View Villa updated");
-    expect(line("post.publish", "p1", { published: true })).toBe("Journal post published: A weekend in the Berg");
+    expect(line("post.publish", "p1", { published: true })).toBe("Blog post published: A weekend in the Berg");
     expect(line("property.publish", "h1", { published: false })).toBe("Cathkin View Villa hidden from the site");
   });
 

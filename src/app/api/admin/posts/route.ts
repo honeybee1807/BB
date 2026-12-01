@@ -1,4 +1,4 @@
-// API: POST /api/admin/posts. Creates a new journal post.
+// API: POST /api/admin/posts. Creates a new blog post.
 
 import { adminRequest, dbError, refresh } from "@/lib/admin-route";
 import { json } from "@/lib/http";
@@ -8,7 +8,7 @@ import { postSchema } from "@/lib/validation/admin";
 export async function POST(request: Request) {
   const req = await adminRequest(request, postSchema, { maxBytes: 120_000 });
   if (req instanceof Response) return req;
-  // Save it with the signed-in admin as author, record it, and refresh the journal pages.
+  // Save it with the signed-in admin as author, record it, and refresh the blog pages.
   const { data: saved, error } = await req.supabase
     .from("blog_posts")
     .insert({ ...req.data, author_id: req.identity.userId })
@@ -22,6 +22,6 @@ export async function POST(request: Request) {
     entityId: saved.id,
     ipHash: req.ipHash,
   });
-  refresh("journal");
+  refresh("blog");
   return json({ ok: true, id: saved.id });
 }

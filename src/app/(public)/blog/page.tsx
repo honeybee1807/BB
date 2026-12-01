@@ -1,4 +1,4 @@
-// Public page /journal: the list of published journal posts.
+// Public page /blog: the list of published blog posts.
 
 import type { Metadata } from "next";
 import { PostCard } from "@/components/site/post-card";
@@ -7,14 +7,14 @@ import { listPosts } from "@/lib/data/public";
 import { staticPageMetadata } from "@/lib/seo";
 
 export function generateMetadata(): Promise<Metadata> {
-  return staticPageMetadata("/journal");
+  return staticPageMetadata("/blog");
 }
 
-export default async function JournalPage() {
+export default async function BlogPage() {
   const posts = await listPosts();
   return (
     <div className="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:py-20">
-      <SectionHeading level={1} title="Journal" centered>
+      <SectionHeading level={1} title="Blog" centered>
         <p>Travel ideas, local tips and guides to halal-friendly holidays in South Africa.</p>
       </SectionHeading>
       {posts.length > 0 ? (

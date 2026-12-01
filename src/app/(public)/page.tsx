@@ -422,16 +422,16 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Latest journal posts, shown once there is at least one. */}
+      {/* Latest blog posts, shown once there is at least one. */}
       {posts.length > 0 && (
-        <section aria-labelledby="journal-heading" className="bg-mist py-14 lg:py-20 2xl:py-28">
+        <section aria-labelledby="blog-heading" className="bg-mist py-14 lg:py-20 2xl:py-28">
           <div className="px-5 sm:px-8">
-            <SectionHeading id="journal-heading" title="From the journal" centered>
+            <SectionHeading id="blog-heading" title="From the blog" centered>
               <p>Travel ideas, local tips and guides to halal-friendly holidays in South Africa.</p>
             </SectionHeading>
           </div>
           <div className="mx-auto mt-10 2xl:mt-12 max-w-[1440px]">
-            <Carousel label="Journal stories">
+            <Carousel label="Latest blog posts">
               {posts.slice(0, 6).map((post) => (
                 <li key={post.id} className="w-[86%] shrink-0 snap-start sm:w-[60%] lg:w-[calc(50%-18px)]">
                   <PostCard post={post} />

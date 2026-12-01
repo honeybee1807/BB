@@ -25,9 +25,9 @@ export const PAGE_SEO = {
     title: "Contact Us | Bargain Breaks",
     description: "Send us an inquiry about halal accommodation and we will confirm the details personally.",
   },
-  "/journal": {
-    label: "Journal",
-    title: "Journal | Bargain Breaks",
+  "/blog": {
+    label: "Blog",
+    title: "Blog | Bargain Breaks",
     description: "Travel ideas and guides for halal-friendly holidays in South Africa.",
   },
   "/privacy": {

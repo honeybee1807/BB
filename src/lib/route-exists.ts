@@ -1,4 +1,4 @@
-// Checks whether a home, journal post, region or estate address really exists, so unknown ones get a true 404.
+// Checks whether a home, blog post, region or estate address really exists, so unknown ones get a true 404.
 
 // Detail pages stream a prerendered shell before they can look anything up, which
 // fixes the status at 200. The proxy calls this first so unknown addresses get a real 404.
@@ -13,7 +13,7 @@ export function lookupFor(pathname: string): Lookup | "missing" | null {
   const [section, first, second, ...rest] = parts;
   const slug = (s: string | undefined) => (s && SLUG.test(s) ? encodeURIComponent(s) : null);
 
-  if ((section === "properties" || section === "journal") && first !== undefined) {
+  if ((section === "properties" || section === "blog") && first !== undefined) {
     const s = slug(first);
     if (!s || second !== undefined) return "missing";
     // the anon policies already hide drafts and deleted rows

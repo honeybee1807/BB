@@ -1,4 +1,4 @@
-// A journal post's card in lists: cover photo, title, date and excerpt.
+// A blog post's card in lists: cover photo, title, date and excerpt.
 
 import Image from "next/image";
 import Link from "next/link";
@@ -10,7 +10,7 @@ export function PostCard({ post, headingLevel = 3 }: { post: Post; headingLevel?
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <Link
-      href={`/journal/${post.slug}`}
+      href={`/blog/${post.slug}`}
       className="group flex h-full flex-col bg-white shadow-[0_12px_30px_-18px_rgb(0_0_0/0.45)]"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-mist">

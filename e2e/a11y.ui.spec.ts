@@ -66,8 +66,8 @@ test("public pages have no accessibility violations", async ({ page }) => {
     `/properties/${paths.property}`,
     `/regions/${paths.region}`,
     `/regions/${paths.region}/${paths.estate}`,
-    "/journal",
-    `/journal/${paths.post}`,
+    "/blog",
+    `/blog/${paths.post}`,
     "/about",
     "/contact",
     "/privacy",
@@ -91,8 +91,8 @@ test("admin pages have no accessibility violations", async ({ browser }) => {
     "/admin/availability",
     "/admin/inquiries",
     ...(paths.inquiryId ? [`/admin/inquiries?view=${paths.inquiryId}`] : []),
-    "/admin/journal",
-    `/admin/journal/${paths.postId}`,
+    "/admin/blog",
+    `/admin/blog/${paths.postId}`,
     "/admin/team",
   ]) {
     found.push(...(await axe(page, path)));

@@ -1,4 +1,4 @@
-// API: PUT /api/admin/posts/[id]/cover. Sets or removes a journal post's cover photo.
+// API: PUT /api/admin/posts/[id]/cover. Sets or removes a blog post's cover photo.
 
 import { z } from "zod";
 import { adminRequest, notFound, refresh } from "@/lib/admin-route";
@@ -44,6 +44,6 @@ export async function PUT(request: Request, ctx: RouteContext<"/api/admin/posts/
   // Only once the new cover is saved is the old file deleted.
   if (post.featured_image_path) await removeImages("blog-images", [post.featured_image_path]);
   await audit({ actorId: identity.userId, action: "post.cover", entityType: "post", entityId: id, ipHash: req.ipHash });
-  refresh("journal");
+  refresh("blog");
   return json({ ok: true });
 }

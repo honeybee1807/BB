@@ -32,7 +32,7 @@ test.afterAll(async () => {
 test("unknown detail addresses answer with a real 404", async ({ request }) => {
   for (const path of [
     `/properties/no-such-home-${run}`,
-    `/journal/no-such-post-${run}`,
+    `/blog/no-such-post-${run}`,
     `/regions/no-such-region-${run}`,
     `/regions/${real.region}/no-such-estate-${run}`,
     `/regions/${real.region}/${real.estate}/extra`,
@@ -48,10 +48,22 @@ test("an unpublished home is a 404 too", async ({ request }) => {
   expect((await request.get(`/properties/${hidden}`)).status()).toBe(404);
 });
 
+test("old journal addresses move permanently to the blog", async ({ request }) => {
+  const moves: [string, string][] = [
+    ["/journal", "/blog"],
+    [`/journal/${real.post}`, `/blog/${real.post}`],
+  ];
+  for (const [from, to] of moves) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers()["location"], from).toBe(to);
+  }
+});
+
 test("real detail pages still answer 200", async ({ request }) => {
   for (const path of [
     `/properties/${real.property}`,
-    `/journal/${real.post}`,
+    `/blog/${real.post}`,
     `/regions/${real.region}`,
     `/regions/${real.region}/${real.estate}`,
   ]) {

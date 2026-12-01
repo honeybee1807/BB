@@ -1,4 +1,4 @@
-// Rules for everything admins save: inquiries, dates, regions, estates, homes, photos, journal posts and testimonials.
+// Rules for everything admins save: inquiries, dates, regions, estates, homes, photos, blog posts and testimonials.
 
 import { z } from "zod";
 import { daysBetween, todayInSast } from "@/lib/format";
@@ -127,7 +127,7 @@ export const photoUpdateSchema = z
 // The new order of a home's photos (20 at most).
 export const photoOrderSchema = z.strictObject({ ids: z.array(z.uuid()).min(1).max(20) });
 
-// A journal post. The body is Markdown text.
+// A blog post. The body is Markdown text.
 export const postSchema = z.strictObject({
   title: required("a title", 160),
   slug,

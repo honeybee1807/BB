@@ -5,14 +5,14 @@ import Link from "next/link";
 import { listPosts } from "@/lib/data/public";
 import { SiteNav, type NavLink } from "./site-nav";
 
-// The menu's links. Journal only appears once a post is published.
+// The menu's links. Blog only appears once a post is published.
 export async function navLinks(): Promise<NavLink[]> {
   const posts = await listPosts();
   return [
     { href: "/", label: "Home" },
     { href: "/properties", label: "Properties" },
     { href: "/about", label: "About" },
-    ...(posts.length > 0 ? [{ href: "/journal", label: "Journal" }] : []),
+    ...(posts.length > 0 ? [{ href: "/blog", label: "Blog" }] : []),
     { href: "/contact", label: "Contact" },
   ];
 }

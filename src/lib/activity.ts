@@ -15,7 +15,7 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
   ) as Record<string, Json | undefined>;
   const id = entry.entity_id ?? "";
   const home = names.homes.get(id) ?? "a home";
-  const post = names.posts.get(id) ?? "a journal post";
+  const post = names.posts.get(id) ?? "a blog post";
   const Home = home[0]!.toUpperCase() + home.slice(1);
   const text = (v: Json | undefined) => (typeof v === "string" ? v : "");
 
@@ -50,14 +50,14 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
     case "photo.delete":
       return { kind: "home", title: `Photos updated for ${home}` };
     case "post.create":
-      return { kind: "post", title: `Journal post started: ${post}` };
+      return { kind: "post", title: `Blog post started: ${post}` };
     case "post.update":
     case "post.cover":
-      return { kind: "post", title: `Journal post updated: ${post}` };
+      return { kind: "post", title: `Blog post updated: ${post}` };
     case "post.publish":
-      return { kind: "post", title: `Journal post ${meta.published ? "published" : "taken down"}: ${post}` };
+      return { kind: "post", title: `Blog post ${meta.published ? "published" : "taken down"}: ${post}` };
     case "post.delete":
-      return { kind: "post", title: "Journal post deleted" };
+      return { kind: "post", title: "Blog post deleted" };
     case "testimonial.create":
       return { kind: "post", title: "Testimonial added" };
     case "testimonial.update":

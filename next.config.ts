@@ -1,4 +1,4 @@
-// Next.js settings: the security headers (including the Content Security Policy) and build options.
+// Next.js settings: the security headers (including the Content Security Policy), build options, and the forwarding of old /journal addresses to /blog.
 
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
@@ -41,6 +41,13 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  // The blog used to be called the journal; old links and search results still work.
+  async redirects() {
+    return [
+      { source: "/journal", destination: "/blog", permanent: true },
+      { source: "/journal/:slug", destination: "/blog/:slug", permanent: true },
+    ];
   },
   turbopack: {
     root: fileURLToPath(new URL(".", import.meta.url)),

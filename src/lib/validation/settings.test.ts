@@ -50,9 +50,9 @@ describe("seoImageSchema", () => {
 
 describe("resolvePageSeo", () => {
   it("uses the defaults when nothing is saved", () => {
-    expect(resolvePageSeo("/journal", null)).toEqual({
-      title: PAGE_SEO["/journal"].title,
-      description: PAGE_SEO["/journal"].description,
+    expect(resolvePageSeo("/blog", null)).toEqual({
+      title: PAGE_SEO["/blog"].title,
+      description: PAGE_SEO["/blog"].description,
       image: null,
     });
   });

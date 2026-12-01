@@ -176,11 +176,11 @@ test("a draft post stays hidden, then shows on the site and in the sitemap once 
   const { id } = (await created.json()) as { id: string };
 
   const guest = await apiAs();
-  expect(await (await guest.get("/journal", { headers: fresh })).text()).not.toContain(`Script Post ${run}`);
+  expect(await (await guest.get("/blog", { headers: fresh })).text()).not.toContain(`Script Post ${run}`);
   expect(await (await guest.get("/sitemap.xml", { headers: fresh })).text()).not.toContain(postSlug);
 
   expect((await ownerApi.patch(`/api/admin/posts/${id}`, { data: { is_published: true } })).status()).toBe(200);
-  expect((await guest.get(`/journal/${postSlug}`, { headers: fresh })).status()).toBe(200);
-  expect(await (await guest.get("/journal", { headers: fresh })).text()).toContain(`Script Post ${run}`);
-  expect(await (await guest.get("/sitemap.xml", { headers: fresh })).text()).toContain(`/journal/${postSlug}`);
+  expect((await guest.get(`/blog/${postSlug}`, { headers: fresh })).status()).toBe(200);
+  expect(await (await guest.get("/blog", { headers: fresh })).text()).toContain(`Script Post ${run}`);
+  expect(await (await guest.get("/sitemap.xml", { headers: fresh })).text()).toContain(`/blog/${postSlug}`);
 });

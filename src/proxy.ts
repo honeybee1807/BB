@@ -64,5 +64,5 @@ export async function proxy(request: NextRequest) {
 
 // Which addresses this proxy runs on.
 export const config = {
-  matcher: ["/admin", "/admin/:path*", "/api/admin/:path*", "/properties/:path+", "/journal/:path+", "/regions/:path+"],
+  matcher: ["/admin", "/admin/:path*", "/api/admin/:path*", "/properties/:path+", "/blog/:path+", "/regions/:path+"],
 };

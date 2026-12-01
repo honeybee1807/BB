@@ -1,4 +1,4 @@
-// Browser tests for adding content in the admin: homes, photos, journal posts and testimonials.
+// Browser tests for adding content in the admin: homes, photos, blog posts and testimonials.
 
 import AxeBuilder from "@axe-core/playwright";
 import { expect as baseExpect, test, type Page } from "@playwright/test";
@@ -147,19 +147,19 @@ test("a file that is not an image is refused", async ({ page }) => {
   await expect(page.getByText("Please choose a JPEG, PNG or WebP image.")).toBeVisible();
 });
 
-test("owner publishes a journal post and unsafe markup is not rendered", async ({ page }) => {
+test("owner publishes a blog post and unsafe markup is not rendered", async ({ page }) => {
   const n = names();
   await signInAsOwner(page);
-  await page.goto("/admin/journal/new");
+  await page.goto("/admin/blog/new");
   await page.getByLabel("Title", { exact: true }).fill(n.post);
   await page
     .getByRole("textbox", { name: "Post", exact: true })
     .fill("A calm week by the sea.\n\n<script>window.__bad = 1</script>\n\n[Click me](javascript:alert(1))");
   await page.getByLabel("Published").check();
   await page.getByRole("button", { name: "Create post" }).click();
-  await page.waitForURL(/\/admin\/journal\/[0-9a-f-]{36}$/);
+  await page.waitForURL(/\/admin\/blog\/[0-9a-f-]{36}$/);
 
-  await page.goto(`/journal/${slugify(n.post)}`);
+  await page.goto(`/blog/${slugify(n.post)}`);
   await expect(page.getByRole("heading", { level: 1, name: n.post })).toBeVisible();
   // the dev server can leave a hidden streamed copy of the post beside main; the production build does not
   await expect(page.locator("main").getByText("A calm week by the sea.")).toBeVisible();
@@ -171,7 +171,7 @@ test("a visible testimonial appears on the homepage", async ({ page }) => {
   const n = names();
   await signInAsOwner(page);
   await page.goto("/admin/testimonials");
-  await expect(page).toHaveURL(/\/admin\/journal#testimonials$/);
+  await expect(page).toHaveURL(/\/admin\/blog#testimonials$/);
   await page.getByText("Add a testimonial", { exact: true }).click();
   const add = page.locator("details").filter({ has: page.getByText("Add a testimonial", { exact: true }) });
   await add.getByLabel("Guest name").fill(n.guest);

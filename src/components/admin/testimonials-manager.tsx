@@ -1,4 +1,4 @@
-// The Testimonials section of the Journal page: every testimonial with its edit form, and an add form.
+// The Testimonials section of the Blog page: every testimonial with its edit form, and an add form.
 
 import type { Database } from "@/types/database";
 import { AdminCard } from "./card";

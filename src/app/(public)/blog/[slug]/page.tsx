@@ -1,4 +1,4 @@
-// Public page /journal/[slug]: one journal post.
+// Public page /blog/[slug]: one blog post.
 
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -22,18 +22,18 @@ export async function generateStaticParams() {
 }
 
 // Search title and description: the post's own if set, otherwise its title and excerpt.
-export async function generateMetadata({ params }: PageProps<"/journal/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return { title: "Not found", robots: { index: false } };
-  return buildMetadata(`/journal/${post.slug}`, {
-    title: post.seo_title ?? `${post.title} | Bargain Breaks Journal`,
+  return buildMetadata(`/blog/${post.slug}`, {
+    title: post.seo_title ?? `${post.title} | Bargain Breaks Blog`,
     description: post.seo_description ?? trimDescription(post.excerpt ?? post.body_md),
     image: post.featured_image_path ? publicImageUrl("blog-images", post.featured_image_path) : null,
   });
 }
 
 // The post: structured data for Google, then the title, cover photo and Markdown body.
-async function PostView({ params }: { params: PageProps<"/journal/[slug]">["params"] }) {
+async function PostView({ params }: { params: PageProps<"/blog/[slug]">["params"] }) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
   const image = post.featured_image_path ? publicImageUrl("blog-images", post.featured_image_path) : null;
@@ -44,8 +44,8 @@ async function PostView({ params }: { params: PageProps<"/journal/[slug]">["para
           "@type": "BlogPosting",
           headline: post.title,
           description: post.seo_description ?? trimDescription(post.excerpt ?? post.body_md),
-          url: absoluteUrl(`/journal/${post.slug}`),
-          mainEntityOfPage: absoluteUrl(`/journal/${post.slug}`),
+          url: absoluteUrl(`/blog/${post.slug}`),
+          mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
           // posts without a cover use the share image, so rich results always have one
           image: [image ?? absoluteUrl(SHARE_IMAGE.url)],
           ...(post.published_at ? { datePublished: post.published_at } : {}),
@@ -60,8 +60,8 @@ async function PostView({ params }: { params: PageProps<"/journal/[slug]">["para
       />
       <Breadcrumbs
         items={[
-          { href: "/journal", label: "Journal" },
-          { href: `/journal/${post.slug}`, label: post.title },
+          { href: "/blog", label: "Blog" },
+          { href: `/blog/${post.slug}`, label: post.title },
         ]}
       />
       <header className="mt-10 border-b-2 border-navy pb-6">
@@ -86,7 +86,7 @@ async function PostView({ params }: { params: PageProps<"/journal/[slug]">["para
   );
 }
 
-export default function PostPage({ params }: PageProps<"/journal/[slug]">) {
+export default function PostPage({ params }: PageProps<"/blog/[slug]">) {
   return (
     <div className="mx-auto max-w-3xl px-5 py-10 sm:px-8 lg:py-14">
       <Suspense fallback={<p className="text-sm text-muted">Loading...</p>}>

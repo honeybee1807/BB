@@ -1,6 +1,6 @@
 "use client";
 
-// Picks, previews and uploads a single image: a journal post's cover or a page's share image.
+// Picks, previews and uploads a single image: a blog post's cover or a page's share image.
 import { Upload } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";

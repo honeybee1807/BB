@@ -146,11 +146,11 @@ export type Post = Pick<
   | "seo_description"
 >;
 
-// Published journal posts, newest first.
+// Published blog posts, newest first.
 export async function listPosts(): Promise<Post[]> {
   "use cache";
   cacheLife("hours");
-  cacheTag("journal");
+  cacheTag("blog");
   const { data, error } = await getPublicClient()
     .from("blog_posts")
     .select(
@@ -159,11 +159,11 @@ export async function listPosts(): Promise<Post[]> {
     .eq("is_published", true)
     .is("deleted_at", null)
     .order("published_at", { ascending: false });
-  if (error) failed("journal posts");
+  if (error) failed("blog posts");
   return data;
 }
 
-// One journal post, picked from the cached list.
+// One blog post, picked from the cached list.
 export async function getPost(slug: string): Promise<Post | null> {
   const posts = await listPosts();
   return posts.find((p) => p.slug === slug) ?? null;

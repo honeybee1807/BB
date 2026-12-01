@@ -114,7 +114,7 @@ export function lockoutAlertEmail(input: {
   );
 }
 
-// Sent when a home or journal post is deleted.
+// Sent when a home or blog post is deleted.
 export function deleteAlertEmail(input: {
   actorName: string;
   action: "deleted" | "permanently purged";

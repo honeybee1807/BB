@@ -228,18 +228,18 @@ export type PostListRow = Pick<
   "id" | "title" | "slug" | "is_published" | "published_at" | "updated_at"
 >;
 
-// The admin Journal list, including drafts.
+// The admin Blog list, including drafts.
 export async function listPostsAdmin(supabase: UserClient): Promise<PostListRow[]> {
   const { data, error } = await supabase
     .from("blog_posts")
     .select("id, title, slug, is_published, published_at, updated_at")
     .is("deleted_at", null)
     .order("updated_at", { ascending: false });
-  if (error) failed("journal posts");
+  if (error) failed("blog posts");
   return data;
 }
 
-// One journal post in full, for the post editor.
+// One blog post in full, for the post editor.
 export async function getPostAdmin(supabase: UserClient, id: string): Promise<Row<"blog_posts"> | null> {
   const { data, error } = await supabase
     .from("blog_posts")
@@ -247,7 +247,7 @@ export async function getPostAdmin(supabase: UserClient, id: string): Promise<Ro
     .eq("id", id)
     .is("deleted_at", null)
     .maybeSingle();
-  if (error) failed("journal post");
+  if (error) failed("blog post");
   return data;
 }
 

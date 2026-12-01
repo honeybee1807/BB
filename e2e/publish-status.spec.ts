@@ -134,31 +134,31 @@ test("a home shows, hides, moves and goes with the right status", async () => {
   expect((await visit(`/regions/${tag}-region/${tag}-estate`)).text).not.toContain(name);
 });
 
-test("a journal post shows, hides, moves and goes with the right status", async () => {
+test("a blog post shows, hides, moves and goes with the right status", async () => {
   const title = `Pub Post ${run}`;
   const slug = `${tag}-post`;
   const id = (await call("post", "/api/admin/posts", post(slug, false))).id!;
-  expect((await visit(`/journal/${slug}`)).status).toBe(404);
+  expect((await visit(`/blog/${slug}`)).status).toBe(404);
 
   await call("patch", `/api/admin/posts/${id}`, { is_published: true });
-  const live = await visit(`/journal/${slug}`);
+  const live = await visit(`/blog/${slug}`);
   expect(live.status).toBe(200);
   expect(live.text).toContain(title);
-  expect((await visit("/journal")).text).toContain(title);
-  expect((await visit("/sitemap.xml")).text).toContain(`/journal/${slug}`);
+  expect((await visit("/blog")).text).toContain(title);
+  expect((await visit("/sitemap.xml")).text).toContain(`/blog/${slug}`);
 
   await call("patch", `/api/admin/posts/${id}`, { is_published: false });
-  expect((await visit(`/journal/${slug}`)).status).toBe(404);
-  expect((await visit("/sitemap.xml")).text).not.toContain(`/journal/${slug}`);
+  expect((await visit(`/blog/${slug}`)).status).toBe(404);
+  expect((await visit("/sitemap.xml")).text).not.toContain(`/blog/${slug}`);
 
   const moved = `${tag}-post-moved`;
   await call("patch", `/api/admin/posts/${id}`, post(moved, true));
-  expect((await visit(`/journal/${slug}`)).status).toBe(404);
-  expect((await visit(`/journal/${moved}`)).status).toBe(200);
+  expect((await visit(`/blog/${slug}`)).status).toBe(404);
+  expect((await visit(`/blog/${moved}`)).status).toBe(200);
 
   await call("delete", `/api/admin/posts/${id}`);
-  expect((await visit(`/journal/${moved}`)).status).toBe(404);
-  expect((await visit("/sitemap.xml")).text).not.toContain(`/journal/${moved}`);
+  expect((await visit(`/blog/${moved}`)).status).toBe(404);
+  expect((await visit("/sitemap.xml")).text).not.toContain(`/blog/${moved}`);
 });
 
 test("renaming or deleting a region or estate changes its address at once", async () => {

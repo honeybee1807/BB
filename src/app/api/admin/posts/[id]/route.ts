@@ -1,4 +1,4 @@
-// API: /api/admin/posts/[id]. Saves, publishes or hides, and deletes one journal post.
+// API: /api/admin/posts/[id]. Saves, publishes or hides, and deletes one blog post.
 
 import { after } from "next/server";
 import { z } from "zod";
@@ -34,7 +34,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/post
     metadata: publishOnly ? { published: req.data.is_published } : undefined,
     ipHash: req.ipHash,
   });
-  refresh("journal");
+  refresh("blog");
   return json({ ok: true });
 }
 
@@ -60,7 +60,7 @@ export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/pos
     entityId: id,
     ipHash: req.ipHash,
   });
-  refresh("journal");
+  refresh("blog");
   // Email the delete alert after the reply has gone, so a slow email never holds up the delete.
   const actorName = req.identity.fullName;
   after(() =>
@@ -69,7 +69,7 @@ export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/pos
       deleteAlertEmail({
         actorName,
         action: "deleted",
-        entityLabel: `Journal post "${gone.title}"`,
+        entityLabel: `Blog post "${gone.title}"`,
         when: new Date(),
         restoreHint: "The post is hidden, not erased. Olideen Technologies can restore it if it was a mistake.",
       }),

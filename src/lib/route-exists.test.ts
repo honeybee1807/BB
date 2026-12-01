@@ -9,7 +9,7 @@ describe("lookupFor", () => {
       table: "properties",
       query: "slug=eq.cathkin-view-villa",
     });
-    expect(lookupFor("/journal/a-weekend-away")).toEqual({ table: "blog_posts", query: "slug=eq.a-weekend-away" });
+    expect(lookupFor("/blog/a-weekend-away")).toEqual({ table: "blog_posts", query: "slug=eq.a-weekend-away" });
   });
 
   it("checks an estate inside its region", () => {
@@ -24,12 +24,12 @@ describe("lookupFor", () => {
     expect(lookupFor("/properties/Not_A_Slug")).toBe("missing");
     expect(lookupFor("/properties/a/b")).toBe("missing");
     expect(lookupFor("/regions/drakensberg/champagne-valley/extra")).toBe("missing");
-    expect(lookupFor("/journal/%27or%271%27")).toBe("missing");
+    expect(lookupFor("/blog/%27or%271%27")).toBe("missing");
   });
 
   it("leaves list pages and everything else alone", () => {
     expect(lookupFor("/properties")).toBeNull();
-    expect(lookupFor("/journal")).toBeNull();
+    expect(lookupFor("/blog")).toBeNull();
     expect(lookupFor("/about")).toBeNull();
   });
 });

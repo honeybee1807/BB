@@ -141,9 +141,9 @@ test("public pages load within the policy", async ({ page }) => {
     "/about",
     "/contact",
     "/privacy",
-    "/journal",
-    `/journal/${real.post}`,
-    `/journal/e2e-missing-${run}`,
+    "/blog",
+    `/blog/${real.post}`,
+    `/blog/e2e-missing-${run}`,
     "/admin/login",
   ]);
 });
@@ -163,9 +163,9 @@ test("admin pages load within the policy", async ({ page }) => {
     "/admin/inquiries",
     `/admin/inquiries/${inquiryId}`,
     `/admin/inquiries?view=${inquiryId}`,
-    "/admin/journal",
-    `/admin/journal/${real.postId}`,
-    "/admin/journal/new",
+    "/admin/blog",
+    `/admin/blog/${real.postId}`,
+    "/admin/blog/new",
     "/admin/team",
     "/admin/account",
   ]);
