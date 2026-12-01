@@ -5,7 +5,7 @@ import type { Database } from "@/types/database";
 
 type PropertyRow = Database["public"]["Tables"]["properties"]["Row"];
 
-export type Photo = {
+type Photo = {
   storage_path: string;
   thumb_path: string;
   alt_text: string;
@@ -100,7 +100,7 @@ export async function getProperty(slug: string): Promise<PropertyDetail | null> 
   return { ...data, photos: [...data.photos].sort(byPhotoOrder) };
 }
 
-export type Region = Database["public"]["Tables"]["regions"]["Row"] & {
+type Region = Database["public"]["Tables"]["regions"]["Row"] & {
   estates: Database["public"]["Tables"]["estates"]["Row"][];
 };
 

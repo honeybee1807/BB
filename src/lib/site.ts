@@ -1,5 +1,5 @@
 // Contact details shown on the site. An empty value hides that link everywhere.
-export const contact = {
+const contact = {
   phone: "",
   // full international number, for example 27821234567
   whatsapp: "",

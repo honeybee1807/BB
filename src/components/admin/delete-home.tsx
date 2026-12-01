@@ -47,7 +47,7 @@ export function DeleteHome({ id, name }: { id: string; name: string }) {
               disabled={busy}
               className="h-10 rounded-full bg-danger px-5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
             >
-              {busy ? "Deleting…" : "Yes, delete it"}
+              {busy ? "Deleting..." : "Yes, delete it"}
             </button>
           </div>
         </Dialog.Content>
