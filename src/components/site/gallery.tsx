@@ -4,6 +4,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 
 type GalleryPhoto = { full: string; thumb: string; alt: string; width: number; height: number };
 
@@ -13,6 +14,8 @@ const arrow =
 // Photos are already resized to WebP on upload, so the image optimiser is skipped.
 export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
   const [index, setIndex] = useState(0);
+  // The buttons stay off until the page is ready, so an early tap on a slow phone is never lost.
+  const hydrated = useHydrated();
   const photo = photos[index];
   if (!photo) return null;
   const many = photos.length > 1;
@@ -32,11 +35,11 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
         />
         {many && (
           <>
-            <button type="button" onClick={() => go(-1)} className={`${arrow} left-3`}>
+            <button type="button" disabled={!hydrated} onClick={() => go(-1)} className={`${arrow} left-3`}>
               <ChevronLeft aria-hidden strokeWidth={1.5} className="size-6" />
               <span className="sr-only">Previous photo</span>
             </button>
-            <button type="button" onClick={() => go(1)} className={`${arrow} right-3`}>
+            <button type="button" disabled={!hydrated} onClick={() => go(1)} className={`${arrow} right-3`}>
               <ChevronRight aria-hidden strokeWidth={1.5} className="size-6" />
               <span className="sr-only">Next photo</span>
             </button>
@@ -52,6 +55,7 @@ export function Gallery({ photos }: { photos: GalleryPhoto[] }) {
             <li key={p.thumb} className="shrink-0">
               <button
                 type="button"
+                disabled={!hydrated}
                 onClick={() => setIndex(i)}
                 aria-current={i === index ? "true" : undefined}
                 className={`relative block h-16 w-24 overflow-hidden border-2 ${i === index ? "border-teal" : "border-transparent opacity-80 hover:opacity-100"}`}
