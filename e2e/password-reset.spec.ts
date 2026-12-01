@@ -1,6 +1,6 @@
 // Forgot password: asking for a reset link and using it, run against the e2e server and the test project.
 import { expect, test } from "@playwright/test";
-import { newInviteToken } from "../src/lib/security/invite-token";
+import { hashInviteToken, newInviteToken } from "../src/lib/security/invite-token";
 import { admin, apiAs, auditRows, cleanup, createUser, password, type TestUser } from "./support";
 
 test.describe.configure({ mode: "serial" });
@@ -116,7 +116,13 @@ test("a short password or extra fields are refused before the link is used", asy
   expect(
     (await api.post("/api/admin/password/reset", { data: { token, password: newPassword, userId: team.id } })).status(),
   ).toBe(400);
-  expect(await linksFor(team.id)).toHaveLength(1);
+  // The link is still unused, so it can be tried again with a proper password.
+  const { data } = await admin
+    .from("password_resets")
+    .select("used_at")
+    .eq("token_hash", hashInviteToken(token))
+    .single();
+  expect(data?.used_at).toBeNull();
 });
 
 test("reset routes refuse a request from another site", async () => {
