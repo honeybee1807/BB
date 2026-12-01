@@ -1,6 +1,6 @@
 import { defineConfig } from "vitest/config";
 
-// needs the local stack: npm run db:start
+// runs against the test project in .env.test
 export default defineConfig({
   test: {
     environment: "node",

@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { parseEnv } from "node:util";
 import { request, type APIRequestContext } from "@playwright/test";
 import { hashIdentifier } from "../src/lib/security/hash";
-import { client, createAuthUser, readLocalStack } from "../tests/api/local-stack";
+import { client, createAuthUser, readTestStack } from "../tests/api/local-stack";
 
 // Cleanup needs the same hash secret as the dev server.
 if (!process.env.IP_HASH_SECRET) {
@@ -11,10 +11,10 @@ if (!process.env.IP_HASH_SECRET) {
   if (secret) process.env.IP_HASH_SECRET = secret;
 }
 
-export const stack = readLocalStack();
+export const stack = readTestStack();
 export const admin = client(stack.url, stack.serviceKey);
 // the e2e server, apart from the dev server on :3000 that uses the live project
-export const BASE_URL = "http://localhost:3100";
+export const BASE_URL = process.env.E2E_BASE_URL ?? "http://localhost:3100";
 
 export const run = randomBytes(4).toString("hex");
 export const password = `${randomBytes(18).toString("base64url")}Aa1!`;

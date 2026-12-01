@@ -1,12 +1,13 @@
 -- Local development data: the client's homes, published and featured, plus placeholder journal posts.
 -- Production homes are created as drafts by scripts/import-homes.ts. Safe to run more than once.
 
--- The local stack signs with the CLI's published development JWT secret (compared by hash here).
--- Any other database, production included, stops before anything is written.
+-- Runs only on the local stack (signed with the CLI's published development JWT secret, compared by
+-- hash) or on the test project, which alone has the bb_test_marker schema. Live stops before any write.
 do $$
 begin
-  if md5(coalesce(current_setting('app.settings.jwt_secret', true), '')) <> '2a60121f68a3f2b1fb7de7040cb89646' then
-    raise exception 'seed.sql only runs on the local Supabase stack';
+  if md5(coalesce(current_setting('app.settings.jwt_secret', true), '')) <> '2a60121f68a3f2b1fb7de7040cb89646'
+    and to_regnamespace('bb_test_marker') is null then
+    raise exception 'seed.sql only runs on the local stack or the test project';
   end if;
 end
 $$;

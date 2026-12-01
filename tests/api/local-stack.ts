@@ -1,4 +1,6 @@
 import { execSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "../../src/types/database";
 
@@ -20,6 +22,26 @@ export function readLocalStack(): LocalStack {
   if (!url || !anonKey || !serviceKey) throw new Error("Local Supabase stack is not running (npm run db:start).");
   const host = new URL(url).hostname;
   if (host !== "127.0.0.1" && host !== "localhost") throw new Error("API tests only run against the local stack.");
+  return { url, anonKey, serviceKey };
+}
+
+function readEnvFile(file: string): Record<string, string | undefined> {
+  return existsSync(file) ? parseEnv(readFileSync(file, "utf8")) : {};
+}
+
+// The test project from .env.test, refusing the live project that .env.local names.
+// Without .env.test (GitHub's runners) the throwaway local stack is used.
+export function readTestStack(): LocalStack {
+  if (!existsSync(".env.test")) return readLocalStack();
+  const test = readEnvFile(".env.test");
+  const url = test.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = test.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const serviceKey = test.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !anonKey || !serviceKey) throw new Error("Fill in .env.test with the test project's URL and keys.");
+  const live = readEnvFile(".env.local").NEXT_PUBLIC_SUPABASE_URL;
+  if (!live || new URL(live).origin === new URL(url).origin)
+    throw new Error("Tests never run against the live project.");
+  if (!new URL(url).hostname.endsWith(".supabase.co")) throw new Error("The test project must be a Supabase project.");
   return { url, anonKey, serviceKey };
 }
 

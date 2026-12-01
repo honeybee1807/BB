@@ -18,7 +18,7 @@ export default defineConfig({
     { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile-chromium", use: { ...devices["Pixel 7"] }, testMatch: /.*\.ui\.spec\.ts/ },
   ],
-  // Its own server on the local stack, so tests never write to the live project that .env.local names.
+  // Its own server on the test project, so tests never write to the live project that .env.local names.
   webServer: {
     command: "npx next dev --port 3100",
     url: `${baseURL}/admin/login`,

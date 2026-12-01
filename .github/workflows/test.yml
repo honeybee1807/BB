@@ -165,6 +165,7 @@ jobs:
           npm run build 2>&1 | tee "$RUNNER_TEMP/out.log"; status=${PIPESTATUS[0]}
           sed -n '/^Route (app)/,$p' "$RUNNER_TEMP/out.log" | grep -vE '/api/|/admin' | head -n 80 | eval "$NOTE"
           if [ "$status" -ne 0 ]; then tail -n 30 "$RUNNER_TEMP/out.log"; exit $status; fi
+          npm run -s check:bundle
           nohup npm start > "$RUNNER_TEMP/server.log" 2>&1 &
           curl -sf -o /dev/null --retry 30 --retry-connrefused --retry-delay 2 http://localhost:3000/admin/login
       - name: Check status codes and headers with curl -I
@@ -223,6 +224,7 @@ jobs:
         if: matrix.suite == 'production' && steps.build.outcome == 'success' && (success() || failure())
         env:
           CI: ""
+          E2E_BASE_URL: http://localhost:3000
           TITLE: Publish and CSP checks on the production build
         run: |
           set +e

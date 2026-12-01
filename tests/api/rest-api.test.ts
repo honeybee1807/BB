@@ -1,10 +1,10 @@
-// REST and Storage API tests against the local Supabase stack.
+// REST and Storage API tests against the test project.
 import { randomBytes, randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { client, createAuthUser, readLocalStack, signedInClient, type Db } from "./local-stack";
+import { client, createAuthUser, readTestStack, signedInClient, type Db } from "./local-stack";
 import { enrolAndVerifyTotp } from "./totp";
 
-const stack = readLocalStack();
+const stack = readTestStack();
 const admin = client(stack.url, stack.serviceKey); // fixtures and cleanup only
 const anon = client(stack.url, stack.anonKey);
 let team: Db;

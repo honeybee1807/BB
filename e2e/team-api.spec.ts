@@ -1,4 +1,4 @@
-// Team routes, run against the e2e server and the local Supabase stack.
+// Team routes, run against the e2e server and the test project.
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { hashIdentifier } from "../src/lib/security/hash";
 import { newInviteToken } from "../src/lib/security/invite-token";

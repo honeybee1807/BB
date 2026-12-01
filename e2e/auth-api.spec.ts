@@ -1,4 +1,4 @@
-// Auth routes, run against the e2e server and the local Supabase stack.
+// Auth routes, run against the e2e server and the test project.
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { totpCode } from "../tests/api/totp";
 import {
