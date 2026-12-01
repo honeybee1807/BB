@@ -167,13 +167,13 @@ export type PropertyListRow = Pick<
   | "price_from_zar"
   | "property_type"
   | "updated_at"
-> & { estate: { name: string; region: { name: string } }; photos: { thumb_path: string; is_cover: boolean }[] };
+> & { estate: { name: string; region: { name: string } } };
 
 export async function listPropertiesAdmin(supabase: UserClient): Promise<PropertyListRow[]> {
   const { data, error } = await supabase
     .from("properties")
     .select(
-      "id, estate_id, name, slug, is_published, is_halal, max_guests, price_from_zar, property_type, updated_at, estate:estates!inner(name, region:regions!inner(name)), photos:property_photos(thumb_path, is_cover)",
+      "id, estate_id, name, slug, is_published, is_halal, max_guests, price_from_zar, property_type, updated_at, estate:estates!inner(name, region:regions!inner(name))",
     )
     .is("deleted_at", null)
     .order("name");

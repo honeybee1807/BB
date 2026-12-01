@@ -62,12 +62,11 @@ export async function listProperties(): Promise<PropertySummary[]> {
     .select(SUMMARY)
     .eq("is_published", true)
     .is("deleted_at", null)
+    // only the cover photo of each home comes back, not the whole gallery
+    .eq("photos.is_cover", true)
     .order("name");
   if (error) failed("properties");
-  return data.map(({ photos, ...rest }) => ({
-    ...rest,
-    cover: photos.find((p) => p.is_cover) ?? null,
-  }));
+  return data.map(({ photos, ...rest }) => ({ ...rest, cover: photos[0] ?? null }));
 }
 
 // Hand-picked first, then the most recently updated, and only homes with a cover photo.
