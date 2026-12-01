@@ -29,9 +29,10 @@ export async function generateMetadata({ params }: PageProps<"/regions/[region]"
 }
 
 async function RegionView({ params }: { params: PageProps<"/regions/[region]">["params"] }) {
-  const region = await getRegion((await params).region);
+  const slug = (await params).region;
+  const [region, all] = await Promise.all([getRegion(slug), listProperties()]);
   if (!region) notFound();
-  const properties = (await listProperties()).filter((p) => p.estate.region.slug === region.slug);
+  const properties = all.filter((p) => p.estate.region.slug === region.slug);
 
   return (
     <PlacePage

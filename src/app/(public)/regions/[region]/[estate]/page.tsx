@@ -37,10 +37,10 @@ export async function generateMetadata({ params }: PageProps<"/regions/[region]/
 }
 
 async function EstateView({ params }: { params: Params }) {
-  const found = await find(params);
+  const [found, all] = await Promise.all([find(params), listProperties()]);
   if (!found) notFound();
   const { region, estate } = found;
-  const properties = (await listProperties()).filter((p) => p.estate.slug === estate.slug);
+  const properties = all.filter((p) => p.estate.slug === estate.slug);
   return (
     <PlacePage
       crumbs={[
