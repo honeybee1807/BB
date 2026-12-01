@@ -1,3 +1,5 @@
+// Unit tests for the helper that creates test accounts, including its single retry.
+
 import { AuthApiError, AuthRetryableFetchError } from "@supabase/supabase-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createAuthUser } from "./local-stack";

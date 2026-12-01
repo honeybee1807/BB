@@ -1,3 +1,5 @@
+// npm run check:bundle: makes sure the secret database key never ends up in files sent to browsers.
+
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { parseEnv } from "node:util";

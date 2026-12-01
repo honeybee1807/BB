@@ -1,3 +1,5 @@
+// Browser tests for the public pages: navigation, layout on every screen size, the inquiry form.
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";

@@ -1,3 +1,5 @@
+// Settings for running the browser tests in Firefox and Safari (WebKit): npm run test:e2e:browsers.
+
 import { defineConfig, devices } from "@playwright/test";
 import base from "./playwright.config";
 

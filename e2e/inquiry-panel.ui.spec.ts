@@ -1,3 +1,5 @@
+// Browser tests for the inquiry side panel: opening, and changing status and assignee straight away.
+
 import { expect, test, type Page } from "@playwright/test";
 import { admin, cleanup, createUser, password, trackIp, uniqueIp, type TestUser } from "./support";
 

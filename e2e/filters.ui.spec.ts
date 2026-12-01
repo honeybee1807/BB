@@ -1,3 +1,5 @@
+// Browser tests for the filters on the public Properties page, with and without JavaScript.
+
 import { expect, test, type Page } from "@playwright/test";
 import { matchesFilters, parseFilters } from "../src/lib/listing-filters";
 import { admin } from "./support";

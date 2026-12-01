@@ -1,3 +1,5 @@
+// Tests for the public inquiry route: validation, honeypot, Turnstile and rate limits.
+
 import { expect, test } from "@playwright/test";
 import { addDays, todayInSast } from "../src/lib/format";
 import { hashIdentifier } from "../src/lib/security/hash";

@@ -1,3 +1,5 @@
+// Browser tests for adding content in the admin: homes, photos, journal posts and testimonials.
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect as baseExpect, test, type Page } from "@playwright/test";
 import sharp from "sharp";

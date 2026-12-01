@@ -1,3 +1,5 @@
+// Next.js settings: the security headers (including the Content Security Policy) and build options.
+
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 

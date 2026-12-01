@@ -1,3 +1,5 @@
+// Settings for the browser tests (npm run test:e2e): Chrome on desktop and a phone, and the test server.
+
 import { defineConfig, devices } from "@playwright/test";
 import { BASE_URL as baseURL, stack } from "./e2e/support";
 

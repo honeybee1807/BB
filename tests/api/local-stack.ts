@@ -1,3 +1,5 @@
+// Connects the API tests to their database: the test project in .env.test, or the local stack.
+
 import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { parseEnv } from "node:util";

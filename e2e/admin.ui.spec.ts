@@ -1,3 +1,5 @@
+// Browser tests for the admin: menus, roles, idle sign-out, dashboard and accessibility on desktop and phone.
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { totpCode } from "../tests/api/totp";

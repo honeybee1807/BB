@@ -1,3 +1,5 @@
+// Settings for the API tests: npm run test:api.
+
 import { defineConfig } from "vitest/config";
 
 // runs against the test project in .env.test

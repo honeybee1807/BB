@@ -1,3 +1,5 @@
+// Shared helpers for the browser tests: test accounts, sign-in, unique IP addresses and clean-up afterwards.
+
 import { randomBytes } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { parseEnv } from "node:util";

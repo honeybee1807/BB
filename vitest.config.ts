@@ -1,3 +1,5 @@
+// Settings for the unit tests: npm run test (part of npm run check).
+
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 

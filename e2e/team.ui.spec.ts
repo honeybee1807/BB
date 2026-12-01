@@ -1,3 +1,5 @@
+// Browser tests for the Team page: invites, roles, switching access off and on, removing people.
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { newInviteToken } from "../src/lib/security/invite-token";

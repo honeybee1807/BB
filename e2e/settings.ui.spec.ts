@@ -1,3 +1,5 @@
+// Browser tests for the page search settings on the Team page.
+
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import sharp from "sharp";

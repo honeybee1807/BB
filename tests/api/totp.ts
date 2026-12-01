@@ -1,3 +1,5 @@
+// Makes authenticator codes in tests, the same way a phone app does.
+
 import { createHmac } from "node:crypto";
 import type { Db } from "./local-stack";
 

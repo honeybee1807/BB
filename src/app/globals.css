@@ -1,3 +1,5 @@
+/* The site's one stylesheet: colours, fonts and sizes (design tokens) and the shared button styles.
+   To change a colour everywhere, change its value in :root, .site-theme or .admin-theme below. */
 @import "tailwindcss";
 
 /* Sampled from the approved mockups. Greys are darkened where the sampled tint failed WCAG AA. */
@@ -99,6 +101,7 @@
   font-family: var(--bb-sans);
 }
 
+/* Makes the colours and fonts above available as Tailwind class names, such as bg-navy or text-teal. */
 @theme inline {
   --color-navy: var(--bb-navy);
   --color-navy-hover: var(--bb-navy-hover);
@@ -158,6 +161,7 @@ body {
   outline-offset: 2px;
 }
 
+/* Button styles used across the site: .btn, .btn-outline, .btn-glass and .btn-light. */
 @layer components {
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-md bg-teal px-7 py-3 text-[15px] text-white transition-colors duration-150 hover:bg-teal-hover;

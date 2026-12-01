@@ -1,3 +1,5 @@
+// npm run db:test and db:test:setup: database tests, and setting up the test project. Never touches live.
+
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { parseEnv } from "node:util";
