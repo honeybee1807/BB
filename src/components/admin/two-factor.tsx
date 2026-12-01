@@ -130,6 +130,8 @@ export function TwoFactor(props: Props) {
           autoComplete="one-time-code"
           pattern="[0-9]{6}"
           maxLength={6}
+          // Off until the page is ready: a code typed or autofilled earlier would be wiped when it loads.
+          disabled={!hydrated}
           value={code}
           onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
           aria-invalid={error ? "true" : "false"}

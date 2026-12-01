@@ -144,6 +144,8 @@ test("owner removes the new member, brings them back, then permanently deletes t
   const binned = page.getByRole("listitem").filter({ hasText: inviteEmail });
   await binned.getByRole("button", { name: `Restore ${name}` }).click();
   await expect(page.getByText(`${name} is back.`)).toBeVisible();
+  // Wait for the page to finish refreshing (they leave the bin), or Firefox aborts the next visit.
+  await expect(binned).toHaveCount(0);
   await page.goto("/admin/team");
   await expect(page.getByRole("listitem").filter({ hasText: inviteEmail })).toBeVisible();
 
@@ -154,6 +156,7 @@ test("owner removes the new member, brings them back, then permanently deletes t
     .getByRole("button", { name: `Remove ${name}` })
     .click();
   await expect(page.getByText(`${name} was removed.`, { exact: false })).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: inviteEmail })).toHaveCount(0);
   await page.goto("/admin/bin");
   await page
     .getByRole("listitem")
