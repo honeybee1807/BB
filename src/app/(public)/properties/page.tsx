@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { PropertyCard } from "@/components/site/property-card";
 import { SectionHeading } from "@/components/site/section-heading";
 import { listProperties, listRegions } from "@/lib/data/public";
@@ -15,7 +17,25 @@ export function generateMetadata(): Promise<Metadata> {
   return staticPageMetadata("/properties");
 }
 
-const select = "h-12 w-full rounded-public border border-field bg-white px-3 text-[14px] text-ink";
+function Choice({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={id} className="mb-1.5 block text-[13px] font-medium text-navy">
+        {label}
+      </label>
+      <div className="relative">
+        {children}
+        <ChevronDown
+          aria-hidden
+          className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-navy"
+        />
+      </div>
+    </div>
+  );
+}
+
+const select =
+  "h-12 w-full cursor-pointer appearance-none rounded-md border border-field bg-white pr-10 pl-4 text-[15px] text-ink transition-colors hover:border-navy";
 
 async function Listing({ searchParams }: { searchParams: PageProps<"/properties">["searchParams"] }) {
   const filters = parseFilters(await searchParams);
@@ -29,12 +49,9 @@ async function Listing({ searchParams }: { searchParams: PageProps<"/properties"
     <>
       <form
         method="get"
-        className="mt-10 grid gap-4 rounded-md bg-mist p-5 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto_auto]"
+        className="mt-10 grid items-end gap-4 rounded-card bg-mist p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-3 xl:grid-cols-[1fr_1fr_1fr_auto_auto]"
       >
-        <div>
-          <label htmlFor="filter-region" className="mb-1.5 block text-[13px] font-medium text-navy">
-            Region
-          </label>
+        <Choice id="filter-region" label="Region">
           <select id="filter-region" name="region" defaultValue={region} className={select}>
             <option value="">All regions</option>
             {regions.map((r) => (
@@ -43,11 +60,8 @@ async function Listing({ searchParams }: { searchParams: PageProps<"/properties"
               </option>
             ))}
           </select>
-        </div>
-        <div>
-          <label htmlFor="filter-estate" className="mb-1.5 block text-[13px] font-medium text-navy">
-            Estate
-          </label>
+        </Choice>
+        <Choice id="filter-estate" label="Estate">
           <select id="filter-estate" name="estate" defaultValue={estate} className={select}>
             <option value="">All estates</option>
             {regions.map((r) =>
@@ -62,11 +76,8 @@ async function Listing({ searchParams }: { searchParams: PageProps<"/properties"
               ) : null,
             )}
           </select>
-        </div>
-        <div>
-          <label htmlFor="filter-guests" className="mb-1.5 block text-[13px] font-medium text-navy">
-            Sleeps at least
-          </label>
+        </Choice>
+        <Choice id="filter-guests" label="Sleeps at least">
           <select id="filter-guests" name="guests" defaultValue={guests || ""} className={select}>
             <option value="">Any number of guests</option>
             {GUEST_OPTIONS.map((n) => (
@@ -75,26 +86,27 @@ async function Listing({ searchParams }: { searchParams: PageProps<"/properties"
               </option>
             ))}
           </select>
-        </div>
-        <div className="flex items-center gap-3 self-end pb-3">
+        </Choice>
+        <label
+          htmlFor="filter-halal"
+          className="flex h-12 cursor-pointer items-center gap-3 rounded-md border border-field bg-white px-4 text-[15px] whitespace-nowrap text-ink transition-colors hover:border-navy has-checked:border-teal has-checked:bg-teal-light"
+        >
           <input
             id="filter-halal"
             type="checkbox"
             name="halal"
             value="1"
             defaultChecked={halal}
-            className="size-5 accent-teal"
+            className="size-[18px] shrink-0 cursor-pointer accent-teal"
           />
-          <label htmlFor="filter-halal" className="text-[14px] text-ink">
-            Halal accommodation only
-          </label>
-        </div>
-        <div className="flex items-end gap-4">
-          <button type="submit" className="btn h-12">
+          Halal accommodation only
+        </label>
+        <div className="flex items-center gap-4">
+          <button type="submit" className="btn h-12 w-full sm:w-auto">
             Show homes
           </button>
           {filtered && (
-            <Link href="/properties" className="pb-3 text-sm text-navy underline underline-offset-4">
+            <Link href="/properties" className="text-sm whitespace-nowrap text-navy underline underline-offset-4">
               Clear
             </Link>
           )}
