@@ -123,10 +123,16 @@ update public.admin_profiles set is_active = false
   where id not in ('00000000-0000-0000-0000-0000000000a1', '00000000-0000-0000-0000-0000000000a2');
 select throws_ok($$delete from auth.users where id = '00000000-0000-0000-0000-0000000000a1'$$,
   '23514', null, 'the last active owner cannot be removed');
+select throws_ok($$delete from auth.users where id = '00000000-0000-0000-0000-0000000000a2'$$,
+  '23514', null, 'an active member''s login cannot be deleted');
+update public.admin_profiles set is_active = false, deleted_at = now()
+  where id = '00000000-0000-0000-0000-0000000000a2';
 select lives_ok($$delete from auth.users where id = '00000000-0000-0000-0000-0000000000a2'$$,
-  'a team member can be removed');
-select is((select assigned_to from public.inquiries where id = '50000000-0000-0000-0000-000000000001'), null,
-  'a removed member''s inquiry stays, now unassigned');
+  'a removed member''s login can be deleted');
+select is((select full_name from public.admin_profiles where id = '00000000-0000-0000-0000-0000000000a2'), 'Test Team',
+  'a deleted member''s name stays on record');
+select is((select assigned_to from public.inquiries where id = '50000000-0000-0000-0000-000000000001'),
+  '00000000-0000-0000-0000-0000000000a2'::uuid, 'a deleted member''s inquiry still says who handled it');
 select is((select status::text from public.inquiries where id = '50000000-0000-0000-0000-000000000001'), 'claimed',
   'a removed member''s inquiry keeps its status');
 

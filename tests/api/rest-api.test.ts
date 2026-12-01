@@ -136,7 +136,10 @@ afterAll(async () => {
   await admin.from("estates").delete().eq("id", ids.estate);
   await admin.from("regions").delete().like("slug", `apitest-${run}-%`);
   await admin.from("audit_log").delete().like("action", "apitest%");
-  for (const id of [ids.owner, ids.team, ids.recovery]) if (id) await admin.auth.admin.deleteUser(id);
+  // Test staff records go first: a login can only be deleted once its record is gone or switched off.
+  const people = [ids.owner, ids.team, ids.recovery].filter((id): id is string => Boolean(id));
+  await admin.from("admin_profiles").delete().in("id", people);
+  for (const id of people) await admin.auth.admin.deleteUser(id);
 });
 
 describe("anon reads public tables without errors", () => {

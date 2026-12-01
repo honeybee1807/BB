@@ -99,5 +99,7 @@ export async function cleanup(): Promise<void> {
   const prefixes = usedEmails.map(emailHashPrefix);
   if (prefixes.length) await admin.from("audit_log").delete().in("metadata->>email_hash", prefixes);
   if (usedEmails.length) await admin.from("team_invites").delete().in("email", usedEmails);
+  // Test staff records go first: a login can only be deleted once its record is gone or switched off.
+  if (ids.length) await admin.from("admin_profiles").delete().in("id", ids);
   for (const u of created.splice(0)) await admin.auth.admin.deleteUser(u.id);
 }

@@ -256,7 +256,7 @@ test("a deactivated member loses access at once, even with an open session", asy
   );
 });
 
-test("a removed member cannot sign in or claim, and their inquiry stays as unassigned", async () => {
+test("a deleted member cannot sign in or claim, and keeps their name on their work", async () => {
   const member = await createUser("remove", { role: "team_member", fullName: "Leaving Soon" });
   const { data: inquiry } = await admin
     .from("inquiries")
@@ -289,7 +289,15 @@ test("a removed member cannot sign in or claim, and their inquiry stays as unass
     );
 
     const { data: after } = await admin.from("inquiries").select("status, assigned_to").eq("id", inquiry!.id).single();
-    expect(after).toEqual({ status: "claimed", assigned_to: null });
+    expect(after).toEqual({ status: "claimed", assigned_to: member.id });
+    // Only the login is gone; the staff record and name stay as a business record.
+    const { data: kept } = await admin
+      .from("admin_profiles")
+      .select("full_name, is_active, deleted_at")
+      .eq("id", member.id)
+      .single();
+    expect(kept).toMatchObject({ full_name: "Leaving Soon", is_active: false });
+    expect(kept?.deleted_at).not.toBeNull();
     const list = await ownerApi.get("/admin/inquiries");
     expect(list.status()).toBe(200);
   } finally {

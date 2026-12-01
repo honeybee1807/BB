@@ -31,3 +31,23 @@ $$;
 
 revoke execute on function public.list_staff_names() from public, anon;
 grant execute on function public.list_staff_names() to authenticated;
+
+-- A login can only be deleted once that person is switched off (in the Recycle bin). This keeps the
+-- bin step even when a login is deleted straight from the Supabase dashboard, and protects the last
+-- owner, who can never be switched off. Runs as its owner because Supabase's auth service deletes logins.
+create function public.protect_active_staff_login() returns trigger
+language plpgsql security definer
+set search_path = ''
+as $$
+begin
+  if exists (select 1 from public.admin_profiles where id = old.id and is_active) then
+    raise exception 'Remove this person from the team before deleting their login' using errcode = '23514';
+  end if;
+  return old;
+end;
+$$;
+
+revoke execute on function public.protect_active_staff_login() from public, anon, authenticated;
+
+create trigger protect_active_staff_login before delete on auth.users
+  for each row execute function public.protect_active_staff_login();
