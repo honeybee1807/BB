@@ -1,3 +1,5 @@
+// Unit tests for the calendar date helpers. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import { datesBetween, isMonthKey, monthGrid, monthLabel, shiftMonth, weekdayInitial } from "./calendar";
 

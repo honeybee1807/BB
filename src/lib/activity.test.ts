@@ -1,3 +1,5 @@
+// Unit tests for the Recent activity sentences. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import { describeActivity } from "./activity";
 

@@ -1,3 +1,5 @@
+// Unit tests for the photo checks and resizing. Run with npm run test.
+
 import sharp from "sharp";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 

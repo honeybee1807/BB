@@ -1,3 +1,5 @@
+// The homepage's guest testimonials section. It isn't drawn at all until at least one testimonial is visible.
+
 import type { Testimonial } from "@/lib/data/public";
 import { SectionHeading } from "./section-heading";
 

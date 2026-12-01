@@ -1,3 +1,5 @@
+// Unit tests for the home save, publish and delete route. Run with npm run test.
+
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));

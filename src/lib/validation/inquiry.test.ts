@@ -1,3 +1,5 @@
+// Unit tests for the inquiry form rules. Run with npm run test.
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { inquirySchema, type InquiryForm } from "./inquiry";
 

@@ -1,3 +1,5 @@
+// Unit tests for turning names into web addresses. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import { slugify } from "./slug";
 

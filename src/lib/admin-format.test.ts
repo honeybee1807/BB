@@ -1,3 +1,5 @@
+// Unit tests for the admin labels, date ranges and budgets. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import { dateRangeLabel, firstName, greeting, initials, nights, stayRange, timeAgo } from "./admin-format";
 

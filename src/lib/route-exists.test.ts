@@ -1,3 +1,5 @@
+// Unit tests for the real-404 address checks. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import { lookupFor } from "./route-exists";
 

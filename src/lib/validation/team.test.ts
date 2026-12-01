@@ -1,3 +1,5 @@
+// Unit tests for the Team page rules. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import { hasPassed } from "@/lib/format";
 import { hashInviteToken, newInviteToken } from "@/lib/security/invite-token";

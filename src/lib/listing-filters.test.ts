@@ -1,3 +1,5 @@
+// Unit tests for the Properties page filters. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import { isFiltered, matchesFilters, parseFilters } from "./listing-filters";
 

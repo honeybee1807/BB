@@ -1,3 +1,5 @@
+// Unit tests for the page search settings rules. Run with npm run test.
+
 import { describe, expect, it, vi } from "vitest";
 import { PAGE_SEO, resolvePageSeo } from "@/lib/seo-pages";
 import { seoImageSchema, seoPageSchema } from "./settings";

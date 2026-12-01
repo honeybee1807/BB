@@ -1,3 +1,5 @@
+// Unit tests for the same-site check and the hashing of IPs and emails. Run with npm run test.
+
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { guessLocation, deviceName, getClientIp } from "./client-info";

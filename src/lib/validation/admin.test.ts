@@ -1,3 +1,5 @@
+// Unit tests for the rules for what admins save. Run with npm run test.
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { availabilitySchema, inquiryUpdateSchema } from "./admin";
 

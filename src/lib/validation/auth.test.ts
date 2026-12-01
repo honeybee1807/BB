@@ -1,3 +1,5 @@
+// Unit tests for the sign-in and two-step code rules. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import { needsTwoFactor } from "@/lib/auth/two-factor-rule";
 import { loginSchema, logoutSchema, mfaVerifySchema } from "./auth";

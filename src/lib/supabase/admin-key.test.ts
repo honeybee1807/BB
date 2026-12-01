@@ -1,3 +1,5 @@
+// Unit tests for keeping the service role key inside src/lib/supabase/admin.ts. Run with npm run test.
+
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

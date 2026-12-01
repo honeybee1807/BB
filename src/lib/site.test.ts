@@ -1,3 +1,5 @@
+// Unit tests for the contact links. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import { contactLinks, organizationContact, supportHref } from "./site";
 

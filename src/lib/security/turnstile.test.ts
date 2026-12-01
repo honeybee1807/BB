@@ -1,3 +1,5 @@
+// Unit tests for the Turnstile check, including failures and timeouts. Run with npm run test.
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));

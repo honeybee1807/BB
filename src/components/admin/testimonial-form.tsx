@@ -1,5 +1,6 @@
 "use client";
 
+// The add and edit form for one guest testimonial: name, place, quote, order and whether it shows on the homepage.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Database } from "@/types/database";
@@ -27,6 +28,7 @@ export function TestimonialForm({ item, canDelete }: { item?: Testimonial; canDe
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
 
+  // Save: create the testimonial, or update it.
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     const body = { ...form, sort_order: Number(form.sort_order) || 0 };
@@ -42,6 +44,7 @@ export function TestimonialForm({ item, canDelete }: { item?: Testimonial; canDe
     router.refresh();
   }
 
+  // Delete it (owner only), after a confirmation.
   async function remove() {
     if (!item || !window.confirm(`Delete the testimonial from ${item.guest_name}?`)) return;
     const result = await remover.run(() => send(`/api/admin/testimonials/${item.id}`, "DELETE"), "Deleted.");

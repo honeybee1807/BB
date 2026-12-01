@@ -1,3 +1,5 @@
+// Unit tests for the health check route (token, rate limit, ok and failing replies). Run with npm run test.
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));

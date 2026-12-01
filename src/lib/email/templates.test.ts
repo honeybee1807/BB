@@ -1,3 +1,5 @@
+// Unit tests for the email wording and HTML escaping. Run with npm run test.
+
 import { describe, expect, it } from "vitest";
 import {
   deleteAlertEmail,
