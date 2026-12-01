@@ -1,9 +1,12 @@
+// API: /api/admin/testimonials/[id]. Edits or deletes one testimonial.
+
 import { z } from "zod";
 import { adminRequest, dbError, notFound, refresh } from "@/lib/admin-route";
 import { json } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
 import { testimonialSchema } from "@/lib/validation/admin";
 
+// Save changes, or just show or hide it on the homepage.
 export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/testimonials/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("testimonial");
@@ -29,6 +32,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/test
   return json({ ok: true });
 }
 
+// Delete a testimonial (owner only).
 export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/testimonials/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("testimonial");

@@ -1,3 +1,5 @@
+// API: POST /api/admin/login. Checks an admin's email and password, with lockout after repeated failures.
+
 import { after } from "next/server";
 import { needsTwoFactor } from "@/lib/auth/two-factor-rule";
 import { lockoutAlertEmail, loginAlertEmail } from "@/lib/email/templates";
@@ -40,6 +42,7 @@ export async function POST(request: Request) {
     return json({ ok: false, error: LOCKED, locked: true }, 429);
   }
 
+  // Try the password, then check the person is active staff.
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({ email, password: parsed.data.password });
 
@@ -103,12 +106,14 @@ export async function POST(request: Request) {
   });
 
   const fullName = profile.full_name;
+  // Email a sign-in alert after the reply, so signing in isn't slowed down.
   const location = guessLocation(request.headers);
   const device = deviceName(request.headers.get("user-agent"));
   after(() =>
     sendSecurityAlert("login", loginAlertEmail({ name: fullName, email, when: new Date(), location, device })),
   );
 
+  // Next stop: the code page if two-step sign-in is needed, otherwise the dashboard.
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   const next = needsTwoFactor(profile.role, aal?.currentLevel ?? null, aal?.nextLevel ?? null)
     ? "/admin/mfa"

@@ -1,3 +1,5 @@
+// API: /api/admin/team/members/[id]. The owner changes someone's role, switches their access off or on, or removes them.
+
 import { z } from "zod";
 import { adminRequest, notFound, type AdminRequest } from "@/lib/admin-route";
 import { json, responses } from "@/lib/http";
@@ -17,6 +19,7 @@ async function findMember(req: AdminRequest<unknown>, id: string) {
   return { member: data.find((m) => m.id === id), team: data };
 }
 
+// Change a member's role, or switch their access off or back on.
 export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/team/members/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("team member");
@@ -32,6 +35,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/team
   }
   if (!member) return notFound("team member");
 
+  // Save the change. The database also refuses to leave the site with no active owner.
   const change = "role" in req.data ? { role: req.data.role } : { is_active: req.data.active };
   const { data: saved, error } = await req.supabase
     .from("admin_profiles")

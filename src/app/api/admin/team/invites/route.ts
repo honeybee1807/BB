@@ -1,3 +1,5 @@
+// API: POST /api/admin/team/invites. The owner invites someone to the team by email.
+
 import { adminRequest, dbError } from "@/lib/admin-route";
 import { json, responses } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
@@ -13,6 +15,7 @@ export async function POST(request: Request) {
   const { email, role } = data;
 
   try {
+    // Refuse if too many invites have been sent recently.
     if (!(await inviteAllowed(identity.userId, email))) return TOO_MANY_INVITES();
   } catch {
     return responses.serverError();
@@ -32,6 +35,7 @@ export async function POST(request: Request) {
     .is("cancelled_at", null);
   if (cancelError) return dbError(cancelError);
 
+  // Make the one-time code; only its hash is saved. The database sets the 7-day expiry.
   const { token, hash } = newInviteToken();
   const { data: invite, error } = await supabase
     .from("team_invites")
@@ -49,6 +53,7 @@ export async function POST(request: Request) {
     ipHash: req.ipHash,
   });
 
+  // Email the link last, after the invite is saved and recorded.
   const sent = await deliverInvite({
     email,
     role,

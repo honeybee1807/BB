@@ -1,3 +1,5 @@
+// API: POST /api/admin/logout. Signs the admin out, by choice or after an hour idle.
+
 import { json, readJsonBody, responses } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
 import { getClientIp } from "@/lib/security/client-info";
@@ -12,6 +14,7 @@ export async function POST(request: Request) {
   const parsed = logoutSchema.safeParse(body);
   if (!parsed.success) return responses.badRequest();
 
+  // End the session (if there is one) and record it in the audit log.
   const supabase = await createClient();
   const {
     data: { user },

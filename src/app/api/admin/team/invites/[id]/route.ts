@@ -1,3 +1,5 @@
+// API: PATCH /api/admin/team/invites/[id]. Resends or cancels a waiting invite (owner only).
+
 import { z } from "zod";
 import { adminRequest, dbError, notFound } from "@/lib/admin-route";
 import { json, responses } from "@/lib/http";
@@ -14,6 +16,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/team
   if (req instanceof Response) return req;
   const { supabase, identity } = req;
 
+  // The invite must still be waiting: not accepted and not cancelled.
   const { data: invite, error: readError } = await supabase
     .from("team_invites")
     .select("email, role")
@@ -24,6 +27,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/team
   if (readError) return responses.serverError();
   if (!invite) return notFound("invite");
 
+  // Cancelling: mark it cancelled so its link stops working.
   if (req.data.action === "cancel") {
     const { data: saved, error } = await supabase
       .from("team_invites")
@@ -44,6 +48,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/team
   }
 
   try {
+    // Resending: check the limits, swap in a new code, then email the new link.
     if (!(await inviteAllowed(identity.userId, invite.email))) return TOO_MANY_INVITES();
   } catch {
     return responses.serverError();

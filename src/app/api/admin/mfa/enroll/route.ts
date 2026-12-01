@@ -1,3 +1,5 @@
+// API: POST /api/admin/mfa/enroll. Starts setting up the authenticator app and returns its QR code.
+
 import { requireSignedInAdmin } from "@/lib/auth/admin-session";
 import { json, readJsonBody, responses } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
@@ -13,6 +15,7 @@ export async function POST(request: Request) {
   if (auth instanceof Response) return auth;
   const { identity, supabase } = auth;
 
+  // Stop if an authenticator is already set up; clear any half-finished attempt.
   const { data: factors, error: listError } = await supabase.auth.mfa.listFactors();
   if (listError) return responses.serverError();
   if (factors.totp.some((f) => f.status === "verified")) {
@@ -22,6 +25,7 @@ export async function POST(request: Request) {
     await supabase.auth.mfa.unenroll({ factorId: factor.id });
   }
 
+  // Create the new authenticator; it only counts once its first code is entered (see mfa/verify).
   const { data, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "Bargain Breaks admin" });
   if (error) return responses.serverError();
 

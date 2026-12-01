@@ -1,3 +1,5 @@
+// API: /api/admin/posts/[id]. Saves, publishes or hides, and deletes one journal post.
+
 import { after } from "next/server";
 import { z } from "zod";
 import { adminRequest, dbError, notFound, refresh } from "@/lib/admin-route";
@@ -7,6 +9,7 @@ import { json } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
 import { postSchema, publishSchema } from "@/lib/validation/admin";
 
+// Save the whole post from the editor, or just switch it on or off the site.
 export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/posts/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("post");
@@ -21,6 +24,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/post
     .maybeSingle();
   if (error) return dbError(error);
   if (!saved) return notFound("post");
+  // Record it as a publish change or a full edit, depending on what was sent.
   const publishOnly = Object.keys(req.data).length === 1;
   await audit({
     actorId: req.identity.userId,
@@ -57,6 +61,7 @@ export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/pos
     ipHash: req.ipHash,
   });
   refresh("journal");
+  // Email the delete alert after the reply has gone, so a slow email never holds up the delete.
   const actorName = req.identity.fullName;
   after(() =>
     sendSecurityAlert(

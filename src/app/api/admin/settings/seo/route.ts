@@ -1,3 +1,5 @@
+// API: PUT /api/admin/settings/seo. Saves a page's search title and description (owner only).
+
 import { adminRequest, dbError, refresh } from "@/lib/admin-route";
 import { json, responses } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
@@ -17,12 +19,14 @@ export async function PUT(request: Request) {
     .maybeSingle();
   if (readError) return responses.serverError();
 
+  // Work out which fields actually changed; nothing to do if none did.
   const fields = [
     title !== (current?.title ?? null) && "title",
     description !== (current?.description ?? null) && "description",
   ].filter((f): f is string => Boolean(f));
   if (fields.length === 0) return json({ ok: true });
 
+  // Update the page's saved row, or create it the first time.
   const { error } = current
     ? await supabase.from("seo_pages").update({ title, description }).eq("path", page)
     : await supabase.from("seo_pages").insert({ path: page, title, description });

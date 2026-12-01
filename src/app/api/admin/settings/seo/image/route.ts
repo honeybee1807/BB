@@ -1,3 +1,5 @@
+// API: PUT /api/admin/settings/seo/image. Sets or removes a page's share image (owner only).
+
 import { adminRequest, refresh } from "@/lib/admin-route";
 import { json, responses } from "@/lib/http";
 import { ImageError, processUpload, removeImages } from "@/lib/images";
@@ -9,6 +11,7 @@ export async function PUT(request: Request) {
   const req = await adminRequest(request, seoImageSchema, { ownerOnly: true });
   if (req instanceof Response) return req;
   const { supabase, identity, data } = req;
+  // An admin may only use a photo they uploaded themselves.
   if (data.path && !data.path.startsWith(`${identity.userId}/`)) return responses.badRequest();
 
   const { data: current, error: readError } = await supabase
@@ -18,6 +21,7 @@ export async function PUT(request: Request) {
     .maybeSingle();
   if (readError) return responses.serverError();
 
+  // Check and resize the new image.
   let stored: string | null = null;
   if (data.path) {
     try {
@@ -27,6 +31,7 @@ export async function PUT(request: Request) {
     }
   }
 
+  // Save it on the page's row (creating the row the first time); on failure, delete the new file.
   const { error } = current
     ? await supabase.from("seo_pages").update({ og_image_path: stored }).eq("path", data.page)
     : await supabase.from("seo_pages").insert({ path: data.page, og_image_path: stored });
@@ -34,6 +39,7 @@ export async function PUT(request: Request) {
     if (stored) await removeImages("property-photos", [stored]);
     return responses.serverError();
   }
+  // Only once the new image is saved is the old file deleted.
   if (current?.og_image_path) await removeImages("property-photos", [current.og_image_path]);
 
   await audit({

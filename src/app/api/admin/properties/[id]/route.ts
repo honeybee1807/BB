@@ -1,3 +1,5 @@
+// API: /api/admin/properties/[id]. Saves, publishes or hides, and deletes one home.
+
 import { after } from "next/server";
 import { z } from "zod";
 import { adminRequest, dbError, notFound, refresh } from "@/lib/admin-route";
@@ -7,6 +9,7 @@ import { json } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
 import { propertySchema, publishSchema } from "@/lib/validation/admin";
 
+// Save the whole home from the editor, or just switch it on or off the site.
 export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/properties/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("home");
@@ -21,6 +24,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/prop
     .maybeSingle();
   if (error) return dbError(error);
   if (!saved) return notFound("home");
+  // Record it as a publish change or a full edit, depending on what was sent.
   const publishOnly = Object.keys(req.data).length === 1;
   await audit({
     actorId: req.identity.userId,
@@ -57,6 +61,7 @@ export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/pro
     ipHash: req.ipHash,
   });
   refresh("listings");
+  // Email the delete alert after the reply has gone, so a slow email never holds up the delete.
   const actorName = req.identity.fullName;
   after(() =>
     sendSecurityAlert(

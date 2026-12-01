@@ -1,3 +1,5 @@
+// API: POST /api/inquiries. The public inquiry form posts here; the inquiry is checked, saved and emailed to the team.
+
 import { after } from "next/server";
 import { sendInquiryAlert } from "@/lib/email/send";
 import { inquiryEmail } from "@/lib/email/templates";
@@ -26,6 +28,7 @@ export async function POST(request: Request) {
   // bots that fill the hidden field get the normal reply and nothing is stored
   if (inquiry.website !== "") return json(THANKS);
 
+  // Turnstile check, then at most 5 inquiries an hour and 20 a day from one address.
   const ip = getClientIp(request.headers);
   if (!(await verifyTurnstile(inquiry.turnstileToken, ip))) {
     return responses.badRequest("We couldn't complete the security check. Please try again.");
@@ -56,6 +59,7 @@ export async function POST(request: Request) {
     property = data;
   }
 
+  // Save the inquiry. This uses the service role, because visitors have no direct access to the inquiries table.
   const id = crypto.randomUUID();
   const admin = getAdminClient();
   const { error } = await admin.from("inquiries").insert({

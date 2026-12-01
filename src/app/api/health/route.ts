@@ -1,3 +1,6 @@
+// API: GET /api/health. The keep-alive check cron-job.org calls: answers ok while the database responds.
+// Needs the HEALTH_TOKEN sent as "Authorization: Bearer <token>".
+
 import { createHash, timingSafeEqual } from "node:crypto";
 import { serverEnv } from "@/lib/env.server";
 import { json } from "@/lib/http";
@@ -8,6 +11,7 @@ const MAX_PER_MINUTE = 30;
 // In memory rather than in the database, so the limit still holds while the database is down.
 const hits = new Map<string, { count: number; resetAt: number }>();
 
+// At most 30 checks a minute from one address; old counts are dropped if the list gets large.
 function allowed(ip: string, now: number): boolean {
   const entry = hits.get(ip);
   if (!entry || entry.resetAt <= now) {
@@ -29,6 +33,7 @@ function authorised(request: Request): boolean {
   return timingSafeEqual(digest(header.slice(7)), digest(token));
 }
 
+// Order: rate limit, then the token, then one tiny database query with a 3-second limit.
 export async function GET(request: Request) {
   if (!allowed(getClientIp(request.headers), Date.now())) {
     return Response.json(

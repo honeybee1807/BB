@@ -1,3 +1,5 @@
+// API: POST /api/admin/mfa/verify. Checks the 6-digit authenticator code, both when setting it up and at each sign-in.
+
 import { after } from "next/server";
 import { requireSignedInAdmin } from "@/lib/auth/admin-session";
 import { sendSecurityAlert } from "@/lib/email/send";
@@ -23,6 +25,7 @@ export async function POST(request: Request) {
 
   const userKey = hashIdentifier("user", identity.userId);
   const ipHash = hashIdentifier("ip", getClientIp(request.headers));
+  // 5 wrong codes in 15 minutes locks this person out of the code step for the rest of the window.
   const { max, windowSeconds } = MFA_LIMIT;
 
   let failures: number;
@@ -39,6 +42,7 @@ export async function POST(request: Request) {
   if (!factor) return responses.badRequest("Two-factor setup has expired. Please start again.");
   const wasEnrolment = factor.status === "unverified";
 
+  // Ask Supabase whether the code is right.
   const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: factor.id, code: parsed.data.code });
   if (error) {
     try {

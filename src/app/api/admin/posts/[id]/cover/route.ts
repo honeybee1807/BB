@@ -1,3 +1,5 @@
+// API: PUT /api/admin/posts/[id]/cover. Sets or removes a journal post's cover photo.
+
 import { z } from "zod";
 import { adminRequest, notFound, refresh } from "@/lib/admin-route";
 import { json, responses } from "@/lib/http";
@@ -12,6 +14,7 @@ export async function PUT(request: Request, ctx: RouteContext<"/api/admin/posts/
   const req = await adminRequest(request, coverSchema);
   if (req instanceof Response) return req;
   const { supabase, identity, data } = req;
+  // An admin may only use a photo they uploaded themselves.
   if (data.path && !data.path.startsWith(`${identity.userId}/`)) return responses.badRequest();
 
   const { data: post, error: readError } = await supabase
@@ -23,6 +26,7 @@ export async function PUT(request: Request, ctx: RouteContext<"/api/admin/posts/
   if (readError) return responses.serverError();
   if (!post) return notFound("post");
 
+  // Check and resize the new photo (no thumbnail needed for covers).
   let path: string | null = null;
   if (data.path) {
     try {
@@ -31,11 +35,13 @@ export async function PUT(request: Request, ctx: RouteContext<"/api/admin/posts/
       return e instanceof ImageError ? responses.badRequest(e.message) : responses.serverError();
     }
   }
+  // Point the post at the new photo; if that fails, delete the new file so nothing is left over.
   const { error } = await supabase.from("blog_posts").update({ featured_image_path: path }).eq("id", id);
   if (error) {
     if (path) await removeImages("blog-images", [path]);
     return responses.serverError();
   }
+  // Only once the new cover is saved is the old file deleted.
   if (post.featured_image_path) await removeImages("blog-images", [post.featured_image_path]);
   await audit({ actorId: identity.userId, action: "post.cover", entityType: "post", entityId: id, ipHash: req.ipHash });
   refresh("journal");

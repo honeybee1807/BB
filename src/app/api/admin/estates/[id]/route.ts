@@ -1,9 +1,12 @@
+// API: /api/admin/estates/[id]. Edits or deletes one estate (owner only).
+
 import { z } from "zod";
 import { adminRequest, dbError, notFound, refresh } from "@/lib/admin-route";
 import { json } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
 import { estateSchema } from "@/lib/validation/admin";
 
+// Save changes to an estate.
 export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/estates/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("estate");
@@ -28,6 +31,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/esta
   return json({ ok: true });
 }
 
+// Delete an estate. The database refuses while homes still belong to it.
 export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/estates/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("estate");

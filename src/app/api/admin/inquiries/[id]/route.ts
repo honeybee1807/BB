@@ -1,3 +1,5 @@
+// API: PATCH /api/admin/inquiries/[id]. Changes an inquiry's status, who has it, or its internal notes.
+
 import { z } from "zod";
 import { requireActiveAdmin } from "@/lib/auth/admin-session";
 import { json, readJsonBody, responses } from "@/lib/http";
@@ -22,6 +24,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/inqu
   const change = parsed.data;
   const { supabase, identity } = auth;
 
+  // Load the inquiry as it is now, to compare with the change.
   const { data: current, error: readError } = await supabase
     .from("inquiries")
     .select("status, assigned_to, internal_notes")

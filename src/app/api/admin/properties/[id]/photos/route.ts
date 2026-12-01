@@ -1,3 +1,5 @@
+// API: /api/admin/properties/[id]/photos. Adds a photo to a home (POST) or saves a new photo order (PUT).
+
 import { z } from "zod";
 import { adminRequest, notFound, refresh } from "@/lib/admin-route";
 import { json, responses } from "@/lib/http";
@@ -5,6 +7,7 @@ import { discardUpload, ImageError, processUpload, removeImages } from "@/lib/im
 import { audit } from "@/lib/security/audit";
 import { photoAddSchema, photoOrderSchema } from "@/lib/validation/admin";
 
+// Most photos one home can have; the database enforces the same limit.
 const MAX_PHOTOS = 20;
 
 // Turns a finished upload into a stored photo: resized, re-encoded and added at the end.
@@ -72,6 +75,7 @@ export async function POST(request: Request, ctx: RouteContext<"/api/admin/prope
   return json({ ok: true, id: saved.id });
 }
 
+// Saves the order the admin dragged the photos into.
 export async function PUT(request: Request, ctx: RouteContext<"/api/admin/properties/[id]/photos">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("home");
@@ -81,6 +85,7 @@ export async function PUT(request: Request, ctx: RouteContext<"/api/admin/proper
 
   const { data: current, error: readError } = await supabase.from("property_photos").select("id").eq("property_id", id);
   if (readError) return responses.serverError();
+  // Only this home's own photos can be reordered.
   const known = new Set(current.map((p) => p.id));
   if (data.ids.length !== known.size || !data.ids.every((photoId) => known.has(photoId))) {
     return json({ ok: false, error: "The photos changed while you were working. Refresh and try again." }, 409);

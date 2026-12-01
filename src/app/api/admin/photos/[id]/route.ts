@@ -1,3 +1,5 @@
+// API: /api/admin/photos/[id]. Edits one photo's description, makes it the cover, or deletes it.
+
 import { z } from "zod";
 import { adminRequest, notFound, refresh } from "@/lib/admin-route";
 import { json, responses } from "@/lib/http";
@@ -5,6 +7,7 @@ import { removeImages } from "@/lib/images";
 import { audit } from "@/lib/security/audit";
 import { photoUpdateSchema } from "@/lib/validation/admin";
 
+// Change the photo's description, or make it the home's cover photo.
 export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/photos/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("photo");
@@ -42,6 +45,7 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/phot
   return json({ ok: true });
 }
 
+// Delete the photo's record and both image files.
 export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/photos/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("photo");
@@ -59,6 +63,7 @@ export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/pho
   if (!photo) return notFound("photo");
   await removeImages("property-photos", [photo.storage_path, photo.thumb_path]);
 
+  // If the cover was deleted, the next photo in order becomes the cover.
   if (photo.is_cover) {
     const { data: next } = await supabase
       .from("property_photos")

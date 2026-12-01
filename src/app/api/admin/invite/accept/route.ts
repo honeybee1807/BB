@@ -1,3 +1,5 @@
+// API: POST /api/admin/invite/accept. Someone opening an invite link sets their name and password here.
+
 import { json, readJsonBody, responses } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
 import { getClientIp } from "@/lib/security/client-info";
@@ -21,6 +23,7 @@ const UNUSABLE = () =>
 export async function POST(request: Request) {
   if (!isSameOrigin(request)) return responses.forbiddenOrigin();
 
+  // At most 10 attempts per 15 minutes from one address, so codes can't be guessed.
   const ipHash = hashIdentifier("ip", getClientIp(request.headers));
   try {
     if (!(await hit(ACCEPT_LIMIT.bucket, ipHash, ACCEPT_LIMIT.windowSeconds, ACCEPT_LIMIT.max))) {
@@ -33,6 +36,7 @@ export async function POST(request: Request) {
   const parsed = acceptInviteSchema.safeParse(await readJsonBody(request));
   if (!parsed.success) return responses.badRequest(parsed.error.issues[0]?.message);
   const { token, fullName, password } = parsed.data;
+  // Look the invite up by the hash of the code from the link; it must still be waiting and not expired.
   const tokenHash = hashInviteToken(token);
   const db = getAdminClient();
 
@@ -47,6 +51,7 @@ export async function POST(request: Request) {
   if (readError) return responses.serverError();
   if (!invite) return UNUSABLE();
 
+  // Create the sign-in account with the chosen password.
   const { data: created, error: createError } = await db.auth.admin.createUser({
     email: invite.email,
     password,

@@ -1,22 +1,18 @@
-import { requireActiveAdmin } from "@/lib/auth/admin-session";
-import { json, readJsonBody, responses } from "@/lib/http";
+// API: POST /api/admin/availability. Called when an admin blocks or opens dates on a calendar.
+
+import { adminRequest } from "@/lib/admin-route";
+import { json, responses } from "@/lib/http";
 import { audit } from "@/lib/security/audit";
-import { getClientIp } from "@/lib/security/client-info";
-import { hashIdentifier } from "@/lib/security/hash";
-import { isSameOrigin } from "@/lib/security/origin";
 import { availabilitySchema } from "@/lib/validation/admin";
 
 // Blocks or opens one date or a range. block_dates and open_dates run as the user, so RLS applies.
 export async function POST(request: Request) {
-  if (!isSameOrigin(request)) return responses.forbiddenOrigin();
-  const auth = await requireActiveAdmin();
-  if (auth instanceof Response) return auth;
+  const req = await adminRequest(request, availabilitySchema);
+  if (req instanceof Response) return req;
+  const { propertyId, from, to, action } = req.data;
+  const { supabase, identity } = req;
 
-  const parsed = availabilitySchema.safeParse(await readJsonBody(request));
-  if (!parsed.success) return responses.badRequest(parsed.error.issues[0]?.message);
-  const { propertyId, from, to, action } = parsed.data;
-  const { supabase, identity } = auth;
-
+  // The home must exist and not be deleted.
   const { data: property, error: readError } = await supabase
     .from("properties")
     .select("id")
@@ -26,6 +22,7 @@ export async function POST(request: Request) {
   if (readError) return responses.serverError();
   if (!property) return json({ ok: false, error: "That home could not be found." }, 404);
 
+  // The database adds or removes one row per blocked night and returns how many changed.
   const fn = action === "block" ? "block_dates" : "open_dates";
   const { data: changed, error } = await supabase.rpc(fn, { p_property_id: propertyId, p_from: from, p_to: to });
   if (error) return responses.serverError();
@@ -36,7 +33,7 @@ export async function POST(request: Request) {
     entityType: "property",
     entityId: propertyId,
     metadata: { from, to, changed: changed ?? 0 },
-    ipHash: hashIdentifier("ip", getClientIp(request.headers)),
+    ipHash: req.ipHash,
   });
 
   return json({ ok: true, changed: changed ?? 0 });

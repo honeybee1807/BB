@@ -1,3 +1,5 @@
+// API: POST /api/admin/uploads. Step 1 of adding a photo: returns a one-time upload link.
+
 import { adminRequest } from "@/lib/admin-route";
 import { json, responses } from "@/lib/http";
 import { signedUpload } from "@/lib/images";
