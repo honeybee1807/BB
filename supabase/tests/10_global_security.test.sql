@@ -51,7 +51,10 @@ select is_empty($$
   select p.proname from pg_proc p
   join pg_namespace n on n.oid = p.pronamespace
   where n.nspname = 'public' and p.prosecdef
-    and not coalesce(p.proconfig @> array['search_path=""'], false)$$,
+    and not coalesce(p.proconfig @> array['search_path=""'], false)
+    -- Supabase adds rls_auto_enable to hosted projects with search_path=pg_catalog, which is safe.
+    -- It is Supabase's, not ours, so it is left as it is; it can't be called over the API.
+    and not (p.proname = 'rls_auto_enable' and p.proconfig @> array['search_path=pg_catalog'])$$,
   'every SECURITY DEFINER function sets an empty search_path');
 
 select is_empty($$

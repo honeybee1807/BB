@@ -4,7 +4,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useHydrated } from "@/lib/use-hydrated";
 import { loginSchema, type LoginInput } from "@/lib/validation/auth";
@@ -17,8 +17,20 @@ const REASONS: Record<string, string> = {
   reset: "Your password has been changed. Please sign in with your new password.",
 };
 
-export function LoginForm() {
+// The notice for why the person is here. It reads the address, so it waits for the page's
+// JavaScript in its own Suspense; the form around it is in the first HTML and can be used at once.
+function ReasonNotice() {
   const reason = useSearchParams().get("reason");
+  const notice = reason ? REASONS[reason] : undefined;
+  if (!notice) return null;
+  return (
+    <p role="status" className="rounded-md bg-sand-light px-3 py-2 text-sm text-ink">
+      {notice}
+    </p>
+  );
+}
+
+export function LoginForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const hydrated = useHydrated();
   const {
@@ -47,15 +59,11 @@ export function LoginForm() {
     }
   }
 
-  const notice = reason ? REASONS[reason] : undefined;
-
   return (
     <form method="post" onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 flex flex-col gap-4">
-      {notice && (
-        <p role="status" className="rounded-md bg-sand-light px-3 py-2 text-sm text-ink">
-          {notice}
-        </p>
-      )}
+      <Suspense fallback={null}>
+        <ReasonNotice />
+      </Suspense>
       <div className="flex flex-col gap-1">
         <label htmlFor="email" className="text-sm font-medium">
           Email
