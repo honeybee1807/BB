@@ -49,6 +49,7 @@ supabase/.env.*
 
 # next.js
 /.next/
+/.next-e2e/
 /out/
 /build
 

@@ -1,7 +1,8 @@
-// Auth routes, run against the local dev server and Supabase stack.
+// Auth routes, run against the e2e server and the local Supabase stack.
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { totpCode } from "../tests/api/totp";
 import {
+  BASE_URL,
   admin,
   apiAs,
   auditRows,
@@ -84,10 +85,10 @@ test.describe("signed out", () => {
 
 test.describe("login input", () => {
   test("refuses a missing or foreign Origin", async ({ playwright }) => {
-    const noOrigin = await playwright.request.newContext({ baseURL: "http://localhost:3000" });
+    const noOrigin = await playwright.request.newContext({ baseURL: BASE_URL });
     expect((await noOrigin.post("/api/admin/login", { data: { email: team.email, password } })).status()).toBe(403);
     const foreign = await playwright.request.newContext({
-      baseURL: "http://localhost:3000",
+      baseURL: BASE_URL,
       extraHTTPHeaders: { origin: "https://evil.example" },
     });
     expect((await foreign.post("/api/admin/login", { data: { email: team.email, password } })).status()).toBe(403);

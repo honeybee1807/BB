@@ -13,7 +13,8 @@ if (!process.env.IP_HASH_SECRET) {
 
 export const stack = readLocalStack();
 export const admin = client(stack.url, stack.serviceKey);
-const BASE_URL = "http://localhost:3000";
+// the e2e server, apart from the dev server on :3000 that uses the live project
+export const BASE_URL = "http://localhost:3100";
 
 export const run = randomBytes(4).toString("hex");
 export const password = `${randomBytes(18).toString("base64url")}Aa1!`;

@@ -1,9 +1,10 @@
-// Team routes, run against the local dev server and Supabase stack.
+// Team routes, run against the e2e server and the local Supabase stack.
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { hashIdentifier } from "../src/lib/security/hash";
 import { newInviteToken } from "../src/lib/security/invite-token";
 import { totpCode } from "../tests/api/totp";
 import {
+  BASE_URL,
   admin,
   apiAs,
   cleanup,
@@ -120,7 +121,7 @@ test("the owner cannot change their own role or access, or remove themselves", a
 
 test("team routes refuse a request from another site", async ({ playwright }) => {
   const foreign = await playwright.request.newContext({
-    baseURL: "http://localhost:3000",
+    baseURL: BASE_URL,
     extraHTTPHeaders: { origin: "https://evil.example" },
     storageState: await ownerApi.storageState(),
   });

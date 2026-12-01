@@ -1,5 +1,5 @@
 // Publishing, hiding, deleting and renaming must show on the public site at the next visit,
-// including the status code. Runs against the dev server or a production build on :3000.
+// including the status code.
 import { expect, test, type APIRequestContext } from "@playwright/test";
 import { totpCode } from "../tests/api/totp";
 import { admin, apiAs, cleanup, createUser, password, run } from "./support";

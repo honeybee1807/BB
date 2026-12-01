@@ -1,7 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
-
-// Runs against npm run dev and the local Supabase stack.
-const baseURL = "http://localhost:3000";
+import { BASE_URL as baseURL, stack } from "./e2e/support";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -20,10 +18,19 @@ export default defineConfig({
     { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile-chromium", use: { ...devices["Pixel 7"] }, testMatch: /.*\.ui\.spec\.ts/ },
   ],
+  // Its own server on the local stack, so tests never write to the live project that .env.local names.
   webServer: {
-    command: "npm run dev",
+    command: "npx next dev --port 3100",
     url: `${baseURL}/admin/login`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
+    env: {
+      NEXT_DIST_DIR: ".next-e2e",
+      NEXT_PUBLIC_SUPABASE_URL: stack.url,
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: stack.anonKey,
+      SUPABASE_SERVICE_ROLE_KEY: stack.serviceKey,
+      NEXT_PUBLIC_SITE_URL: baseURL,
+      RESEND_API_KEY: "",
+    },
   },
 });

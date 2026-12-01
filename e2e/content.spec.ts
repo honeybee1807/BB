@@ -3,7 +3,7 @@ import { expect as baseExpect, test, type Page } from "@playwright/test";
 import sharp from "sharp";
 import { slugify } from "../src/lib/slug";
 import { totpCode } from "../tests/api/totp";
-import { admin, cleanup, createUser, password, run, trackIp, uniqueIp, type TestUser } from "./support";
+import { BASE_URL, admin, cleanup, createUser, password, run, trackIp, uniqueIp, type TestUser } from "./support";
 
 // Each step saves through the dev server, which can be slow to compile a route the first time.
 test.describe.configure({ mode: "serial", timeout: 180_000 });
@@ -33,13 +33,13 @@ test.afterAll(async ({ browser }) => {
     const ip = uniqueIp();
     trackIp(ip);
     const page = await browser.newPage({
-      baseURL: "http://localhost:3000",
+      baseURL: BASE_URL,
       extraHTTPHeaders: { "x-forwarded-for": ip },
     });
     await signInAsOwner(page);
     for (const h of homes) {
       const res = await page.request.delete(`/api/admin/properties/${h.id}`, {
-        headers: { origin: "http://localhost:3000" },
+        headers: { origin: BASE_URL },
       });
       expect(res.status()).toBe(200);
     }
