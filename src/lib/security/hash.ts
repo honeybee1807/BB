@@ -1,3 +1,5 @@
+// Scrambles IP addresses and emails before they are stored for rate limits and the audit log.
+
 import { createHmac } from "node:crypto";
 
 // Keyed, so a stored hash can't be reversed by trying every IPv4 address.
@@ -16,6 +18,7 @@ function hashSecret(): string {
 }
 
 export function hashIdentifier(kind: HashKind, value: string): string {
+  // Lower-case and trim first, so "Ann@X.com " and "ann@x.com" give the same hash.
   const normalised = value.trim().toLowerCase();
   return createHmac("sha256", hashSecret()).update(`${kind}:${normalised}`).digest("hex");
 }

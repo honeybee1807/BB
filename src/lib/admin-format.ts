@@ -1,3 +1,5 @@
+// Labels and wording used across the admin: inquiry statuses, roles, date ranges, greetings and budgets.
+
 import type { Database } from "@/types/database";
 import { dateParts, daysBetween, formatRand, monthName } from "@/lib/format";
 
@@ -10,6 +12,7 @@ export const STATUS_LABELS: Record<InquiryStatus, string> = {
   closed: "Closed",
 };
 
+// The statuses in display order, for dropdowns and filters.
 export const STATUSES = Object.keys(STATUS_LABELS) as InquiryStatus[];
 
 export type AdminRole = Database["public"]["Enums"]["admin_role"];
@@ -22,6 +25,7 @@ export const ACCOMMODATION_LABELS = {
   holiday_home: "Holiday home",
 } as const;
 
+// "Naseema Asmal" becomes "NA", for the round name badges.
 export function initials(name: string): string {
   return name
     .split(/\s+/)
@@ -45,6 +49,7 @@ export function stayRange(checkIn: string, checkOut: string): string {
   return `${a.day} - ${end}`;
 }
 
+// "3 Nights" for a stay.
 export function nights(checkIn: string, checkOut: string): string {
   const n = daysBetween(checkIn, checkOut);
   return `${n} ${n === 1 ? "Night" : "Nights"}`;
@@ -74,6 +79,7 @@ export function timeAgo(iso: string, now: Date = new Date()): string {
 
 const SAST_HOUR = new Intl.DateTimeFormat("en-ZA", { timeZone: "Africa/Johannesburg", hour: "numeric", hour12: false });
 
+// "Good morning", "Good afternoon" or "Good evening" on the dashboard, in South African time.
 export function greeting(now: Date = new Date()): string {
   const hour = Number(SAST_HOUR.format(now)) % 24;
   if (hour < 12) return "Good morning";
@@ -81,6 +87,7 @@ export function greeting(now: Date = new Date()): string {
   return "Good evening";
 }
 
+// A guest's budget as text: a range, "From R...", "Up to R..." or "Not given".
 export function budget(min: number | null, max: number | null): string {
   if (min === null && max === null) return "Not given";
   if (min !== null && max !== null) return `${formatRand(min)} to ${formatRand(max)}`;

@@ -1,4 +1,5 @@
 import "server-only";
+// Sends the site's emails through Resend: inquiry alerts, team invites and security alerts.
 import { Resend } from "resend";
 import { serverEnv } from "@/lib/env.server";
 import type { EmailContent } from "./templates";
@@ -17,6 +18,7 @@ async function sendEmail(kind: string, to: string[], content: EmailContent, repl
     return { sent: false, skipped: true };
   }
   try {
+    // Connect to Resend once, then reuse the connection.
     resend ??= new Resend(apiKey);
     const { error } = await resend.emails.send({
       from,
@@ -37,14 +39,17 @@ async function sendEmail(kind: string, to: string[], content: EmailContent, repl
   }
 }
 
+// Sign-in, lockout and delete alerts, to the SECURITY_ALERT_TO addresses.
 export function sendSecurityAlert(kind: string, content: EmailContent): Promise<SendResult> {
   return sendEmail(kind, serverEnv.securityAlertTo, content);
 }
 
+// An invite link to one new team member.
 export function sendTeamInvite(to: string, content: EmailContent): Promise<SendResult> {
   return sendEmail("team invite", [to], content);
 }
 
+// A new guest inquiry, to the INQUIRY_NOTIFY_TO addresses. Pressing Reply answers the guest directly.
 export function sendInquiryAlert(content: EmailContent, guestEmail: string): Promise<SendResult> {
   return sendEmail("inquiry", serverEnv.inquiryNotifyTo, content, guestEmail);
 }

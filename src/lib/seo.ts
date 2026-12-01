@@ -1,8 +1,11 @@
+// Builds each page's search engine and social media details (title, description, share image, canonical address).
+
 import type { Metadata } from "next";
 import { getSeoPage } from "@/lib/data/public";
 import { publicEnv } from "@/lib/env";
 import { resolvePageSeo, type SeoPath } from "@/lib/seo-pages";
 
+// Full web address of a page on this site, for search engines.
 export function absoluteUrl(path: string): string {
   return `${publicEnv.siteUrl}${path}`;
 }
@@ -32,10 +35,12 @@ export function buildMetadata(path: string, seo: PageSeo): Metadata {
   };
 }
 
+// For fixed pages (home, about, contact...): uses the owner's Settings entries, or the built-in defaults.
 export async function staticPageMetadata(path: SeoPath): Promise<Metadata> {
   return buildMetadata(path, resolvePageSeo(path, await getSeoPage(path)));
 }
 
+// Shortens text for a search result description, cutting at a word and adding "...".
 export function trimDescription(text: string, max = 155): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (clean.length <= max) return clean;

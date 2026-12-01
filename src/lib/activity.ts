@@ -1,3 +1,5 @@
+// Turns audit log lines into the short sentences shown in the dashboard's Recent activity list.
+
 import { STATUS_LABELS, dateRangeLabel, type InquiryStatus } from "@/lib/admin-format";
 import type { Json } from "@/types/database";
 
@@ -17,6 +19,7 @@ export function describeActivity(entry: Entry, names: Names): { kind: ActivityKi
   const Home = home[0]!.toUpperCase() + home.slice(1);
   const text = (v: Json | undefined) => (typeof v === "string" ? v : "");
 
+  // One sentence per kind of action; anything not listed shows as "Admin change".
   switch (entry.action) {
     case "inquiry.status": {
       const to = text(meta.to) as InquiryStatus;

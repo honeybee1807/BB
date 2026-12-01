@@ -1,4 +1,5 @@
 import "server-only";
+// Writes a line to the audit log (who did what, and when) for every important admin action.
 import type { Json } from "@/types/database";
 import { getAdminClient } from "@/lib/supabase/admin";
 
@@ -51,6 +52,7 @@ type AuditAction =
   | "seo.update"
   | "seo.image";
 
+// One audit line: who did it (actorId), what they did, which item it was about, extra details and a hashed IP.
 type AuditEntry = {
   actorId: string | null;
   action: AuditAction;

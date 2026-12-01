@@ -1,4 +1,5 @@
 import "server-only";
+// Database connection for admin pages and routes, signed in as the current admin through their cookie.
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { publicEnv } from "@/lib/env";
@@ -14,6 +15,7 @@ export async function createClient() {
       getAll() {
         return cookieStore.getAll();
       },
+      // Called when Supabase renews the session; the new cookie keeps our own security settings.
       setAll(cookiesToSet) {
         try {
           for (const { name, value, options } of cookiesToSet) {

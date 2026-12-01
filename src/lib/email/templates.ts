@@ -1,8 +1,12 @@
+// The wording of every email the site sends, as plain text and HTML.
+
+import { ACCOMMODATION_LABELS } from "@/lib/admin-format";
 import { formatRand, plural } from "@/lib/format";
 
 // Security emails never carry passwords, tokens, codes, raw IPs or guest messages.
 export type EmailContent = { subject: string; text: string; html: string };
 
+// Makes text safe to put inside HTML, so a guest's message can't add links or code to an email.
 export function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -26,6 +30,7 @@ export function formatSast(date: Date): string {
   return `${formatted} SAST`;
 }
 
+// Shared layout for all emails: a heading, a table of details and a closing line, in text and HTML.
 function render(
   subject: string,
   heading: string,
@@ -61,6 +66,7 @@ function render(
   return { subject, text, html };
 }
 
+// Sent after every successful admin sign-in.
 export function loginAlertEmail(input: {
   name: string;
   email: string;
@@ -84,6 +90,7 @@ export function loginAlertEmail(input: {
   );
 }
 
+// Sent when too many wrong passwords lock an account.
 export function lockoutAlertEmail(input: {
   targetEmail: string;
   attempts: number;
@@ -107,6 +114,7 @@ export function lockoutAlertEmail(input: {
   );
 }
 
+// Sent when a home or journal post is deleted.
 export function deleteAlertEmail(input: {
   actorName: string;
   action: "deleted" | "permanently purged";
@@ -143,12 +151,7 @@ export function teamInviteEmail(input: { inviterName: string; roleLabel: string;
   );
 }
 
-const ACCOMMODATION_LABELS = {
-  no_preference: "No preference",
-  resort: "Resort",
-  holiday_home: "Holiday home",
-} as const;
-
+// Sent to the team for each new guest inquiry.
 export function inquiryEmail(input: {
   adminUrl: string;
   fullName: string;

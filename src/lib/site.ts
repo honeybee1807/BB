@@ -11,6 +11,7 @@ type Contact = typeof contact;
 
 type ContactLink = { kind: "phone" | "whatsapp" | "email"; label: string; text: string; href: string };
 
+// Turns the contact details into links for the footer and contact page, skipping any that are empty.
 export function contactLinks(details: Contact = contact): ContactLink[] {
   const links: ContactLink[] = [];
   const phone = details.phone.trim();
@@ -24,6 +25,7 @@ export function contactLinks(details: Contact = contact): ContactLink[] {
   return links;
 }
 
+// Link for the admin area's "Contact support", or null to hide it.
 export function supportHref(details: Contact = contact): string | null {
   const email = details.supportEmail.trim();
   return email ? `mailto:${email}` : null;

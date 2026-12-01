@@ -1,3 +1,5 @@
+// Reads details about the visitor from the request (IP address, rough location, browser) for limits and alert emails.
+
 // The raw IP is only used to compute a hash, never stored or logged.
 export function getClientIp(headers: Headers): string {
   const real = headers.get("x-real-ip")?.trim();
@@ -7,6 +9,7 @@ export function getClientIp(headers: Headers): string {
   return "unknown";
 }
 
+// City, province and country from the hosting provider's headers, for the sign-in alert email.
 export function guessLocation(headers: Headers): string {
   const decode = (v: string | null) => {
     if (!v) return "";
@@ -26,6 +29,7 @@ export function guessLocation(headers: Headers): string {
   return parts.length > 0 ? parts.join(", ") : "Unknown location";
 }
 
+// Turns the browser's identity string into something readable, such as "Chrome on Windows".
 export function deviceName(userAgent: string | null): string {
   if (!userAgent) return "Unknown device";
   const ua = userAgent;

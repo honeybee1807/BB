@@ -1,4 +1,5 @@
 import "server-only";
+// Works out who is signed in to the admin and what they may do. Used by every admin page and admin route.
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { cache } from "react";
@@ -17,6 +18,7 @@ type AdminIdentity = {
   hasVerifiedFactor: boolean;
 };
 
+// The four possible answers: signed out, signed in but not staff, staff who still needs their code, or fully signed in.
 type SessionState =
   | { status: "signed_out" }
   | { status: "not_admin" }
@@ -32,6 +34,7 @@ export const getSessionState = cache(async (): Promise<SessionState> => {
   } = await supabase.auth.getUser();
   if (!user) return { status: "signed_out" };
 
+  // Staff details come from the admin_profiles table, so switching someone off takes effect immediately.
   const { data: profile } = await supabase
     .from("admin_profiles")
     .select("full_name, role, is_active")
@@ -39,6 +42,7 @@ export const getSessionState = cache(async (): Promise<SessionState> => {
     .maybeSingle();
   if (!profile || !profile.is_active) return { status: "not_admin" };
 
+  // Has the authenticator code been entered in this session yet?
   const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   const currentLevel = aal?.currentLevel ?? null;
   const nextLevel = aal?.nextLevel ?? null;

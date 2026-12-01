@@ -1,4 +1,5 @@
 import "server-only";
+// Database reads for the public site. Results are cached and refreshed straight away when an admin saves.
 import { cacheLife, cacheTag } from "next/cache";
 import { getPublicClient } from "@/lib/supabase/public";
 import type { Database } from "@/types/database";
@@ -17,6 +18,7 @@ type Photo = {
 
 type Place = { name: string; slug: string };
 
+// What a home card on a list needs.
 export type PropertySummary = Pick<
   PropertyRow,
   | "id"
@@ -36,11 +38,13 @@ export type PropertySummary = Pick<
   estate: Place & { region: Place };
 };
 
+// Everything a home's own page needs.
 export type PropertyDetail = PropertyRow & {
   photos: Photo[];
   estate: Place & { region: Place };
 };
 
+// Column lists reused by several queries below.
 const PHOTO = "storage_path, thumb_path, alt_text, width, height, is_cover, sort_order";
 const PLACE = "estate:estates!inner(name, slug, region:regions!inner(name, slug))";
 const SUMMARY = `id, slug, name, max_guests, bedrooms, bathrooms, price_from_zar, is_halal, is_featured, featured_sort_order, updated_at, property_type, ${PLACE}, photos:property_photos(${PHOTO})`;
@@ -53,6 +57,7 @@ function byPhotoOrder(a: Photo, b: Photo): number {
   return a.sort_order - b.sort_order;
 }
 
+// All published homes, A to Z, each with its cover photo. Cached for hours and refreshed on every admin save.
 export async function listProperties(): Promise<PropertySummary[]> {
   "use cache";
   cacheLife("hours");
@@ -83,6 +88,7 @@ export async function featuredProperties(limit = 3): Promise<PropertySummary[]> 
     .slice(0, limit);
 }
 
+// One published home with its whole gallery, in the admin's chosen photo order.
 export async function getProperty(slug: string): Promise<PropertyDetail | null> {
   "use cache";
   cacheLife("hours");
@@ -103,6 +109,7 @@ type Region = Database["public"]["Tables"]["regions"]["Row"] & {
   estates: Database["public"]["Tables"]["estates"]["Row"][];
 };
 
+// All regions with their estates, in display order.
 export async function listRegions(): Promise<Region[]> {
   "use cache";
   cacheLife("hours");
@@ -119,6 +126,7 @@ export async function listRegions(): Promise<Region[]> {
   }));
 }
 
+// One region, picked from the cached list.
 export async function getRegion(slug: string): Promise<Region | null> {
   const regions = await listRegions();
   return regions.find((r) => r.slug === slug) ?? null;
@@ -138,6 +146,7 @@ export type Post = Pick<
   | "seo_description"
 >;
 
+// Published journal posts, newest first.
 export async function listPosts(): Promise<Post[]> {
   "use cache";
   cacheLife("hours");
@@ -154,6 +163,7 @@ export async function listPosts(): Promise<Post[]> {
   return data;
 }
 
+// One journal post, picked from the cached list.
 export async function getPost(slug: string): Promise<Post | null> {
   const posts = await listPosts();
   return posts.find((p) => p.slug === slug) ?? null;
@@ -161,6 +171,7 @@ export async function getPost(slug: string): Promise<Post | null> {
 
 type SeoPage = { title: string | null; description: string | null; og_image_path: string | null };
 
+// The owner's saved search details for one fixed page.
 export async function getSeoPage(path: string): Promise<SeoPage | null> {
   "use cache";
   cacheLife("hours");
@@ -181,6 +192,7 @@ export function staticParams<T extends Record<string, string>>(params: T[], plac
 
 export type Testimonial = { id: string; guest_name: string; place: string | null; quote: string };
 
+// Testimonials marked visible, for the homepage.
 export async function visibleTestimonials(limit = 3): Promise<Testimonial[]> {
   "use cache";
   cacheLife("hours");

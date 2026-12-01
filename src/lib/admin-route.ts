@@ -1,4 +1,5 @@
 import "server-only";
+// Shared checks that every admin API route runs before it changes anything.
 import { revalidateTag } from "next/cache";
 import type { z } from "zod";
 import { requireActiveAdmin } from "@/lib/auth/admin-session";
@@ -26,6 +27,7 @@ export async function adminRequest<S extends z.ZodType>(
   return { ...auth, data: parsed.data, ipHash: hashIdentifier("ip", getClientIp(request.headers)) };
 }
 
+// Standard reply when the thing being edited doesn't exist (or was deleted).
 export const notFound = (what: string) => json({ ok: false, error: `That ${what} could not be found.` }, 404);
 
 // Postgres codes the admin forms can explain; anything else is a generic failure.

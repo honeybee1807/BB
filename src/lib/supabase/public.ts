@@ -1,4 +1,5 @@
 import "server-only";
+// Database connection for the public pages: read-only, signed out, shared by every visitor.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { publicEnv } from "@/lib/env";
 import type { Database } from "@/types/database";

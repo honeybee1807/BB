@@ -1,6 +1,8 @@
 import "server-only";
+// Limits how often something can be tried (sign-ins, codes, inquiries, invites), counted in the database.
 import { getAdminClient } from "@/lib/supabase/admin";
 
+// 5 wrong passwords or codes in 15 minutes locks that email or address out for the rest of the window.
 export const LOGIN_LIMIT = { max: 5, windowSeconds: 15 * 60 } as const;
 export const MFA_LIMIT = { max: 5, windowSeconds: 15 * 60 } as const;
 
@@ -16,6 +18,7 @@ export const INVITE_LIMITS = {
   email: { bucket: "invite_email", max: 3, windowSeconds: 24 * 60 * 60 },
 } as const;
 
+// Attempts to accept an invite, per visitor address.
 export const ACCEPT_LIMIT = { bucket: "invite_accept_ip", max: 10, windowSeconds: 15 * 60 } as const;
 
 type RateLimitBucket =
@@ -38,6 +41,7 @@ export async function hit(bucket: RateLimitBucket, keyHash: string, windowSecond
   return data === true;
 }
 
+// How many times something happened in the window, without recording a new attempt.
 export async function countEvents(bucket: RateLimitBucket, keyHash: string, windowSeconds: number): Promise<number> {
   const { data, error } = await getAdminClient().rpc("rate_limit_count", {
     p_bucket: bucket,
@@ -48,11 +52,13 @@ export async function countEvents(bucket: RateLimitBucket, keyHash: string, wind
   return data ?? 0;
 }
 
+// Records one attempt, for example a wrong password.
 export async function recordEvent(bucket: RateLimitBucket, keyHash: string): Promise<void> {
   const { error } = await getAdminClient().rpc("rate_limit_record", { p_bucket: bucket, p_key_hash: keyHash });
   if (error) throw new Error("Rate limit record failed");
 }
 
+// Wipes the count, for example after a correct password.
 export async function clearEvents(bucket: RateLimitBucket, keyHash: string): Promise<void> {
   const { error } = await getAdminClient().rpc("rate_limit_clear", { p_bucket: bucket, p_key_hash: keyHash });
   if (error) throw new Error("Rate limit clear failed");

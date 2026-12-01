@@ -6,6 +6,7 @@ type ListingFilters = { halal: boolean; region: string; estate: string; guests: 
 
 type Param = string | string[] | undefined;
 
+// A URL value can appear more than once; only the first one is used.
 function first(value: Param): string {
   return ((Array.isArray(value) ? value[0] : value) ?? "").trim();
 }
@@ -21,6 +22,7 @@ export function parseFilters(params: Record<string, Param>): ListingFilters {
   };
 }
 
+// True when any filter is in use, which shows the "Clear" link and the "match your choices" wording.
 export function isFiltered(f: ListingFilters): boolean {
   return f.halal || f.region !== "" || f.estate !== "" || f.guests > 0;
 }

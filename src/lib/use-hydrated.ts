@@ -1,3 +1,5 @@
+// React hook that tells a component whether the page's JavaScript has finished loading in the browser.
+
 import { useSyncExternalStore } from "react";
 
 const subscribe = () => () => {};

@@ -1,3 +1,5 @@
+// The fixed public pages whose search title, description and share image the owner can edit in Settings.
+
 import { publicImageUrl } from "@/lib/storage";
 
 // The public pages whose search details are edited in Settings. These defaults are used
@@ -37,6 +39,7 @@ export const PAGE_SEO = {
 
 export type SeoPath = keyof typeof PAGE_SEO;
 
+// The list of editable page addresses, used to check what the Settings page sends.
 export const SEO_PATHS = Object.keys(PAGE_SEO) as SeoPath[];
 
 // Search engines cut off at about these lengths; longer text is allowed but warned about.

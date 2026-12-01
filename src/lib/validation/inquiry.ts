@@ -1,10 +1,14 @@
+// Rules for the guest inquiry form. The browser uses them to show errors; the server checks them again before saving.
+
 import { z } from "zod";
 import { daysBetween, todayInSast } from "@/lib/format";
 
+// Longest stay a guest can ask about in one inquiry.
 const MAX_NIGHTS = 60;
 
 const date = (message: string) => z.iso.date({ error: message });
 
+// Adults and children: a whole number from min up to 30.
 const count = (min: number, message: string) =>
   z
     .string()
@@ -13,6 +17,7 @@ const count = (min: number, message: string) =>
     .transform(Number)
     .refine((n) => n >= min && n <= 30, { error: message });
 
+// Optional budget in whole rand; a blank box means no budget given.
 const optionalRand = z
   .string()
   .trim()
@@ -50,6 +55,7 @@ export const inquirySchema = z
     // honeypot, hidden from people
     website: z.string().max(200),
   })
+  // Checks that compare fields: dates in order, stay length, and budget minimum below maximum.
   .superRefine((v, ctx) => {
     if (v.checkIn < todayInSast()) {
       ctx.addIssue({ code: "custom", path: ["checkIn"], message: "Check-in can't be in the past." });

@@ -1,4 +1,5 @@
 import "server-only";
+// Database reads for the admin pages: inquiries, activity, dates, regions, homes, posts and testimonials.
 import { addDays } from "@/lib/format";
 import type { InquiryStatus } from "@/lib/admin-format";
 import type { createClient } from "@/lib/supabase/server";
@@ -11,6 +12,7 @@ function failed(what: string): never {
   throw new Error(`Could not load ${what}`);
 }
 
+// The inquiry columns the lists need (not the guest's full message).
 const INQUIRY_FIELDS =
   "id, guest_name, guest_email, check_in, check_out, status, assigned_to, created_at, property:properties(id, name, estate:estates(name))";
 
@@ -58,6 +60,7 @@ export async function recentActivity(supabase: UserClient, limit = 5): Promise<A
   return data;
 }
 
+// The filters on the Inquiries page.
 export type InquiryFilters = {
   status?: InquiryStatus;
   property?: string;
@@ -67,11 +70,13 @@ export type InquiryFilters = {
   q?: string;
 };
 
+// Inquiries shown per page.
 export const PAGE_SIZE = 25;
 
 // SAST midnight, as an instant the database can compare
 const sastStart = (isoDate: string) => `${isoDate}T00:00:00+02:00`;
 
+// One page of inquiries matching the filters, plus the total for paging.
 export async function listInquiries(
   supabase: UserClient,
   filters: InquiryFilters,
@@ -99,6 +104,7 @@ export async function listInquiries(
   return { rows: data as unknown as InquiryRow[], total: count ?? 0 };
 }
 
+// One inquiry in full, with the home it is about.
 export async function getInquiry(supabase: UserClient, id: string) {
   const { data, error } = await supabase
     .from("inquiries")
@@ -112,6 +118,7 @@ export async function getInquiry(supabase: UserClient, id: string) {
 
 export type Admin = { id: string; full_name: string };
 
+// Names of active staff, for the "Assigned to" dropdown.
 export async function activeAdmins(supabase: UserClient): Promise<Admin[]> {
   const { data, error } = await supabase.rpc("list_active_admins");
   if (error) failed("the team");
@@ -120,6 +127,7 @@ export async function activeAdmins(supabase: UserClient): Promise<Admin[]> {
 
 type AdminProperty = { id: string; name: string; is_published: boolean };
 
+// Every home (published or not), for the availability pages.
 export async function adminProperties(supabase: UserClient): Promise<AdminProperty[]> {
   const { data, error } = await supabase
     .from("properties")
@@ -143,6 +151,7 @@ type Row<T extends keyof Database["public"]["Tables"]> = Database["public"]["Tab
 
 export type RegionWithEstates = Row<"regions"> & { estates: Row<"estates">[] };
 
+// All regions with their estates, in display order.
 export async function regionsWithEstates(supabase: UserClient): Promise<RegionWithEstates[]> {
   const { data, error } = await supabase
     .from("regions")
@@ -169,6 +178,7 @@ export type PropertyListRow = Pick<
   | "updated_at"
 > & { estate: { name: string; region: { name: string } } };
 
+// The admin Properties list, including drafts.
 export async function listPropertiesAdmin(supabase: UserClient): Promise<PropertyListRow[]> {
   const { data, error } = await supabase
     .from("properties")
@@ -188,6 +198,7 @@ export type PropertyPhoto = Pick<
 
 type PropertyForEdit = Row<"properties"> & { photos: PropertyPhoto[] };
 
+// One home with all its photos, for the home editor.
 export async function getPropertyAdmin(supabase: UserClient, id: string): Promise<PropertyForEdit | null> {
   const { data, error } = await supabase
     .from("properties")
@@ -205,6 +216,7 @@ export type PostListRow = Pick<
   "id" | "title" | "slug" | "is_published" | "published_at" | "updated_at"
 >;
 
+// The admin Journal list, including drafts.
 export async function listPostsAdmin(supabase: UserClient): Promise<PostListRow[]> {
   const { data, error } = await supabase
     .from("blog_posts")
@@ -215,6 +227,7 @@ export async function listPostsAdmin(supabase: UserClient): Promise<PostListRow[
   return data;
 }
 
+// One journal post in full, for the post editor.
 export async function getPostAdmin(supabase: UserClient, id: string): Promise<Row<"blog_posts"> | null> {
   const { data, error } = await supabase
     .from("blog_posts")
@@ -226,6 +239,7 @@ export async function getPostAdmin(supabase: UserClient, id: string): Promise<Ro
   return data;
 }
 
+// Every testimonial, shown or hidden.
 export async function listTestimonialsAdmin(supabase: UserClient): Promise<Row<"testimonials">[]> {
   const { data, error } = await supabase
     .from("testimonials")

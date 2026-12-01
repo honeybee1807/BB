@@ -1,9 +1,12 @@
 import "server-only";
+// Reads the private server settings (email, Turnstile, health check). Never sent to the browser.
 
+// A blank setting counts as not set.
 function optional(value: string | undefined): string | undefined {
   return value && value.trim() !== "" ? value.trim() : undefined;
 }
 
+// Turns "a@x.com, b@x.com" into a list of addresses.
 function list(value: string | undefined): string[] {
   return (value ?? "")
     .split(",")

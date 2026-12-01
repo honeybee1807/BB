@@ -1,3 +1,5 @@
+// Checks whether a home, journal post, region or estate address really exists, so unknown ones get a true 404.
+
 // Detail pages stream a prerendered shell before they can look anything up, which
 // fixes the status at 200. The proxy calls this first so unknown addresses get a real 404.
 
