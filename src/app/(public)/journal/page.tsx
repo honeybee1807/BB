@@ -1,3 +1,5 @@
+// Public page /journal: the list of published journal posts.
+
 import type { Metadata } from "next";
 import { PostCard } from "@/components/site/post-card";
 import { SectionHeading } from "@/components/site/section-heading";

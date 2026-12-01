@@ -1,3 +1,5 @@
+// Admin page /admin/journal/new: write a new journal post.
+
 import type { Metadata } from "next";
 import { AdminCard } from "@/components/admin/card";
 import { PageHeader } from "@/components/admin/page-header";

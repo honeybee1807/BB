@@ -1,3 +1,5 @@
+// Public page /properties/[slug]: one home with its gallery, details, halal information, video and inquiry form.
+
 import { MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -14,6 +16,7 @@ import { publicEnv } from "@/lib/env";
 import { absoluteUrl, buildMetadata, trimDescription } from "@/lib/seo";
 import { publicImageUrl } from "@/lib/storage";
 
+// Every home's address, so the pages can be built ahead of time.
 export async function generateStaticParams() {
   const properties = await listProperties();
   return staticParams(
@@ -22,6 +25,7 @@ export async function generateStaticParams() {
   );
 }
 
+// Search description: the home's own summary, or one built from bedrooms, guests and estate.
 function describe(p: PropertyDetail): string {
   const parts = [
     p.bedrooms !== null ? `${p.bedrooms} bedroom ${p.property_type === "resort" ? "unit" : "home"}` : "Home",
@@ -48,6 +52,7 @@ export async function generateMetadata({ params }: PageProps<"/properties/[slug]
   });
 }
 
+// The home's extra details, ignoring anything malformed.
 function customFields(value: unknown): { label: string; value: string }[] {
   if (!Array.isArray(value)) return [];
   return value.filter(
@@ -56,6 +61,7 @@ function customFields(value: unknown): { label: string; value: string }[] {
   );
 }
 
+// The page itself.
 async function PropertyView({ params }: { params: PageProps<"/properties/[slug]">["params"] }) {
   const { slug } = await params;
   const p = await getProperty(slug);
@@ -125,6 +131,7 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
           {p.summary && <p className="mt-8 font-serif text-xl leading-relaxed text-navy">{p.summary}</p>}
           <PlainText text={p.description} className="mt-6" />
 
+          {/* What makes this home halal-conscious, shown only for halal homes. */}
           {p.is_halal && p.halal_details?.trim() && (
             <section aria-labelledby="halal-heading" className="mt-12 rounded-md bg-mist p-6 sm:p-8">
               <h2 id="halal-heading" className="font-serif text-[18.5px] leading-tight text-navy">
@@ -134,6 +141,7 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
             </section>
           )}
 
+          {/* Bedrooms, bathrooms, guests and the extra details. */}
           {fields.length > 0 && (
             <section aria-labelledby="details-heading" className="mt-12">
               <h2 id="details-heading" className="font-serif text-[25.5px] leading-tight text-navy sm:text-[29px]">
@@ -150,6 +158,7 @@ async function PropertyView({ params }: { params: PageProps<"/properties/[slug]"
             </section>
           )}
 
+          {/* Instagram video, loaded only when the visitor presses play. */}
           {p.instagram_video_url && (
             <section aria-labelledby="video-heading" className="mt-12">
               <h2 id="video-heading" className="font-serif text-[25.5px] leading-tight text-navy sm:text-[29px]">

@@ -1,3 +1,5 @@
+// Outer frame for every admin page: admin colours, and a tag telling search engines to skip them.
+
 import type { Metadata } from "next";
 
 // admin pages read the session on every request

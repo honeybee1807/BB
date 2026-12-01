@@ -1,3 +1,5 @@
+// Admin page /admin/inquiries/[id]: one inquiry in full, opened from an emailed link or as a whole page.
+
 import { ArrowLeft, Mail, Phone, TriangleAlert } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,6 +18,7 @@ export const instant = false;
 
 export const metadata: Metadata = { title: "Inquiry" };
 
+// One labelled line of details.
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-1 border-b border-line py-3 last:border-0 sm:grid-cols-[160px_1fr] sm:gap-4">
@@ -56,6 +59,7 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="flex min-w-0 flex-col gap-6">
+          {/* Who the guest is and how to reach them. */}
           <AdminCard title="Guest">
             <dl>
               <Row label="Name">{inquiry.guest_name}</Row>
@@ -80,6 +84,7 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
             </dl>
           </AdminCard>
 
+          {/* What they asked for: dates, people, budget and requirements. */}
           <AdminCard title="Stay">
             <dl>
               <Row label="Home">
@@ -108,6 +113,7 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
             </dl>
           </AdminCard>
 
+          {/* When it arrived and whether the team email went out. */}
           <AdminCard title="Record">
             <dl>
               <Row label="Received">{formatSast(new Date(inquiry.created_at))}</Row>
@@ -119,6 +125,7 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
           </AdminCard>
         </div>
 
+        {/* Status, who has it, and internal notes. */}
         <AdminCard title="Manage" className="self-start">
           <InquiryEditor
             id={inquiry.id}

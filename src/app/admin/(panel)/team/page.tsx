@@ -1,3 +1,5 @@
+// Admin page /admin/team (owner only): the team list, invites, and each page's search settings.
+
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/admin/page-header";
 import { SeoPageForm } from "@/components/admin/seo-page-form";

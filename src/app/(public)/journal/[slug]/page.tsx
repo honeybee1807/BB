@@ -1,3 +1,5 @@
+// Public page /journal/[slug]: one journal post.
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -10,6 +12,7 @@ import { formatLongDate } from "@/lib/format";
 import { SHARE_IMAGE, absoluteUrl, buildMetadata, trimDescription } from "@/lib/seo";
 import { publicImageUrl } from "@/lib/storage";
 
+// Every post address, so the pages can be built ahead of time.
 export async function generateStaticParams() {
   const posts = await listPosts();
   return staticParams(
@@ -18,6 +21,7 @@ export async function generateStaticParams() {
   );
 }
 
+// Search title and description: the post's own if set, otherwise its title and excerpt.
 export async function generateMetadata({ params }: PageProps<"/journal/[slug]">): Promise<Metadata> {
   const post = await getPost((await params).slug);
   if (!post) return { title: "Not found", robots: { index: false } };
@@ -28,6 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/journal/[slug]">)
   });
 }
 
+// The post: structured data for Google, then the title, cover photo and Markdown body.
 async function PostView({ params }: { params: PageProps<"/journal/[slug]">["params"] }) {
   const post = await getPost((await params).slug);
   if (!post) notFound();

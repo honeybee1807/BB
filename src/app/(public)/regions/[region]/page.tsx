@@ -1,3 +1,5 @@
+// Public page /regions/[region]: one region with its estates and homes, for example /regions/drakensberg.
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,6 +10,7 @@ import { plural } from "@/lib/format";
 import { buildMetadata } from "@/lib/seo";
 import { publicImageUrl } from "@/lib/storage";
 
+// Every region address, so the pages can be built ahead of time.
 export async function generateStaticParams() {
   const regions = await listRegions();
   return staticParams(
@@ -16,6 +19,7 @@ export async function generateStaticParams() {
   );
 }
 
+// Search title and description: the region's own if set, otherwise a standard pattern.
 export async function generateMetadata({ params }: PageProps<"/regions/[region]">): Promise<Metadata> {
   const region = await getRegion((await params).region);
   if (!region) return { title: "Not found", robots: { index: false } };
@@ -28,6 +32,7 @@ export async function generateMetadata({ params }: PageProps<"/regions/[region]"
   });
 }
 
+// The page itself: the region's details, its estates and its homes.
 async function RegionView({ params }: { params: PageProps<"/regions/[region]">["params"] }) {
   const slug = (await params).region;
   const [region, all] = await Promise.all([getRegion(slug), listProperties()]);
@@ -42,6 +47,7 @@ async function RegionView({ params }: { params: PageProps<"/regions/[region]">["
       heroPath={region.hero_image_path}
       properties={properties}
     >
+      {/* The region's estates, each linking to its own page. */}
       {region.estates.length > 0 && (
         <section aria-labelledby="estates-heading" className="mt-16">
           <h2 id="estates-heading" className="font-serif text-[25.5px] leading-tight text-navy sm:text-[29px]">

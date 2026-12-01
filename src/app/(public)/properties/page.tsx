@@ -1,3 +1,5 @@
+// Public page /properties: every published home, with filters for region, estate, guests and halal.
+
 import type { Metadata } from "next";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
@@ -17,6 +19,7 @@ export function generateMetadata(): Promise<Metadata> {
   return staticPageMetadata("/properties");
 }
 
+// A labelled dropdown with its arrow, used for each filter.
 function Choice({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <div>
@@ -37,6 +40,7 @@ function Choice({ id, label, children }: { id: string; label: string; children: 
 const select =
   "h-12 w-full cursor-pointer appearance-none rounded-md border border-field bg-white pr-10 pl-4 text-[15px] text-ink transition-colors hover:border-navy";
 
+// The filter form and the matching homes. Filters come from the web address, so a filtered view can be shared.
 async function Listing({ searchParams }: { searchParams: PageProps<"/properties">["searchParams"] }) {
   const filters = parseFilters(await searchParams);
   const { halal, region, estate, guests } = filters;

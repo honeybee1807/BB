@@ -1,11 +1,13 @@
 "use server";
 
+// Server action for the Inquiries search box: keeps the search term in a private cookie.
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAdminPage } from "@/lib/auth/admin-session";
 import { SEARCH_COOKIE } from "./search";
 
+// The search text, and the filters to return to afterwards.
 const searchSchema = z.strictObject({
   q: z.string().trim().max(100),
   back: z.string().regex(/^\?[\w=&%.-]*$|^$/),

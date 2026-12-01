@@ -1,3 +1,5 @@
+// Public page /about: who Bargain Breaks is. The wording is a draft until Naseema approves it.
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DraftNotice } from "@/components/site/draft-notice";

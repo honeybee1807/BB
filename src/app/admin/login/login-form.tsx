@@ -1,5 +1,6 @@
 "use client";
 
+// The admin sign-in form (email and password), shown on /admin/login.
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -7,6 +8,7 @@ import { useForm } from "react-hook-form";
 import { useHydrated } from "@/lib/use-hydrated";
 import { loginSchema, type LoginInput } from "@/lib/validation/auth";
 
+// Messages shown above the form when the person was sent here for a reason, such as being signed out for inactivity.
 const REASONS: Record<string, string> = {
   idle: "You were signed out after an hour without activity.",
   signed_out: "You have been signed out.",
@@ -23,6 +25,7 @@ export function LoginForm() {
     formState: { errors, isSubmitting },
   } = useForm<LoginInput>({ resolver: zodResolver(loginSchema), defaultValues: { email: "", password: "" } });
 
+  // Send the details to /api/admin/login, then go where the server says (the code step or the dashboard).
   async function onSubmit(values: LoginInput) {
     setServerError(null);
     try {

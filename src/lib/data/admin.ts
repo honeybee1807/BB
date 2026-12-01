@@ -1,8 +1,9 @@
 import "server-only";
 // Database reads for the admin pages: inquiries, activity, dates, regions, homes, posts and testimonials.
+import { cache } from "react";
 import { addDays } from "@/lib/format";
 import type { InquiryStatus } from "@/lib/admin-format";
-import type { createClient } from "@/lib/supabase/server";
+import { createClient } from "@/lib/supabase/server";
 import type { Database } from "@/types/database";
 
 // Every read uses the signed-in user's session, so RLS decides what they see.
@@ -27,6 +28,17 @@ export type InquiryRow = {
   created_at: string;
   property: { id: string; name: string; estate: { name: string } } | null;
 };
+
+// Number of New inquiries. cache() makes the admin frame (for the bell) and the dashboard share one query per page load.
+export const countNewInquiries = cache(async (): Promise<number> => {
+  const supabase = await createClient();
+  const { count } = await supabase
+    .from("inquiries")
+    .select("id", { count: "exact", head: true })
+    .eq("status", "new")
+    .is("deleted_at", null);
+  return count ?? 0;
+});
 
 // New and claimed inquiries, newest first, with the full count for the badge.
 export async function openInquiries(supabase: UserClient, limit = 4): Promise<{ rows: InquiryRow[]; total: number }> {

@@ -1,3 +1,5 @@
+// Page /admin/login: the admin sign-in screen. Bookmark it, because a signed-out /admin shows a 404.
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";

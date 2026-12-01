@@ -1,3 +1,5 @@
+// Public homepage (/): every section of the front page, top to bottom.
+
 import { ArrowRight, Plus, Search } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -82,9 +84,11 @@ const QUESTIONS = [
   },
 ];
 
+// Card width in the sideways-scrolling rows, by screen size.
 const cardWidth = "w-[78%] shrink-0 snap-start sm:w-[44%] lg:w-[30%] xl:w-[23%]";
 
 export default async function HomePage() {
+  // Everything the page shows, loaded at the same time.
   const [featured, regions, posts, testimonials] = await Promise.all([
     featuredProperties(8),
     listRegions(),
@@ -92,6 +96,7 @@ export default async function HomePage() {
     visibleTestimonials(),
   ]);
   const spotlight = regions[0];
+  // The two photo-and-text sections. Edit their wording here.
   const spreads = [
     {
       id: "halal-heading",
@@ -117,6 +122,7 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* Business details for Google, not shown on the page. */}
       <JsonLd
         data={{
           "@type": "Organization",
@@ -127,6 +133,7 @@ export default async function HomePage() {
         }}
       />
 
+      {/* Hero: the big photo with the headline and the two main buttons. */}
       <section
         aria-labelledby="hero-heading"
         className="on-dark relative flex min-h-[max(440px,70svh)] 2xl:min-h-[max(520px,calc(100svh-76px))] items-center overflow-hidden bg-navy-deep"
@@ -163,6 +170,7 @@ export default async function HomePage() {
         <Wave className="absolute inset-x-0 -bottom-px text-paper" />
       </section>
 
+      {/* Regions: a card for each region, linking to its page. */}
       {regions.length > 0 && (
         <section aria-labelledby="regions-heading" className="py-14 lg:py-20 2xl:py-28">
           <div className="px-5 sm:px-8">
@@ -208,6 +216,7 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* Two photo-and-text spreads: halal-conscious holidays, and chosen by Naseema. */}
       {spreads.map((s, i) => (
         <section key={s.id} aria-labelledby={s.id} className="grid bg-mist md:grid-cols-2">
           <div className={`relative min-h-[272px] md:min-h-[357px] 2xl:min-h-[476px] ${i % 2 ? "md:order-last" : ""}`}>
@@ -232,6 +241,7 @@ export default async function HomePage() {
         </section>
       ))}
 
+      {/* Collections: ready-made filtered views of the homes, such as halal stays or large groups. */}
       <section aria-labelledby="collections-heading" className="py-14 lg:py-20 2xl:py-28">
         <div className="px-5 sm:px-8">
           <SectionHeading id="collections-heading" title="Find a stay that suits you" centered>
@@ -266,6 +276,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Featured homes: hand-picked homes first, then recently updated ones, in a sideways-scrolling row. */}
       <section aria-labelledby="featured-heading" className="border-t border-line py-14 lg:py-20 2xl:py-28">
         <div className="px-5 sm:px-8">
           <SectionHeading id="featured-heading" title="Featured properties" centered>
@@ -299,6 +310,7 @@ export default async function HomePage() {
         )}
       </section>
 
+      {/* Spotlight: a large photo feature on the first region. */}
       {spotlight && (
         <section aria-labelledby="spotlight-heading" className="mx-auto max-w-[1280px] sm:px-8">
           <div className="relative aspect-[16/9] sm:aspect-[21/9]">
@@ -333,6 +345,7 @@ export default async function HomePage() {
         </section>
       )}
 
+      {/* Trust points: three short reasons to book with Bargain Breaks. */}
       <section aria-labelledby="trust-heading" className="px-5 py-14 sm:px-8 lg:py-16 2xl:py-24">
         <h2 id="trust-heading" className="sr-only">
           Why book with us
@@ -340,6 +353,7 @@ export default async function HomePage() {
         <TrustPoints className="mx-auto max-w-[1180px] md:grid-cols-3 md:divide-x md:divide-y-0" />
       </section>
 
+      {/* Photo band with a call to action. */}
       <section
         aria-labelledby="band-heading"
         className="on-dark relative flex min-h-[289px] items-center justify-center 2xl:min-h-[374px] overflow-hidden"
@@ -360,6 +374,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* The inquiry form. Buttons elsewhere on the page jump here (#inquiry). */}
       <section id="inquiry" aria-label="Send an inquiry" className="scroll-mt-16 2xl:scroll-mt-[76px] bg-mist">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-20 lg:py-28">
           <div className="max-w-xl lg:pt-10">
@@ -376,8 +391,10 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Guest testimonials; the section only appears once one is marked visible. */}
       <Testimonials items={testimonials} />
 
+      {/* Questions and answers. */}
       <section aria-labelledby="faq-heading" className="border-t border-line px-5 py-20 sm:px-8 lg:py-28">
         <div className="text-center">
           <p className="font-serif text-base tracking-[0.04em] text-muted uppercase 2xl:text-lg">Good to know</p>
@@ -405,6 +422,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Latest journal posts, shown once there is at least one. */}
       {posts.length > 0 && (
         <section aria-labelledby="journal-heading" className="bg-mist py-14 lg:py-20 2xl:py-28">
           <div className="px-5 sm:px-8">

@@ -1,3 +1,5 @@
+// Public page /contact: the inquiry form, plus phone, WhatsApp and email once they are filled in (src/lib/site.ts).
+
 import type { Metadata } from "next";
 import { ContactList } from "@/components/site/contact-list";
 import { InquiryCard } from "@/components/site/inquiry-form";
@@ -25,6 +27,7 @@ export default function ContactPage() {
             We read every inquiry personally, check availability with the home and reply by email or phone. Nothing is
             booked until we have spoken to you.
           </p>
+          {/* Other ways to get in touch; hidden while no contact details are set. */}
           {contactLinks().length > 0 && (
             <section aria-labelledby="other-ways-heading" className="mt-4">
               <h2 id="other-ways-heading" className="font-serif text-[18.5px] leading-tight text-navy">

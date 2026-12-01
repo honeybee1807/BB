@@ -1,9 +1,12 @@
+// Builds /sitemap.xml: every published page, home, region, estate and journal post, for search engines.
+
 import type { MetadataRoute } from "next";
 import { listPosts, listProperties, listRegions } from "@/lib/data/public";
 import { absoluteUrl } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [properties, regions, posts] = await Promise.all([listProperties(), listRegions(), listPosts()]);
+  // The fixed pages; the journal is only listed once it has a post.
   const pages = ["/", "/properties", "/about", "/contact", "/privacy", ...(posts.length ? ["/journal"] : [])];
   return [
     ...pages.map((path) => ({ url: absoluteUrl(path) })),

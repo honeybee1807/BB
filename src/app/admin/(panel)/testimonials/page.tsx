@@ -1,3 +1,5 @@
+// Old address /admin/testimonials: sends the admin on to the Testimonials part of the Journal page.
+
 import { redirect } from "next/navigation";
 import { requireAdminPage } from "@/lib/auth/admin-session";
 

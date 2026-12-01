@@ -1,3 +1,5 @@
+// Admin page /admin: the Overview dashboard with open inquiries, counts, recent activity and the availability grid.
+
 import { ArrowRight, CalendarDays, FileText, House, Map as MapIcon, MessageCircle, Search, Users } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,6 +12,7 @@ import { requireAdminPage } from "@/lib/auth/admin-session";
 import {
   adminProperties,
   blockedNights,
+  countNewInquiries,
   listPostsAdmin,
   openInquiries,
   recentActivity,
@@ -23,6 +26,7 @@ export const instant = false;
 
 export const metadata: Metadata = { title: "Overview" };
 
+// The small icon beside each Recent activity line.
 const ICONS: Record<ActivityKind, typeof House> = {
   inquiry: MessageCircle,
   home: House,
@@ -35,6 +39,7 @@ const ICONS: Record<ActivityKind, typeof House> = {
 
 const twoDigits = (n: number) => String(n).padStart(2, "0");
 
+// One of the number tiles.
 function Stat({ label, value, note }: { label: string; value: number; note: string }) {
   return (
     <li className="rounded-card bg-white p-6 ring-1 ring-line sm:p-8">
@@ -45,6 +50,7 @@ function Stat({ label, value, note }: { label: string; value: number; note: stri
   );
 }
 
+// The Recent activity list (owner only).
 function ActivityList({
   items,
   describe,
@@ -83,16 +89,12 @@ export default async function OverviewPage() {
   const today = todayInSast();
   const days = Array.from({ length: 14 }, (_, i) => addDays(today, i));
 
+  // Everything the dashboard needs, loaded at the same time. Owner-only parts are skipped for team members.
   const [homes, regions, open, freshCount, blocked, activity, posts, team] = await Promise.all([
     adminProperties(supabase),
     regionsWithEstates(supabase),
     openInquiries(supabase),
-    supabase
-      .from("inquiries")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "new")
-      .is("deleted_at", null)
-      .then((r) => r.count ?? 0),
+    countNewInquiries(),
     blockedNights(supabase, days[0]!, days.at(-1)!),
     owner ? recentActivity(supabase) : Promise.resolve([]),
     owner ? listPostsAdmin(supabase) : Promise.resolve([]),
@@ -105,6 +107,7 @@ export default async function OverviewPage() {
     posts: new Map(posts.map((p) => [p.id, p.title])),
   };
   const people = new Map(team.map((m) => [m.id, firstName(m.full_name)]));
+  // Turns an audit line into its sentence, who did it, and how long ago.
   const describe = (a: Activity): [ActivityKind, string, string] => {
     const { kind, title } = describeActivity(a, names);
     const who = (a.actor_id && people.get(a.actor_id)) || "Someone";

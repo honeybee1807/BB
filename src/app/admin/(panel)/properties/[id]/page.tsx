@@ -1,3 +1,5 @@
+// Admin page /admin/properties/[id]: edit one home, manage its photos, and (owner only) delete it.
+
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -55,6 +57,7 @@ export default async function EditPropertyPage({ params }: PageProps<"/admin/pro
           <PropertyForm property={details} regions={regions} />
         </AdminCard>
         <div className="flex flex-col gap-6 self-start">
+          {/* Photos: upload, describe, reorder, set the cover. */}
           <AdminCard title="Photos">
             <PhotoManager propertyId={property.id} photos={photos} />
           </AdminCard>

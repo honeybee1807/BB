@@ -1,3 +1,5 @@
+// Public page /privacy: the privacy notice (POPIA). The wording is a draft until Naseema approves it.
+
 import type { Metadata } from "next";
 import { DraftNotice } from "@/components/site/draft-notice";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -7,6 +9,7 @@ export function generateMetadata(): Promise<Metadata> {
   return staticPageMetadata("/privacy");
 }
 
+// The notice's sections, in order. Edit the wording here.
 const SECTIONS = [
   {
     title: "What we collect",

@@ -1,3 +1,5 @@
+// Page /admin/mfa: the authenticator code step after the password, or setting the app up the first time.
+
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { SignOutButton } from "@/components/admin/sign-out-button";

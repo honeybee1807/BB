@@ -1,3 +1,5 @@
+// Admin page /admin/journal/[id]: edit one journal post, its cover photo, and delete it.
+
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -48,6 +50,7 @@ export default async function EditPostPage({ params }: PageProps<"/admin/journal
         >
           <PostForm post={post} canDelete={identity.role === "owner"} />
         </AdminCard>
+        {/* Cover photo, shown beside the editor on wide screens. */}
         <AdminCard title="Cover photo" className="self-start">
           <CoverPicker
             url={`/api/admin/posts/${post.id}/cover`}

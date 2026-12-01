@@ -1,3 +1,5 @@
+// Admin page /admin/properties/new: add a new home. Photos can be added once it is saved.
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdminCard } from "@/components/admin/card";

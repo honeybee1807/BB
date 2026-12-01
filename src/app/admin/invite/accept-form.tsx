@@ -1,5 +1,6 @@
 "use client";
 
+// The form on an invite link: the new team member chooses their name and password.
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
@@ -43,6 +44,7 @@ export function AcceptForm() {
     );
   }
 
+  // Send the code from the link with the name and password, then on to sign in.
   async function onSubmit({ fullName, password }: AcceptFormInput) {
     setServerError(null);
     try {

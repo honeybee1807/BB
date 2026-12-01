@@ -1,9 +1,13 @@
+// Runs before every admin page, admin API call and public detail page (see matcher at the bottom).
+// It keeps admin sessions fresh, hides admin pages from signed-out visitors, and gives unknown pages a real 404.
+
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { lookupFor, routeExists } from "@/lib/route-exists";
 import { authCookieOptions } from "@/lib/supabase/cookie-options";
 import type { Database } from "@/types/database";
 
+// Admin pages anyone may open: sign-in and accepting an invite.
 const PUBLIC_ADMIN_PAGES = new Set(["/admin/login", "/admin/invite"]);
 
 // Public detail pages: a real 404 for addresses that do not exist (see route-exists.ts).
@@ -58,6 +62,7 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+// Which addresses this proxy runs on.
 export const config = {
   matcher: ["/admin", "/admin/:path*", "/api/admin/:path*", "/properties/:path+", "/journal/:path+", "/regions/:path+"],
 };

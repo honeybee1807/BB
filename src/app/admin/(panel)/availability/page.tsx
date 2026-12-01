@@ -1,3 +1,5 @@
+// Admin page /admin/availability: one home's month calendar, and a 28-night grid of every home.
+
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -16,6 +18,7 @@ export const instant = false;
 
 export const metadata: Metadata = { title: "Availability" };
 
+// Nights shown in the all-homes grid.
 const DAYS = 28;
 
 export default async function AvailabilityPage({ searchParams }: PageProps<"/admin/availability">) {
@@ -34,6 +37,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/adm
   const start = /^\d{4}-\d{2}-\d{2}$/.test(startParam) ? startParam : today;
   const days = Array.from({ length: DAYS }, (_, i) => addDays(start, i));
 
+  // Blocked nights for the grid and for the calendar, loaded together.
   const [gridBlocked, calendarBlocked] = await Promise.all([
     blockedNights(supabase, days[0]!, days.at(-1)!),
     home
@@ -53,6 +57,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/adm
     <>
       <PageHeader title="Availability" />
       <div className="flex flex-col gap-6">
+        {/* One home's month: pick a home and month, select dates to block or open. */}
         <AdminCard
           title={home?.name ?? "Calendar"}
           description={`${monthLabel(month, true)} · select a date to block or open it. Guests never see this unless public availability is switched on.`}
@@ -67,6 +72,7 @@ export default async function AvailabilityPage({ searchParams }: PageProps<"/adm
           <AvailabilityLegend />
         </AdminCard>
 
+        {/* Every home for the next 28 nights. */}
         <AdminCard
           title="All homes"
           description={`${dateRangeLabel(days[0]!, days.at(-1)!)}. Select a night to block it, or a blocked night to open it.`}

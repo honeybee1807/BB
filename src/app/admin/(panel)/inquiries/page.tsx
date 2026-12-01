@@ -1,3 +1,5 @@
+// Admin page /admin/inquiries: every inquiry, with filters, search and paging. Clicking one opens it in a side panel.
+
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import Link from "next/link";
@@ -26,6 +28,7 @@ export const metadata: Metadata = { title: "Inquiries" };
 const field = "h-11 w-full rounded-xl border border-field bg-white px-4 text-[14px] text-ink";
 const label = "mb-1.5 block text-[11px] font-semibold tracking-[0.14em] text-muted uppercase";
 
+// A web address value can appear more than once; only the first one is used.
 function one(value: string | string[] | undefined): string {
   return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
 }
@@ -98,6 +101,7 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/admin/
           description={`${total} ${total === 1 ? "inquiry" : "inquiries"}${filtered ? " match" : ""}. Claiming one stops two people replying to the same guest.`}
           className="min-w-0 xl:order-1"
         >
+          {/* Search by guest name or email (kept in a private cookie, not in the address). */}
           <form action={searchInquiries} className="flex flex-wrap items-end gap-3">
             <input type="hidden" name="back" value={back} />
             <div className="min-w-56 flex-1">
@@ -128,6 +132,7 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/admin/
             <summary className="cursor-pointer list-none rounded-xl px-4 py-3 text-sm font-semibold text-navy hover:bg-admin-bg [&::-webkit-details-marker]:hidden">
               Filter by status, home, person or date
             </summary>
+            {/* Filters: status, assigned to, home and dates. */}
             <form method="get" className="border-t border-line p-4">
               <div className="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
                 <div>

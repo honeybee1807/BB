@@ -1,3 +1,5 @@
+// Admin page /admin/account: each person's own security settings, where team members can switch on the authenticator app.
+
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/admin/page-header";
 import { TwoFactor } from "@/components/admin/two-factor";

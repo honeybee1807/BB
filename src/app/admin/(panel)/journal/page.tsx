@@ -1,3 +1,5 @@
+// Admin page /admin/journal: all journal posts (drafts included) and, below, the guest testimonials.
+
 import { Pencil, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -14,6 +16,7 @@ export const instant = false;
 
 export const metadata: Metadata = { title: "Journal" };
 
+// Published or Draft badge.
 function Status({ post }: { post: PostListRow }) {
   return post.is_published ? (
     <span className={`${pill} bg-frost text-link`}>Published</span>
@@ -63,6 +66,7 @@ export default async function JournalAdminPage() {
             </p>
           ) : (
             <div className="@container">
+              {/* Wide screens get a table; narrow screens get the card list below. */}
               <table className="hidden w-full text-left @2xl:table">
                 <thead>
                   <tr className={`border-b border-line ${tableHead}`}>

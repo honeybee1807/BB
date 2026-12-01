@@ -1,3 +1,5 @@
+// The "page not found" screen shown for any address that doesn't exist.
+
 import Link from "next/link";
 
 export default function NotFound() {

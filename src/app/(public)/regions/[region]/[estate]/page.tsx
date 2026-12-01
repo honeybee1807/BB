@@ -1,3 +1,5 @@
+// Public page /regions/[region]/[estate]: one estate and its homes, for example /regions/drakensberg/cathkin-estates.
+
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -8,6 +10,7 @@ import { publicImageUrl } from "@/lib/storage";
 
 type Params = PageProps<"/regions/[region]/[estate]">["params"];
 
+// Every estate address, so the pages can be built ahead of time.
 export async function generateStaticParams() {
   const regions = await listRegions();
   return staticParams(
@@ -16,6 +19,7 @@ export async function generateStaticParams() {
   );
 }
 
+// Finds the estate inside its region, or null if either doesn't exist.
 async function find(params: Params) {
   const { region: regionSlug, estate: estateSlug } = await params;
   const region = await getRegion(regionSlug);
@@ -23,6 +27,7 @@ async function find(params: Params) {
   return region && estate ? { region, estate } : null;
 }
 
+// Search title and description: the estate's own if set, otherwise a standard pattern.
 export async function generateMetadata({ params }: PageProps<"/regions/[region]/[estate]">): Promise<Metadata> {
   const found = await find(params);
   if (!found) return { title: "Not found", robots: { index: false } };
@@ -36,6 +41,7 @@ export async function generateMetadata({ params }: PageProps<"/regions/[region]/
   });
 }
 
+// The page itself: the estate's details and its homes.
 async function EstateView({ params }: { params: Params }) {
   const [found, all] = await Promise.all([find(params), listProperties()]);
   if (!found) notFound();

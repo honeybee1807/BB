@@ -1,9 +1,12 @@
+// The outermost frame of every page: fonts, language, default search details and the page body.
+
 import type { Metadata } from "next";
 import { Baskervville, Inter, Montserrat, Playfair_Display } from "next/font/google";
 import { publicEnv } from "@/lib/env";
 import { SHARE_IMAGE } from "@/lib/seo";
 import "./globals.css";
 
+// The admin's fonts: Inter for text, Playfair Display for headings.
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
@@ -31,6 +34,7 @@ const baskerville = Baskervville({
   display: "swap",
 });
 
+// Defaults for every page; each page adds its own title and description.
 export const metadata: Metadata = {
   metadataBase: new URL(publicEnv.siteUrl),
   title: {

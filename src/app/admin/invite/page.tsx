@@ -1,3 +1,5 @@
+// Page /admin/invite: where someone lands from an invite email to set up their account.
+
 import type { Metadata } from "next";
 import Image from "next/image";
 import { AcceptForm } from "./accept-form";
