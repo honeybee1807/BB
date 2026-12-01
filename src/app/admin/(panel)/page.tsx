@@ -17,6 +17,7 @@ import {
   openInquiries,
   recentActivity,
   regionsWithEstates,
+  staffNames,
   type Activity,
 } from "@/lib/data/admin";
 import { addDays, todayInSast } from "@/lib/format";
@@ -98,7 +99,7 @@ export default async function OverviewPage() {
     blockedNights(supabase, days[0]!, days.at(-1)!),
     owner ? recentActivity(supabase) : Promise.resolve([]),
     owner ? listPostsAdmin(supabase) : Promise.resolve([]),
-    owner ? supabase.rpc("list_team").then((r) => r.data ?? []) : Promise.resolve([]),
+    owner ? staffNames(supabase) : Promise.resolve([]),
   ]);
 
   const published = homes.filter((h) => h.is_published).length;

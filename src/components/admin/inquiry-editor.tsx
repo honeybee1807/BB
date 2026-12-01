@@ -32,6 +32,8 @@ export function InquiryEditor({
 }) {
   const router = useRouter();
   const hydrated = useHydrated();
+  // Only current staff can be given an inquiry.
+  const current = admins.filter((a) => a.is_active);
   const [values, setValues] = useState({ status, assignedTo: assignedTo ?? "", notes });
   const [state, setState] = useState<{ kind: "idle" | "saving" | "saved" | "error"; text: string }>({
     kind: "idle",
@@ -96,12 +98,13 @@ export function InquiryEditor({
           className={`${field} h-12`}
         >
           <option value="">Unclaimed</option>
-          {assignedTo && !admins.some((a) => a.id === assignedTo) && (
+          {/* Someone no longer on the team still shows by name, but can't be chosen again. */}
+          {assignedTo && !current.some((a) => a.id === assignedTo) && (
             <option value={assignedTo} disabled>
-              Previously assigned (no longer active)
+              {`${admins.find((a) => a.id === assignedTo)?.full_name ?? "Previously assigned"} (no longer on the team)`}
             </option>
           )}
-          {admins.map((a) => (
+          {current.map((a) => (
             <option key={a.id} value={a.id}>
               {a.full_name}
             </option>

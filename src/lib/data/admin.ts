@@ -128,11 +128,12 @@ export async function getInquiry(supabase: UserClient, id: string) {
   return data;
 }
 
-export type Admin = { id: string; full_name: string };
+export type Admin = { id: string; full_name: string; is_active: boolean };
 
-// Names of active staff, for the "Assigned to" dropdown.
-export async function activeAdmins(supabase: UserClient): Promise<Admin[]> {
-  const { data, error } = await supabase.rpc("list_active_admins");
+// Every staff name, past and present. Current staff fill the "Assigned to" choices; former staff
+// still label the work they did.
+export async function staffNames(supabase: UserClient): Promise<Admin[]> {
+  const { data, error } = await supabase.rpc("list_staff_names");
   if (error) failed("the team");
   return data;
 }

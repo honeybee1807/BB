@@ -11,7 +11,7 @@ import { STATUSES, STATUS_LABELS, type InquiryStatus } from "@/lib/admin-format"
 import { requireAdminPage } from "@/lib/auth/admin-session";
 import {
   PAGE_SIZE,
-  activeAdmins,
+  staffNames,
   adminProperties,
   getInquiry,
   listInquiries,
@@ -61,7 +61,7 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/admin/
   const view = one(params.view);
   const [{ rows, total }, admins, homes, selected] = await Promise.all([
     listInquiries(supabase, filters, page),
-    activeAdmins(supabase),
+    staffNames(supabase),
     adminProperties(supabase),
     isUuid(view) ? getInquiry(supabase, view) : Promise.resolve(null),
   ]);
@@ -168,9 +168,10 @@ export default async function InquiriesPage({ searchParams }: PageProps<"/admin/
                   <select id="assignee" name="assignee" defaultValue={filters.assignee ?? ""} className={field}>
                     <option value="">Anyone</option>
                     <option value="unassigned">Unassigned</option>
+                    {/* Former staff are listed too, so their past inquiries can still be found. */}
                     {admins.map((a) => (
                       <option key={a.id} value={a.id}>
-                        {a.full_name}
+                        {a.is_active ? a.full_name : `${a.full_name} (former)`}
                       </option>
                     ))}
                   </select>

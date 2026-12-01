@@ -1,5 +1,5 @@
 // API: /api/admin/team/members/[id]. The owner changes someone's role, removes them to the Recycle bin
-// or brings them back (access off or on), or permanently deletes them from the bin.
+// or brings them back (access off or on), or permanently deletes their login from the bin (their name stays).
 
 import { z } from "zod";
 import { adminRequest, notFound, type AdminRequest } from "@/lib/admin-route";
@@ -68,7 +68,9 @@ export async function PATCH(request: Request, ctx: RouteContext<"/api/admin/team
 }
 
 // Permanently delete, only for someone already in the Recycle bin (access switched off), so one
-// mis-click on the Team page can always be undone. Inquiries they held stay, shown as unassigned.
+// mis-click on the Team page can always be undone. Only their login goes (email, password,
+// authenticator); their staff record and name stay on the inquiries, posts and audit entries
+// from their time on the team, because those are business records.
 export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/team/members/[id]">) {
   const { id } = await ctx.params;
   if (!z.uuid().safeParse(id).success) return notFound("team member");
@@ -92,8 +94,17 @@ export async function DELETE(request: Request, ctx: RouteContext<"/api/admin/tea
       409,
     );
   }
-  // Switching them off already refused to leave no active owner; a database trigger also guards this.
-  const { error } = await getAdminClient().auth.admin.deleteUser(id);
+  // Mark the record first, so it can never be switched back on, then delete the login. If the
+  // login delete fails, they are still switched off and blocked, and it can be tried again.
+  // Switching them off already refused to leave no active owner.
+  const db = getAdminClient();
+  const { error: markError } = await db
+    .from("admin_profiles")
+    .update({ deleted_at: new Date().toISOString() })
+    .eq("id", id)
+    .eq("is_active", false);
+  if (markError) return responses.serverError();
+  const { error } = await db.auth.admin.deleteUser(id);
   if (error) return responses.serverError();
   await audit({
     actorId: req.identity.userId,

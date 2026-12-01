@@ -23,6 +23,7 @@ export type Database = {
       admin_profiles: {
         Row: {
           created_at: string;
+          deleted_at: string | null;
           full_name: string;
           id: string;
           is_active: boolean;
@@ -31,6 +32,7 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           created_at?: string;
+          deleted_at?: string | null;
           full_name: string;
           id: string;
           is_active?: boolean;
@@ -38,6 +40,7 @@ export type Database = {
         };
         Update: {
           created_at?: string;
+          deleted_at?: string | null;
           full_name?: string;
           id?: string;
           is_active?: boolean;
@@ -697,6 +700,14 @@ export type Database = {
         Returns: {
           full_name: string;
           id: string;
+        }[];
+      };
+      list_staff_names: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          full_name: string;
+          id: string;
+          is_active: boolean;
         }[];
       };
       list_team: {

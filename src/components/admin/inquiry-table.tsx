@@ -14,11 +14,12 @@ import { updateInquiry } from "./requests";
 const item = "flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 outline-none data-highlighted:bg-admin-bg";
 const menu = "admin-theme z-50 min-w-48 rounded-xl bg-white p-1 text-sm text-ink shadow-lg ring-1 ring-line";
 
-// someone deactivated since keeps the id; removing them clears it instead
+// Former staff keep their name on the inquiries they handled.
 function claimLine(id: string | null, admins: Admin[]): string {
   if (!id) return "Waiting to be claimed";
   const person = admins.find((a) => a.id === id);
-  return person ? `Claimed by ${firstName(person.full_name)}` : "Previously assigned";
+  if (!person) return "Previously assigned";
+  return `Claimed by ${firstName(person.full_name)}${person.is_active ? "" : " (no longer on the team)"}`;
 }
 
 // The menu on each row: view details, assign to someone, or set a status without opening the inquiry.
@@ -60,7 +61,7 @@ function RowMenu({
                     onChange({ assignedTo: id }, who ? `Assigned to ${who}.` : "Marked as unassigned.");
                   }}
                 >
-                  {[{ id: "none", full_name: "Unassigned" }, ...admins].map((a) => (
+                  {[{ id: "none", full_name: "Unassigned" }, ...admins.filter((a) => a.is_active)].map((a) => (
                     <DropdownMenu.RadioItem key={a.id} value={a.id} className={item}>
                       <span className="w-4">
                         <DropdownMenu.ItemIndicator>

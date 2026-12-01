@@ -13,8 +13,15 @@ import { send, type Result } from "./requests";
 
 type Removed = { id: string; name: string; email: string };
 
-// One row in a list: what it is, and where restoring and erasing it are sent.
-type Entry = { id: string; name: string; detail: string; restore: () => Promise<Result>; purge: () => Promise<Result> };
+// One row in a list: what it is, what permanently deleting it does, and where restoring and erasing are sent.
+type Entry = {
+  id: string;
+  name: string;
+  detail: string;
+  warning: string;
+  restore: () => Promise<Result>;
+  purge: () => Promise<Result>;
+};
 
 const smallButton =
   "h-9 rounded-full px-4 text-xs font-semibold ring-1 ring-line hover:bg-admin-bg disabled:cursor-not-allowed disabled:opacity-60";
@@ -41,9 +48,7 @@ function PurgeButton({ entry, onDone }: { entry: Entry; onDone: () => void }) {
         <Dialog.Overlay className="fixed inset-0 z-40 bg-navy-deep/50" />
         <Dialog.Content className="admin-theme fixed top-1/2 left-1/2 z-50 w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 rounded-card bg-white p-6 text-ink shadow-xl">
           <Dialog.Title className="font-serif text-2xl text-navy">Permanently delete {entry.name}?</Dialog.Title>
-          <Dialog.Description className="mt-3 text-sm leading-relaxed text-muted">
-            This can&apos;t be undone. It is erased from the bin, with any photos, and an alert email is sent.
-          </Dialog.Description>
+          <Dialog.Description className="mt-3 text-sm leading-relaxed text-muted">{entry.warning}</Dialog.Description>
           <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
             <StatusText status={status} />
             <Dialog.Close className={outlineButton}>Keep it</Dialog.Close>
@@ -112,6 +117,7 @@ export function BinManager({ homes, posts, team }: { homes: BinItem[]; posts: Bi
     id: item.id,
     name: item.name,
     detail: deleted(item),
+    warning: "This can't be undone. It is erased from the bin, with any photos, and an alert email is sent.",
     restore: () => send(`/api/admin/bin/${kind}/${item.id}`, "PATCH"),
     purge: () => send(`/api/admin/bin/${kind}/${item.id}`, "DELETE"),
   });
@@ -120,6 +126,8 @@ export function BinManager({ homes, posts, team }: { homes: BinItem[]; posts: Bi
     id: m.id,
     name: m.name,
     detail: m.email,
+    warning:
+      "This can't be undone. Their login, email and password are deleted. Their name stays on the inquiries, posts and records from their time on the team.",
     restore: () => send(`/api/admin/team/members/${m.id}`, "PATCH", { active: true }),
     purge: () => send(`/api/admin/team/members/${m.id}`, "DELETE"),
   });

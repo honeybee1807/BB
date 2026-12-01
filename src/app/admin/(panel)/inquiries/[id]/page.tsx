@@ -9,7 +9,7 @@ import { InquiryEditor } from "@/components/admin/inquiry-editor";
 import { PageHeader } from "@/components/admin/page-header";
 import { ACCOMMODATION_LABELS, budget, nights, stayRange } from "@/lib/admin-format";
 import { requireAdminPage } from "@/lib/auth/admin-session";
-import { activeAdmins, getInquiry } from "@/lib/data/admin";
+import { staffNames, getInquiry } from "@/lib/data/admin";
 import { plural } from "@/lib/format";
 import { formatSast } from "@/lib/email/templates";
 import { createClient } from "@/lib/supabase/server";
@@ -33,7 +33,7 @@ export default async function InquiryPage({ params }: PageProps<"/admin/inquirie
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) notFound();
   const supabase = await createClient();
-  const [inquiry, admins] = await Promise.all([getInquiry(supabase, id), activeAdmins(supabase)]);
+  const [inquiry, admins] = await Promise.all([getInquiry(supabase, id), staffNames(supabase)]);
   if (!inquiry) notFound();
 
   return (

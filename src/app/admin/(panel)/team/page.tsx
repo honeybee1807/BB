@@ -6,6 +6,7 @@ import { PageHeader } from "@/components/admin/page-header";
 import { SeoPageForm } from "@/components/admin/seo-page-form";
 import { TeamSection } from "@/components/admin/team-manager";
 import { requireAdminPage } from "@/lib/auth/admin-session";
+import { staffNames } from "@/lib/data/admin";
 import { formatLongDate, hasPassed } from "@/lib/format";
 import { PAGE_SEO, SEO_PATHS } from "@/lib/seo-pages";
 import { createClient } from "@/lib/supabase/server";
@@ -17,7 +18,7 @@ export const metadata: Metadata = { title: "Team & settings" };
 export default async function TeamPage() {
   const identity = await requireAdminPage({ ownerOnly: true });
   const supabase = await createClient();
-  const [members, invites, pages] = await Promise.all([
+  const [members, invites, pages, staff] = await Promise.all([
     supabase.rpc("list_team"),
     supabase
       .from("team_invites")
@@ -26,17 +27,26 @@ export default async function TeamPage() {
       .is("cancelled_at", null)
       .order("sent_at", { ascending: false }),
     supabase.from("seo_pages").select("path, title, description, og_image_path, updated_at, updated_by"),
+    staffNames(supabase),
   ]);
   if (members.error || invites.error || pages.error) throw new Error("Team and settings could not be loaded");
   const pending = invites.data.map(({ expires_at, ...i }) => ({ ...i, expired: hasPassed(expires_at) }));
-  const changedBy = (id: string | null) =>
-    members.data.find((m) => m.id === id)?.full_name ?? "someone no longer on the team";
+  // Former staff keep their name on the changes they made.
+  const changedBy = (id: string | null) => {
+    const person = staff.find((m) => m.id === id);
+    if (!person) return "someone no longer on the team";
+    return person.is_active ? person.full_name : `${person.full_name} (no longer on the team)`;
+  };
 
   return (
     <>
       <PageHeader title="Team & settings" />
       <div className="flex flex-col gap-6">
-        <TeamSection members={members.data.filter((m) => m.is_active)} invites={pending} currentUserId={identity.userId} />
+        <TeamSection
+          members={members.data.filter((m) => m.is_active)}
+          invites={pending}
+          currentUserId={identity.userId}
+        />
 
         <div id="seo" className="scroll-mt-6 pt-4">
           <h2 className="font-serif text-[22px] text-navy sm:text-[25.5px]">Page settings</h2>
