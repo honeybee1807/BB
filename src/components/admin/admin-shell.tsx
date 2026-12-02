@@ -57,8 +57,8 @@ function Logo({ className = "" }: { className?: string }) {
       <Image
         src="/images/logo.webp"
         alt="Bargain Breaks"
-        width={760}
-        height={382}
+        width={956}
+        height={650}
         sizes="240px"
         className="h-auto w-full"
       />

@@ -96,10 +96,10 @@ export async function SiteFooter() {
             <Image
               src="/images/logo.webp"
               alt="Bargain Breaks, home"
-              width={760}
-              height={382}
+              width={956}
+              height={650}
               sizes="140px"
-              className="h-14 w-auto"
+              className="h-20 w-auto"
             />
           </Link>
           <span aria-hidden className="hidden w-[260px] md:block" />

@@ -9,8 +9,8 @@ export function AuthCard({ title, children }: { title: string; children: React.R
         <Image
           src="/images/logo.webp"
           alt="Bargain Breaks"
-          width={760}
-          height={382}
+          width={956}
+          height={650}
           preload
           sizes="320px"
           className="mx-auto w-full max-w-xs"
