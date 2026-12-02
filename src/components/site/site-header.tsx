@@ -1,6 +1,7 @@
 // The header on every public page: logo, menu and quick links.
 
 import { Search } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { listPosts } from "@/lib/data/public";
 import { SiteNav, type NavLink } from "./site-nav";
@@ -23,13 +24,18 @@ export async function SiteHeader() {
   const quick = links.filter((l) => l.href !== "/" && l.href !== "/properties");
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/95 text-navy backdrop-blur-sm">
-      <div className="relative mx-auto flex h-16 2xl:h-[76px] max-w-[1440px] items-center gap-4 px-4 sm:gap-6 sm:px-8">
+      <div className="relative mx-auto flex h-20 2xl:h-24 max-w-[1440px] items-center gap-4 px-4 sm:gap-6 sm:px-8">
         <SiteNav links={links} quick={quick} />
         <Link href="/" className="order-2 shrink-0">
-          <span className="font-serif text-xl leading-none tracking-[0.04em] sm:text-[18.5px] 2xl:text-[22px]">
-            Bargain Breaks
-          </span>
-          <span className="sr-only">, home</span>
+          <Image
+            src="/images/logo.webp"
+            alt="Bargain Breaks, home"
+            width={956}
+            height={650}
+            preload
+            sizes="128px"
+            className="h-[68px] w-auto 2xl:h-[84px]"
+          />
         </Link>
         <Link
           href="/properties"

@@ -136,7 +136,7 @@ export default async function HomePage() {
       {/* Hero: the big photo with the headline and the two main buttons. */}
       <section
         aria-labelledby="hero-heading"
-        className="on-dark relative flex min-h-[max(440px,70svh)] 2xl:min-h-[max(520px,calc(100svh-76px))] items-center overflow-hidden bg-navy-deep"
+        className="on-dark relative flex min-h-[max(440px,70svh)] 2xl:min-h-[max(520px,calc(100svh-96px))] items-center overflow-hidden bg-navy-deep"
       >
         <Image src={PHOTOS.hero} alt="" fill preload sizes="100vw" className="object-cover" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-b from-navy/25 via-navy/30 to-navy/55" />
@@ -375,7 +375,7 @@ export default async function HomePage() {
       </section>
 
       {/* The inquiry form. Buttons elsewhere on the page jump here (#inquiry). */}
-      <section id="inquiry" aria-label="Send an inquiry" className="scroll-mt-16 2xl:scroll-mt-[76px] bg-mist">
+      <section id="inquiry" aria-label="Send an inquiry" className="scroll-mt-20 2xl:scroll-mt-24 bg-mist">
         <div className="mx-auto grid max-w-[1280px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[minmax(0,1fr)_440px] lg:gap-20 lg:py-28">
           <div className="max-w-xl lg:pt-10">
             <p className="font-serif text-base tracking-[0.04em] text-muted uppercase 2xl:text-lg">Plan your stay</p>
